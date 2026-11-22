@@ -670,16 +670,39 @@
   }
 }
 
-/* 宽屏导航：常驻左侧栏（视觉由 hig.css 给），顶栏只留 logo / 语言 / 菜单 */
+/* 导航显隐的唯一开关（都在 @layer 之外）
+ *
+ * hig.css 是 @layer components，组件上的 `.hidden` 在 utilities 层；层序比特异性
+ * 先判定，所以 `:root [data-rail] { display: block }` 同特异性也压不过 `.hidden`。
+ * 这三个面由 CSS 按断点绝对控制，组件上的 hidden 只负责首帧不闪。
+ * 视觉（定位、材质、缩进）仍在 hig.css。 */
+[data-rail] {
+  display: none;
+}
+[data-tabbar] {
+  display: block;
+}
 @media (min-width: 50rem) {
+  [data-rail] {
+    display: block;
+  }
+  [data-tabbar] {
+    display: none;
+  }
+  /* 导航已经在侧栏里，顶栏的抽屉触发键收掉（否则宽屏点开是另一份同样的导航） */
   header.sticky [data-menu] {
     display: none;
   }
 }
-/* 侧栏：只给定位与层叠，尺寸、材质、行缩进全部由 hig.css 决定 */
+/* 侧栏：占位式 sticky 栏——自己占 15rem 列宽，不浮在内容上，
+ * 页脚不会被盖住；短页面自然跟着滚走，长页面贴着顶栏停住。
+ * 尺寸与材质仍由 hig.css 决定。 */
 [data-rail] {
-  position: fixed;
-  inset-inline-start: 0;
+  position: sticky;
+  inset-inline-start: auto;
+  inset-block-start: var(--rail-top);
+  align-self: flex-start;
+  flex: 0 0 auto;
   z-index: var(--hig-layer-rail);
   overflow-y: auto;
 }

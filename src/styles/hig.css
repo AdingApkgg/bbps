@@ -400,9 +400,6 @@
     padding-block: 0;
   }
   /* 桌面/平板：侧栏导航（半透明材质、缩进行、组内分隔线） */
-  :root [data-rail] {
-    display: none;
-  }
   :root [data-shell-main] > * > .container-page {
     max-inline-size: none;
     padding-inline: 0;
@@ -446,9 +443,6 @@
 
   /* 手机：底部 tab bar 常驻，页面底部让出 56px + 安全区 */
   @media (max-width: 47.99rem) {
-    :root [data-tabbar] {
-      display: block;
-    }
     :root [data-shell] {
       padding-inline: 1rem;
       padding-bottom: 3.5rem;
@@ -487,11 +481,7 @@
   }
   /* 平板/桌面：侧栏出现（导航从 tab bar 搬上来），底部 tab bar 消失 */
   @media (min-width: 50rem) {
-    :root [data-tabbar] {
-      display: none;
-    }
     :root [data-rail] {
-      display: block;
       inset-block-start: var(--rail-top);
       block-size: calc(100dvh - var(--rail-top));
       width: 15rem;
@@ -522,11 +512,12 @@
       outline: none;
       box-shadow: inset 0 0 0 2px var(--hig-color-highlight);
     }
+    /* 侧栏自己占列，shell 只需把正文栏宽度加上去（46rem 正文 + 15rem 侧栏） */
     :root [data-shell] {
-      max-inline-size: 72rem;
+      max-inline-size: calc(46rem + 15rem);
       margin-inline: 0;
       gap: 0;
-      padding-inline: 15rem 0;
+      padding-inline: 0;
     }
     :root [data-shell-main] {
       padding-inline: 1.75rem;
