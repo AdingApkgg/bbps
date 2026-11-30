@@ -167,12 +167,17 @@
     rgba(255, 255, 255, 0.4) 0%,
     rgba(255, 255, 255, 0) 62%
   );
+  /* 页面环境色光：玻璃要有东西可折射，纯色画布上再透也是白板。
+     两团低饱和光斑常驻在画布上（亮色用彩度更低的色，暗色靠高光提亮）。 */
+  --hig-glass-ambient-01: rgba(0, 122, 255, 0.2);
+  --hig-glass-ambient-fill: rgba(255, 255, 255, 0.3);
+  --hig-glass-ambient-02: rgba(175, 82, 222, 0.17);
   --hig-glass-material-bar: rgba(249, 249, 249, 0.62);
   --hig-glass-material-sheet: rgba(252, 252, 253, 0.72);
   /* 侧栏要透出画布色，做实了就看着像不透明的灰板 */
   --hig-glass-material-rail: rgba(250, 250, 251, 0.58);
   --hig-glass-material-dock: rgba(249, 249, 249, 0.66);
-  --hig-glass-material-panel: rgba(251, 251, 252, 0.78);
+  --hig-glass-material-panel: rgba(252, 252, 253, 0.58);
   --hig-glass-edge: rgba(255, 255, 255, 0.62);
   --hig-glass-edge-shadow: rgba(0, 0, 0, 0.1);
   --hig-glass-blur-sm: 16px;
@@ -324,7 +329,10 @@
     --hig-glass-material-sheet: rgba(38, 38, 41, 0.7);
     --hig-glass-material-rail: rgba(24, 24, 26, 0.56);
     --hig-glass-material-dock: rgba(30, 30, 32, 0.64);
-    --hig-glass-material-panel: rgba(34, 34, 37, 0.76);
+    --hig-glass-ambient-01: rgba(10, 132, 255, 0.34);
+    --hig-glass-ambient-fill: rgba(40, 46, 70, 0.55);
+    --hig-glass-ambient-02: rgba(94, 92, 230, 0.3);
+    --hig-glass-material-panel: rgba(44, 44, 48, 0.58);
     --hig-glass-edge: rgba(255, 255, 255, 0.12);
     --hig-glass-edge-shadow: rgba(0, 0, 0, 0.55);
 
@@ -453,7 +461,10 @@
   --hig-glass-material-sheet: rgba(38, 38, 41, 0.7);
   --hig-glass-material-rail: rgba(24, 24, 26, 0.56);
   --hig-glass-material-dock: rgba(30, 30, 32, 0.64);
-  --hig-glass-material-panel: rgba(34, 34, 37, 0.76);
+  --hig-glass-ambient-01: rgba(10, 132, 255, 0.34);
+  --hig-glass-ambient-fill: rgba(40, 46, 70, 0.55);
+  --hig-glass-ambient-02: rgba(94, 92, 230, 0.3);
+  --hig-glass-material-panel: rgba(44, 44, 48, 0.58);
   --hig-glass-edge: rgba(255, 255, 255, 0.12);
   --hig-glass-edge-shadow: rgba(0, 0, 0, 0.55);
 

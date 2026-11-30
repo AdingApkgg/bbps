@@ -185,10 +185,31 @@
     scroll-behavior: smooth;
     /* 滚到锚点时给固定顶栏留出空间 */
     scroll-padding-top: 5rem;
+    background-color: var(--hig-color-surface);
+  }
+
+  /* 环境色光：固定在视口的两团低饱和光斑，给玻璃提供可折射的底纹。
+     挂 html 而不是 body——body 自己有底色，会把 z-index:-1 的伪元素盖住。
+     伪元素不放真 nodes，避免影响布局和焦点顺序。 */
+  html::before {
+    position: fixed;
+    inset: -20vmax;
+    z-index: -1;
+    pointer-events: none;
+    content: "";
+    /* 三团要覆盖到视口四角：只放两个角落的话中间大片仍是纯色，玻璃没东西可折射。
+       半径给到 62vmax 让它铺满，靠透明的 75% 收边避免出现硬圆。 */
+    background-image:
+      radial-gradient(88vmax 115vmax at 2% 8%, var(--hig-glass-ambient-01), transparent 72%),
+      radial-gradient(84vmax 115vmax at 98% 22%, var(--hig-glass-ambient-02), transparent 74%),
+      radial-gradient(96vmax 92vmax at 50% 116%, var(--hig-glass-ambient-01), transparent 76%),
+      /* 中间这团只补亮度不给色，专治正中断开 */
+      radial-gradient(60vmax 70vmax at 50% 46%, var(--hig-glass-ambient-fill), transparent 80%);
   }
 
   body {
-    background-color: var(--hig-color-surface);
+    /* 画布色由 html 承担，body 留透明，环境光才透得上来 */
+    background-color: transparent;
     color: var(--hig-color-label);
     /* HIG body：17/22（1.2941），负字距收紧，不加正字距 */
     font-family: var(--font-sans);
@@ -752,7 +773,7 @@
 /* 玻璃面降级：模糊没了就必须把折射高光一起撤掉，否则半透明白罩在实底上发灰。 */
 @supports not (backdrop-filter: blur(1px)) {
   :root header.sticky,
-  :root .fixed.inset-x-0.bottom-0.border-t,
+  :root .fixed.inset-x-0.bottom-0,
   :root [data-rail],
   :root [data-slot="toast"],
   :root [data-drawer],
@@ -763,6 +784,8 @@
     background-image: none;
     background-color: var(--hig-color-surface-01);
     border-color: var(--hig-color-separator-01);
+    /* 玻璃厚边的 inset 高光在无模糊时会让边缘发白，一起去掉 */
+    box-shadow: none;
   }
   :root [data-drawer],
   :root [data-slot="popover"],
@@ -778,7 +801,7 @@
  * 但要抬到浮层的层里 —— 用户选了这个不是想要半透明。 */
 @media (prefers-reduced-transparency: reduce) {
   :root header.sticky,
-  :root .fixed.inset-x-0.bottom-0.border-t,
+  :root .fixed.inset-x-0.bottom-0,
   :root [data-rail],
   :root [data-slot="toast"],
   :root [data-drawer],
@@ -789,6 +812,8 @@
     background-image: none;
     background-color: var(--hig-color-surface-01);
     border-color: var(--hig-color-separator-01);
+    /* 玻璃厚边的 inset 高光在无模糊时会让边缘发白，一起去掉 */
+    box-shadow: none;
   }
   :root [data-drawer],
   :root [data-slot="popover"],

@@ -164,7 +164,10 @@
     background-color: var(--hig-glass-material-bar);
     backdrop-filter: blur(var(--hig-glass-blur-sm)) saturate(var(--hig-glass-saturate));
     border-bottom: 0.5px solid var(--hig-glass-edge);
-    box-shadow: 0 0.5px 0 var(--hig-glass-edge-shadow);
+    /* 上沿内高光 + 下沿暗边：玻璃有厚度才像玻璃，只靠半透明是磨砂纸 */
+    box-shadow:
+      0 1px 0 rgb(255 255 255 / 55%) inset,
+      0 0.5px 0 var(--hig-glass-edge-shadow);
   }
   /* 播放条 / 底部 tab bar：同一块贴底玻璃（组件已不带 border-t，别再按类名挂钩） */
   :root .fixed.inset-x-0.bottom-0 {
@@ -444,7 +447,9 @@
     background-image: var(--hig-glass-refraction-01);
     background-color: var(--hig-glass-material-bar);
     backdrop-filter: blur(var(--hig-glass-blur-sm)) saturate(var(--hig-glass-saturate));
-    box-shadow: 0 0.5px 0 var(--hig-glass-edge-shadow);
+    box-shadow:
+      0 1px 0 rgb(255 255 255 / 55%) inset,
+      0 0.5px 0 var(--hig-glass-edge-shadow);
     border-bottom: 0.5px solid var(--hig-glass-edge);
   }
   :root header.sticky .container-page {
@@ -563,7 +568,12 @@
     background-image: var(--hig-glass-refraction-02);
     backdrop-filter: blur(var(--hig-glass-blur-sm)) saturate(var(--hig-glass-saturate));
     border-radius: var(--hig-shape-control);
-    border: 0;
+    /* 玻璃厚边：上亮下暗，中间是淡描边 */
+    box-shadow:
+      0 1px 0 rgb(255 255 255 / 60%) inset,
+      0 -1px 0 rgb(0 0 0 / 6%) inset,
+      0 1px 2px rgb(0 0 0 / 5%);
+    border: 0.5px solid var(--hig-glass-edge);
     overflow: hidden;
   }
   /* 容器自己不吃 hover：否则鼠标停在组的空白处会把整块点亮，看起来像整组被选中。

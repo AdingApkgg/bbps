@@ -143,6 +143,11 @@ HIG 的版式不是卡片堆：内容分「组」，一组是一块填充容器�
 | 抽屉 / sheet / 弹窗 / 菜单 / select | `--hig-glass-material-sheet` | `--hig-glass-blur-md`(26px) + `saturate-strong` |
 | 内容面板 / 分组容器 | `--hig-glass-material-panel` | `--hig-glass-blur-sm`(16px) |
 
+玻璃底下必须有东西可折射，纯色画布上玻璃只是一层磨砂纸。画布的环境色光由 `src/app/globals.css` 的
+`html::before`（固定视口、`z-index:-1`、`--hig-glass-ambient-01/02/fill` 四团渐层）提供；画布底色挂在
+`html` 上、`body` 保持 `transparent`，否则 `z-index:-1` 的伪元素会被 body 自己的底色盖掉。
+改画布底色别写回 `body`。
+
 每条玻璃面都要带 `border-color: var(--hig-glass-edge)` 与 `--hig-glass-edge-shadow` 内外高光：只调透明度做不出玻璃厚度。
 新增玻璃面必须同步 `src/app/globals.css` 两处降级块（`@supports not (backdrop-filter)` 与
 `@media (prefers-reduced-transparency: reduce)`）：关掉模糊就要一起撤 `background-image`，否则半透明白罩在实底上发灰。
