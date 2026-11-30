@@ -88,7 +88,10 @@ export function ChatFeed() {
       </div>
 
       {/* 一块容器当组：状态（加载/错误/空）与列表共用同一块底，不套两层 */}
-      <div data-list-group className="overflow-hidden rounded-sm bg-(--hig-color-surface-02)">
+      <div
+        data-list-group
+        className="overflow-hidden rounded-sm bg-(--hig-glass-material-panel) bg-[image:var(--hig-glass-refraction-02)] backdrop-blur-(--hig-glass-blur-sm) backdrop-saturate-(--hig-glass-saturate)"
+      >
         {(loading || refreshing) && <ProgressIndeterminate />}
 
         <p className="px-4 py-2 text-label text-(--hig-color-label-secondary)">

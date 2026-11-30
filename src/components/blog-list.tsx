@@ -61,7 +61,10 @@ export function BlogList({ posts, dict, locale }: BlogListProps) {
         </RadioGroup>
       </div>
 
-      <ul data-list-group className="mt-6 overflow-hidden rounded-sm bg-(--hig-color-surface-02)">
+      <ul
+        data-list-group
+        className="mt-6 overflow-hidden rounded-sm bg-(--hig-glass-material-panel) bg-[image:var(--hig-glass-refraction-02)] backdrop-blur-(--hig-glass-blur-sm) backdrop-saturate-(--hig-glass-saturate)"
+      >
         {sorted.map((post) => {
           const { excerpt, thumb } = post
 

@@ -7,7 +7,7 @@
 外部用 Tailwind 的任意属性 `[--hig-cmp-x:值]` 覆盖。
 「默认」列就是没人覆盖时生效的值，「使用处」列是它出现的位置。
 
-共 246 个槽位，21 组。
+共 242 个槽位，21 组。
 
 ## alert（12）
 
@@ -125,7 +125,7 @@
 
 | 槽位 | 默认 | 使用处 |
 | --- | --- | --- |
-| `--hig-cmp-card-bg` | `var(--hig-color-surface-02)` | src/components/ui/card.tsx:21 |
+| `--hig-cmp-card-bg` | `var(--hig-glass-material-panel)` | src/components/ui/card.tsx:21 |
 | `--hig-cmp-card-desc-fg` | `var(--hig-color-label-secondary)` | src/components/ui/card.tsx:70 |
 | `--hig-cmp-card-px` | `1rem` | src/components/ui/card.tsx:114<br>src/components/ui/card.tsx:37<br>src/components/ui/card.tsx:83 |
 | `--hig-cmp-card-radius` | `var(--hig-shape-control)` | src/components/ui/card.tsx:21 |
@@ -209,26 +209,23 @@
 | --- | --- | --- |
 | `--hig-cmp-menu-bg` | `var(--hig-color-surface-02)` | src/components/ui/dropdown-menu.tsx:51<br>src/components/ui/dropdown-menu.tsx:72 |
 | `--hig-cmp-menu-border` | `var(--hig-color-separator-01)` | src/components/ui/dropdown-menu.tsx:51<br>src/components/ui/dropdown-menu.tsx:72 |
-| `--hig-cmp-menu-item-bg-checked` | `var(--hig-color-fill-selected-solid-strong)` | src/components/ui/select.tsx:139 |
-| `--hig-cmp-menu-item-bg-focus` | `var(--hig-color-fill-pressed)` | src/components/ui/dropdown-menu.tsx:113<br>src/components/ui/dropdown-menu.tsx:138<br>src/components/ui/dropdown-menu.tsx:31<br>src/components/ui/dropdown-menu.tsx:95<br>src/components/ui/select.tsx:138 |
-| `--hig-cmp-menu-item-bg-hover` | `var(--hig-color-fill-tertiary)` | src/components/ui/dropdown-menu.tsx:113<br>src/components/ui/dropdown-menu.tsx:138<br>src/components/ui/dropdown-menu.tsx:31<br>src/components/ui/dropdown-menu.tsx:95<br>src/components/ui/select.tsx:138 |
-| `--hig-cmp-menu-item-h` | `var(--hig-size-row)` | src/components/ui/dropdown-menu.tsx:112<br>src/components/ui/dropdown-menu.tsx:137<br>src/components/ui/dropdown-menu.tsx:94<br>src/components/ui/select.tsx:136 |
-| `--hig-cmp-menu-item-indicator-inset` | `0.5rem` | src/components/ui/select.tsx:145 |
+| `--hig-cmp-menu-item-bg-checked` | `var(--hig-color-fill-selected-solid-strong)` | src/components/ui/select.tsx:140 |
+| `--hig-cmp-menu-item-bg-focus` | `var(--hig-color-fill-pressed)` | src/components/ui/dropdown-menu.tsx:113<br>src/components/ui/dropdown-menu.tsx:138<br>src/components/ui/dropdown-menu.tsx:31<br>src/components/ui/dropdown-menu.tsx:95<br>src/components/ui/select.tsx:139 |
+| `--hig-cmp-menu-item-bg-hover` | `var(--hig-color-fill-tertiary)` | src/components/ui/dropdown-menu.tsx:113<br>src/components/ui/dropdown-menu.tsx:138<br>src/components/ui/dropdown-menu.tsx:31<br>src/components/ui/dropdown-menu.tsx:95<br>src/components/ui/select.tsx:139 |
+| `--hig-cmp-menu-item-h` | `var(--hig-size-row)` | src/components/ui/dropdown-menu.tsx:112<br>src/components/ui/dropdown-menu.tsx:137<br>src/components/ui/dropdown-menu.tsx:94<br>src/components/ui/select.tsx:137 |
+| `--hig-cmp-menu-item-indicator-inset` | `0.5rem` | src/components/ui/select.tsx:146 |
 | `--hig-cmp-menu-item-pe` | `0.5rem` | src/components/ui/dropdown-menu.tsx:112<br>src/components/ui/dropdown-menu.tsx:137<br>src/components/ui/dropdown-menu.tsx:30<br>src/components/ui/dropdown-menu.tsx:94 |
 | `--hig-cmp-menu-item-ps` | `1rem` | src/components/ui/dropdown-menu.tsx:120<br>src/components/ui/dropdown-menu.tsx:144<br>src/components/ui/dropdown-menu.tsx:163<br>src/components/ui/dropdown-menu.tsx:30<br>src/components/ui/dropdown-menu.tsx:94 |
-| `--hig-cmp-menu-item-px` | `1rem` | src/components/ui/select.tsx:136 |
+| `--hig-cmp-menu-item-px` | `1rem` | src/components/ui/select.tsx:137 |
 | `--hig-cmp-menu-min-w` | `11.5rem` | src/components/ui/dropdown-menu.tsx:51<br>src/components/ui/dropdown-menu.tsx:72 |
 | `--hig-cmp-menu-radius` | `var(--hig-shape-08)` | src/components/ui/dropdown-menu.tsx:51<br>src/components/ui/dropdown-menu.tsx:72 |
-| `--hig-cmp-menu-separator` | `var(--hig-color-separator)` | src/components/ui/dropdown-menu.tsx:178<br>src/components/ui/select.tsx:161 |
+| `--hig-cmp-menu-separator` | `var(--hig-color-separator)` | src/components/ui/dropdown-menu.tsx:178<br>src/components/ui/select.tsx:162 |
 
-## popover（4）
+## popover（1）
 
 | 槽位 | 默认 | 使用处 |
 | --- | --- | --- |
-| `--hig-cmp-popover-bg` | `var(--hig-color-material-sheet)` | src/components/ui/select.tsx:89 |
-| `--hig-cmp-popover-blur` | `20px` | src/components/ui/select.tsx:89 |
-| `--hig-cmp-popover-border` | `var(--hig-color-separator-01)` | src/components/ui/select.tsx:89 |
-| `--hig-cmp-popover-radius` | `var(--hig-shape-08)` | src/components/ui/select.tsx:89 |
+| `--hig-cmp-popover-radius` | `var(--hig-shape-08)` | src/components/ui/select.tsx:90 |
 
 ## progress（3）
 
@@ -271,11 +268,10 @@
 | --- | --- | --- |
 | `--hig-cmp-separator` | `var(--hig-color-separator-01)` | src/components/ui/separator.tsx:11<br>src/components/ui/separator.tsx:23 |
 
-## sheet（8）
+## sheet（7）
 
 | 槽位 | 默认 | 使用处 |
 | --- | --- | --- |
-| `--hig-cmp-sheet-bg` | `var(--hig-color-surface-01)` | src/components/ui/sheet.tsx:45 |
 | `--hig-cmp-sheet-close-fg` | `var(--hig-color-label)` | src/components/ui/sheet.tsx:88 |
 | `--hig-cmp-sheet-close-inset` | `0` | src/components/ui/sheet.tsx:88 |
 | `--hig-cmp-sheet-close-size` | `3rem` | src/components/ui/sheet.tsx:88 |
@@ -312,7 +308,7 @@
 
 | 槽位 | 默认 | 使用处 |
 | --- | --- | --- |
-| `--hig-cmp-table-bg` | `var(--hig-color-surface-02)` | src/components/ui/table.tsx:18 |
+| `--hig-cmp-table-bg` | `var(--hig-glass-material-panel)` | src/components/ui/table.tsx:18 |
 | `--hig-cmp-table-border` | `var(--hig-color-separator-01)` | src/components/ui/table.tsx:18 |
 | `--hig-cmp-table-caption-fg` | `var(--hig-color-label-secondary)` | src/components/ui/table.tsx:111 |
 | `--hig-cmp-table-cell-px` | `1rem` | src/components/ui/table.tsx:79<br>src/components/ui/table.tsx:95 |

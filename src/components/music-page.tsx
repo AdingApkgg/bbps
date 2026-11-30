@@ -121,7 +121,7 @@ export function MusicPage() {
               }}
               className="overflow-hidden"
             >
-              <div className="mt-2 space-y-4 rounded-sm bg-(--hig-color-surface-02) p-4">
+              <div className="mt-2 space-y-4 rounded-sm bg-(--hig-glass-material-panel) bg-[image:var(--hig-glass-refraction-02)] backdrop-blur-(--hig-glass-blur-sm) backdrop-saturate-(--hig-glass-saturate) p-4">
                 {/* API endpoint */}
                 <div className="space-y-2">
                   <label htmlFor="music-api-endpoint" className="text-body-02 font-medium">
@@ -148,7 +148,7 @@ export function MusicPage() {
                     {playlists.map((p, i) => (
                       <div
                         key={i}
-                        className="flex items-center gap-2 bg-(--hig-color-surface-01) px-3 py-2 text-body-02"
+                        className="flex items-center gap-2 bg-(--hig-glass-material-panel) bg-[image:var(--hig-glass-refraction-02)] backdrop-blur-(--hig-glass-blur-sm) backdrop-saturate-(--hig-glass-saturate) px-3 py-2 text-body-02"
                       >
                         <span className="font-medium">{p.label}</span>
                         <span className="text-(--hig-color-label-secondary)">—</span>
@@ -297,7 +297,7 @@ export function MusicPage() {
                   ) : (
                     <div
                       data-list-group
-                      className="overflow-hidden rounded-sm bg-(--hig-color-surface-02)"
+                      className="overflow-hidden rounded-sm bg-(--hig-glass-material-panel) bg-[image:var(--hig-glass-refraction-02)] backdrop-blur-(--hig-glass-blur-sm) backdrop-saturate-(--hig-glass-saturate)"
                     >
                       {tracks.map((track, tIdx) => {
                         const isActive = playingPlaylist === pIdx && currentTrackIdx === tIdx

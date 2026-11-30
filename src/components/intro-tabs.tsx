@@ -30,7 +30,7 @@ export function IntroTabs() {
   const ctaHrefs = [`${prefix}/downloads`, `${prefix}/commands`, `${prefix}/downloads`]
 
   return (
-    <section className="border-b bg-(--hig-color-surface-01)">
+    <section className="border-b-(--hig-glass-edge) bg-(--hig-glass-material-panel) bg-[image:var(--hig-glass-refraction-02)] backdrop-blur-(--hig-glass-blur-sm) backdrop-saturate-(--hig-glass-saturate)">
       <div className="container-page py-12 md:py-20">
         {/* 标题 */}
         <FadeIn>
@@ -76,7 +76,7 @@ export function IntroTabs() {
                 ease: EASE_ENTRANCE
               }}
             >
-              <div className="rounded-sm bg-(--hig-color-surface-01) p-5">
+              <div className="rounded-sm bg-(--hig-glass-material-panel) bg-[image:var(--hig-glass-refraction-02)] backdrop-blur-(--hig-glass-blur-sm) backdrop-saturate-(--hig-glass-saturate) p-5">
                 <h3 className="text-body-01 font-semibold">{tabs[active].heading}</h3>
                 <div className="mt-2 space-y-2 text-body-02 text-(--hig-color-label-secondary)">
                   {(tabs[active].content as string).split('\n').map((line: string, j: number) => (

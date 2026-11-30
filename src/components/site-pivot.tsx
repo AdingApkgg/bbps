@@ -18,7 +18,7 @@ export function SitePivot() {
   const isActive = (href: string) => pathname === href || pathname === `${href}/`
 
   return (
-    <div data-pivot className="hidden w-full border-b bg-(--hig-color-surface-01)">
+    <div data-pivot className="hidden w-full">
       <nav className="container-page flex h-11 items-stretch gap-1 overflow-x-auto">
         {items.map((item) => (
           <Link

@@ -24,7 +24,7 @@ export function Navbar() {
   const donate = getDonateItem(locale === 'en' ? '/en' : '', dict)
 
   return (
-    <header className="sticky top-0 z-(--hig-layer-header) h-14 w-full bg-(--hig-color-surface-01) shadow-sm">
+    <header className="sticky top-0 z-(--hig-layer-header) h-14 w-full border-b border-(--hig-glass-edge)">
       {/* 导航在左侧栏（[data-rail]），顶栏只留 logo、语言开关和窄屏菜单 */}
       <div className="container-page flex h-full items-center">
         {/* Logo */}

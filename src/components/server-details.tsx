@@ -80,7 +80,10 @@ export function ServerDetails() {
         )}
       </div>
 
-      <div data-list-group className="overflow-hidden rounded-sm bg-(--hig-color-surface-02)">
+      <div
+        data-list-group
+        className="overflow-hidden rounded-sm bg-(--hig-glass-material-panel) bg-[image:var(--hig-glass-refraction-02)] backdrop-blur-(--hig-glass-blur-sm) backdrop-saturate-(--hig-glass-saturate)"
+      >
         {loading && (
           <div className="grid gap-3 px-4 py-4 sm:grid-cols-2">
             {Array.from({ length: 8 }).map((_, i) => (

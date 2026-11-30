@@ -153,6 +153,34 @@
   --hig-color-material-bar: var(--hig-palette-neutral-a82);
   --hig-color-material-sheet: var(--hig-palette-neutral-a86);
 
+  /* ── 液态玻璃 ──────────────────────────────────────────────────────
+   * 折射高光铺在材质底下模拟玻璃厚边：只调 blur 和透明度做不出「厚度」。
+   * 三档 blur 对应 顶栏/播放条 → 浮层 → 抽屉，越靠前越厚。
+   * ----------------------------------------------------------------- */
+  --hig-glass-refraction-01: radial-gradient(
+    120% 140% at 0% 0%,
+    rgba(255, 255, 255, 0.55) 0%,
+    rgba(255, 255, 255, 0) 58%
+  );
+  --hig-glass-refraction-02: radial-gradient(
+    120% 140% at 100% 0%,
+    rgba(255, 255, 255, 0.4) 0%,
+    rgba(255, 255, 255, 0) 62%
+  );
+  --hig-glass-material-bar: rgba(249, 249, 249, 0.62);
+  --hig-glass-material-sheet: rgba(252, 252, 253, 0.72);
+  /* 侧栏要透出画布色，做实了就看着像不透明的灰板 */
+  --hig-glass-material-rail: rgba(250, 250, 251, 0.58);
+  --hig-glass-material-dock: rgba(249, 249, 249, 0.66);
+  --hig-glass-material-panel: rgba(251, 251, 252, 0.78);
+  --hig-glass-edge: rgba(255, 255, 255, 0.62);
+  --hig-glass-edge-shadow: rgba(0, 0, 0, 0.1);
+  --hig-glass-blur-sm: 16px;
+  --hig-glass-blur-md: 26px;
+  --hig-glass-blur-lg: 36px;
+  --hig-glass-saturate: 1.8;
+  --hig-glass-saturate-strong: 2.1;
+
   /* 画布与层：分组列表底 + 白卡 */
   --hig-color-surface: var(--hig-palette-neutral-048);
   --hig-color-surface-01: var(--hig-palette-white);
@@ -281,6 +309,25 @@
     --hig-color-material-bar: var(--hig-palette-neutral-a82-2);
     --hig-color-material-sheet: var(--hig-palette-neutral-a88);
 
+    /* 暗色玻璃：折射降到 0.1 级，提上去会发灰雾 */
+    --hig-glass-refraction-01: radial-gradient(
+      120% 140% at 0% 0%,
+      rgba(255, 255, 255, 0.14) 0%,
+      rgba(255, 255, 255, 0) 58%
+    );
+    --hig-glass-refraction-02: radial-gradient(
+      120% 140% at 100% 0%,
+      rgba(255, 255, 255, 0.09) 0%,
+      rgba(255, 255, 255, 0) 62%
+    );
+    --hig-glass-material-bar: rgba(28, 28, 30, 0.6);
+    --hig-glass-material-sheet: rgba(38, 38, 41, 0.7);
+    --hig-glass-material-rail: rgba(24, 24, 26, 0.56);
+    --hig-glass-material-dock: rgba(30, 30, 32, 0.64);
+    --hig-glass-material-panel: rgba(34, 34, 37, 0.76);
+    --hig-glass-edge: rgba(255, 255, 255, 0.12);
+    --hig-glass-edge-shadow: rgba(0, 0, 0, 0.55);
+
     /* 纯黑画布、#1C1C1E 卡、#2C2C2E 抬升 */
     --hig-color-surface: var(--hig-palette-black);
     --hig-color-surface-01: var(--hig-palette-neutral-820);
@@ -390,6 +437,25 @@
   --hig-color-fill-quaternary: var(--hig-palette-neutral-a24);
   --hig-color-material-bar: var(--hig-palette-neutral-a82-2);
   --hig-color-material-sheet: var(--hig-palette-neutral-a88);
+
+  /* 与 prefers-color-scheme 暗块同一份值，改动一起改 */
+  --hig-glass-refraction-01: radial-gradient(
+    120% 140% at 0% 0%,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0) 58%
+  );
+  --hig-glass-refraction-02: radial-gradient(
+    120% 140% at 100% 0%,
+    rgba(255, 255, 255, 0.09) 0%,
+    rgba(255, 255, 255, 0) 62%
+  );
+  --hig-glass-material-bar: rgba(28, 28, 30, 0.6);
+  --hig-glass-material-sheet: rgba(38, 38, 41, 0.7);
+  --hig-glass-material-rail: rgba(24, 24, 26, 0.56);
+  --hig-glass-material-dock: rgba(30, 30, 32, 0.64);
+  --hig-glass-material-panel: rgba(34, 34, 37, 0.76);
+  --hig-glass-edge: rgba(255, 255, 255, 0.12);
+  --hig-glass-edge-shadow: rgba(0, 0, 0, 0.55);
 
   /* 纯黑画布、#1C1C1E 卡、#2C2C2E 抬升 */
   --hig-color-surface: var(--hig-palette-black);

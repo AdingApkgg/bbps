@@ -402,12 +402,15 @@ export function CommandBrowser({
       </div>
 
       {filtered.length === 0 ? (
-        <p className="rounded-sm bg-(--hig-color-surface-02) py-12 text-center text-body-02 text-(--hig-color-label-secondary)">
+        <p className="rounded-sm bg-(--hig-glass-material-panel) bg-[image:var(--hig-glass-refraction-02)] backdrop-blur-(--hig-glass-blur-sm) backdrop-saturate-(--hig-glass-saturate) py-12 text-center text-body-02 text-(--hig-color-label-secondary)">
           {t.noResults}
         </p>
       ) : (
         <>
-          <ul data-list-group className="overflow-hidden rounded-sm bg-(--hig-color-surface-02)">
+          <ul
+            data-list-group
+            className="overflow-hidden rounded-sm bg-(--hig-glass-material-panel) bg-[image:var(--hig-glass-refraction-02)] backdrop-blur-(--hig-glass-blur-sm) backdrop-saturate-(--hig-glass-saturate)"
+          >
             {visible.map((entry) =>
               entry.kind === 'group' ? (
                 <GroupItem

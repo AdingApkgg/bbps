@@ -57,7 +57,10 @@ export function CommunitySection() {
         <p className="mt-1 text-headline-sm text-(--hig-color-label-secondary)">{d.subtitle}</p>
       </FadeIn>
 
-      <div data-list-group className="mt-6 overflow-hidden rounded-sm bg-(--hig-color-surface-02)">
+      <div
+        data-list-group
+        className="mt-6 overflow-hidden rounded-sm bg-(--hig-glass-material-panel) bg-[image:var(--hig-glass-refraction-02)] backdrop-blur-(--hig-glass-blur-sm) backdrop-saturate-(--hig-glass-saturate)"
+      >
         {communityGroups.map((group, i) => {
           const Icon = PLATFORM_ICONS[group.platform] ?? ExternalLink
           const color = PLATFORM_COLORS[group.platform] ?? 'text-(--hig-color-label-secondary)'

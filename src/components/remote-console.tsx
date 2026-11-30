@@ -115,7 +115,10 @@ export function RunFeedback({ feedback }: { feedback: Feedback }) {
   if (!feedback) return null
   // 结果是暂态的一条，不是多行内容：用分组底 + 状态色图标，不描边
   return (
-    <div className="flex gap-2 rounded-sm bg-(--hig-color-surface-02) p-3" role="status">
+    <div
+      className="flex gap-2 rounded-sm bg-(--hig-glass-material-panel) bg-[image:var(--hig-glass-refraction-02)] backdrop-blur-(--hig-glass-blur-sm) backdrop-saturate-(--hig-glass-saturate) p-3"
+      role="status"
+    >
       {feedback.kind === 'ok' ? (
         <Check className="h-4 w-4 shrink-0 text-(--hig-color-success)" />
       ) : (

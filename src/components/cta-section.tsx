@@ -90,7 +90,10 @@ export function CtaSection() {
       </FadeIn>
 
       <FadeIn delay={0.1} className="mt-6">
-        <ul data-list-group className="overflow-hidden rounded-sm bg-(--hig-color-surface-02)">
+        <ul
+          data-list-group
+          className="overflow-hidden rounded-sm bg-(--hig-glass-material-panel) bg-[image:var(--hig-glass-refraction-02)] backdrop-blur-(--hig-glass-blur-sm) backdrop-saturate-(--hig-glass-saturate)"
+        >
           {features.map((feature) => {
             const inner = (
               <>

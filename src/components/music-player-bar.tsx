@@ -245,7 +245,7 @@ export function MusicPlayerBar() {
         animate={{ y: 0 }}
         transition={{ duration: overlayMs, ease: EASE_ENTRANCE }}
         data-dock
-        className="pointer-events-auto fixed inset-x-0 bottom-0 z-(--hig-layer-dock-player) border-t bg-(--hig-color-surface)"
+        className="pointer-events-auto fixed inset-x-0 bottom-0 z-(--hig-layer-dock-player)"
       >
         <SeekBar
           value={time}

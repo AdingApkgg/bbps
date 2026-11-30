@@ -75,7 +75,7 @@ export function ServerStats() {
       <FadeIn delay={0.05} className="mt-6">
         <dl
           data-divider
-          className="grid grid-cols-2 rounded-sm bg-(--hig-color-surface-02) sm:grid-cols-4"
+          className="grid grid-cols-2 rounded-sm bg-(--hig-glass-material-panel) bg-[image:var(--hig-glass-refraction-02)] backdrop-blur-(--hig-glass-blur-sm) backdrop-saturate-(--hig-glass-saturate) sm:grid-cols-4"
         >
           {metrics.map((m) => (
             <div key={m.label} className="px-4 py-3">
@@ -103,7 +103,10 @@ export function ServerStats() {
           {dict.stats.onlinePlayers}
         </GroupTitle>
 
-        <div data-list-group className="overflow-hidden rounded-sm bg-(--hig-color-surface-02)">
+        <div
+          data-list-group
+          className="overflow-hidden rounded-sm bg-(--hig-glass-material-panel) bg-[image:var(--hig-glass-refraction-02)] backdrop-blur-(--hig-glass-blur-sm) backdrop-saturate-(--hig-glass-saturate)"
+        >
           {loading && (
             <div className="space-y-3 px-4 py-3">
               {Array.from({ length: 5 }).map((_, i) => (

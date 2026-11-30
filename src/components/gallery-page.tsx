@@ -127,7 +127,7 @@ export function GalleryPage({ images }: GalleryPageProps) {
           <button
             type="button"
             aria-label={dict.gallery.prev}
-            className="absolute left-4 top-1/2 -translate-y-1/2 bg-(--hig-color-surface) p-2 text-(--hig-color-label) transition-colors duration-fast-01 hover:bg-(--hig-color-fill-secondary)"
+            className="absolute left-4 top-1/2 -translate-y-1/2 bg-(--hig-glass-material-bar) bg-[image:var(--hig-glass-refraction-01)] backdrop-blur-(--hig-glass-blur-sm) backdrop-saturate-(--hig-glass-saturate) p-2 text-(--hig-color-label) transition-colors duration-fast-01 hover:bg-(--hig-color-fill-secondary)"
             onClick={() => setLightboxIndex((prev) => (prev! - 1 + images.length) % images.length)}
           >
             <svg
@@ -166,7 +166,7 @@ export function GalleryPage({ images }: GalleryPageProps) {
           <button
             type="button"
             aria-label={dict.gallery.next}
-            className="absolute right-4 top-1/2 -translate-y-1/2 bg-(--hig-color-surface) p-2 text-(--hig-color-label) transition-colors duration-fast-01 hover:bg-(--hig-color-fill-secondary)"
+            className="absolute right-4 top-1/2 -translate-y-1/2 bg-(--hig-glass-material-bar) bg-[image:var(--hig-glass-refraction-01)] backdrop-blur-(--hig-glass-blur-sm) backdrop-saturate-(--hig-glass-saturate) p-2 text-(--hig-color-label) transition-colors duration-fast-01 hover:bg-(--hig-color-fill-secondary)"
             onClick={() => setLightboxIndex((prev) => (prev! + 1) % images.length)}
           >
             <svg
@@ -188,7 +188,7 @@ export function GalleryPage({ images }: GalleryPageProps) {
           <button
             type="button"
             aria-label={dict.gallery.close}
-            className="absolute right-4 top-4 bg-(--hig-color-surface) p-2 text-(--hig-color-label) transition-colors duration-fast-01 hover:bg-(--hig-color-fill-secondary)"
+            className="absolute right-4 top-4 bg-(--hig-glass-material-bar) bg-[image:var(--hig-glass-refraction-01)] backdrop-blur-(--hig-glass-blur-sm) backdrop-saturate-(--hig-glass-saturate) p-2 text-(--hig-color-label) transition-colors duration-fast-01 hover:bg-(--hig-color-fill-secondary)"
             onClick={() => setLightboxIndex(null)}
           >
             <svg

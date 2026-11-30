@@ -74,7 +74,7 @@ HIG 的版式不是卡片堆：内容分「组」，一组是一块填充容器�
 | `--hig-color-highlight` | 焦点环 | 对相邻两个 layer 都 ≥ 3:1 |
 | `--hig-color-separator-01` / `-variant` | 分隔线、浮层描边 | 可见即可，不承载文字 |
 
-已知陷阱：材质面板（`--hig-material-sheet` = `blur(20px) saturate(180%)`）透出下层后，
+已知陷阱：玻璃面（`backdrop-filter: blur()` + 半透明底）透出下层后，
 `label-secondary` 会掉到 4.02:1——所以抽屉/侧栏条目统一用主前景，靠 `aria-current` 与底色表示激活，不靠压暗文字。
 
 ## 三、布局语汇：组，不是卡
@@ -84,18 +84,18 @@ HIG 的版式不是卡片堆：内容分「组」，一组是一块填充容器�
 1. 页头左对齐：`text-display-lg` 标题 + `text-headline-sm` 副题，`pt-8 pb-16 md:pt-12 md:pb-24`。
    全站页面的页头间距就是这个值，新页面照抄 `music-page.tsx` / `server-stats.tsx` 那几处，不要自创 `pt-10`。
 2. 区块抬头在容器外：`mb-2 px-4 text-label font-semibold text-(--hig-color-label-secondary)`，可有右侧 `aside`（计数 Badge、开关、刷新按钮）。
-3. 容器：`rounded-sm bg-(--hig-color-surface-02)`，**零边框零阴影**。
+3. 容器：`rounded-sm bg-(--hig-glass-material-panel) bg-[image:var(--hig-glass-refraction-02)] backdrop-blur-(--hig-glass-blur-sm) backdrop-saturate-(--hig-glass-saturate)`，**零边框零阴影**；内容面板用比栏更实一档的 `--hig-glass-material-panel` 与 `blur-sm`，模糊太重正文读不清。
 4. 容器内的行一律 `data-list-item`；容器本身 `data-list-group`。分隔线与缩进由 `hig.css` 的 `[data-list-item]::after` 统一画（从 1rem 缩进、末项自动消失），**不要在行上手写 `border-b … last:border-b-0`**。
 5. 行内：图标/头像在左，标题 + 说明两行在左对齐的 `min-w-0 flex-1` 里，行尾是 chevron 或数值；`hover:bg-(--hig-color-fill-hover) active:bg-(--hig-color-fill-pressed)` 加 `duration-fast-02`。
 
 可用的现成件：
 
 - `Card` / `CardHeader` / `CardTitle` / `CardContent` —— 一个组就是一张 `Card`（内部已带 `data-slot="card"` 与 `data-list-group`），行用 `CardRow` 或 `data-list-item`。
-  `card.tsx:18` 自身就是 `overflow-hidden rounded-sm bg-(--hig-color-surface-02)` 的一块填充容器：叫 Card 只是沿用旧名，形制是 iOS 分组区段，不是带边框投影的卡片。
+  `card.tsx:21` 自身就是一块玻璃填充容器：叫 Card 只是沿用旧名，形制是 iOS 分组区段，不是带边框投影的卡片。
 - `ListRow` 式行（`<li data-list-item>` + 上面的行内结构）用于纯链接/按钮列表。
-- 表格：`Table` 自带底色/圆角/横向滚动，**不要再套 `overflow-x-auto rounded-sm bg-(--hig-color-surface-02)` 的 div**（会叠两层底、两个滚动盒）；行分隔线已统一到 0.5px `separator-variant`，表头 13px/600 不放大写。
+- 表格：`Table` 自带底色/圆角/横向滚动，**不要再套 `overflow-x-auto rounded-sm` + 玻璃底 的 div**（会叠两层底、两个滚动盒）；行分隔线已统一到 0.5px `separator-variant`，表头 13px/600 不放大写。
 - 指标：`grid` + `data-divider`（`src/styles/hig.css` 画 0.5px 竖线，2 列时每行首格自动不画），**不要用 Tailwind 的 `divide-x`**：它生成 `:where(...)` 零特异性选择器，`border-color` 会被 `@layer base` 的 `*` 改回 `separator-01`，颜色淡不下来。
-- 第三方面板（评论、地图这类接管 DOM 的）：外壳用一块裸 `rounded-sm bg-(--hig-color-surface-02)`，不强行套 `data-list-group`。
+- 第三方面板（评论、地图这类接管 DOM 的）：外壳自己写玻璃底，不强行套 `data-list-group`。
 - 分组多而独立时，每组各给一块 `linked` 或独立容器（组之间留 `space-y-6`），小标题始终留在容器外。
 
 分组容器的 `data-slot="card"` / `data-list-item` 也是 HIG 样式表的挂点：`hig.css` 不再靠 `article`、
@@ -106,7 +106,7 @@ HIG 的版式不是卡片堆：内容分「组」，一组是一块填充容器�
 浮层是唯一允许投影、材质、描边的地方，且只挂在语义钩子上：
 
 - 菜单 `[role='menu']`、对话框 `[role='dialog']`、`[data-slot='sheet']`、`[data-slot='popover']`、`[data-slot='select-content']`。
-- 新建自绘浮层必须补 `data-slot="popover"`；不要再写 `.rounded-sm.bg-\(--hig-color-surface-02\)` 这种类名选择器当浮层判据（分组容器会被误伤）。
+- 新建自绘浮层必须补 `data-slot="popover"`；不要再写 `.rounded-sm.bg-\(--hig-color-surface-02\)` 这类类名选择器当浮层判据（分组容器现在是玻璃底，会被误伤）。
 - 内层下拉面板（listbox）不重复描边与影，由外层面板承担。
 
 ## 五、层叠
@@ -133,10 +133,19 @@ HIG 的版式不是卡片堆：内容分「组」，一组是一块填充容器�
 
 ## 六、材质
 
-| 用途 | 令牌 |
-| --- | --- |
-| 顶栏 / 底栏 | `--hig-material-bar`（0.85 + `blur(20px)`），`hig.css` 钩 `header.sticky` 与底部固定条 |
-| 抽屉 / sheet / 弹窗 | `--hig-material-sheet`（0.9 + `blur(24px) saturate(180%)`） |
+全部玻璃材质集中在 `--hig-glass-*` 组（材质 / 折射 / 描边 / blur 三档 / 饱和度两档），`hig.css` 按语义钩子取用，
+不要再手写 `bg-white/70 backdrop-blur`。三档 blur 固定分工，串档会让层级看起来一样厚。
+
+| 用途 | 材质 | 模糊 |
+| --- | --- | --- |
+| 顶栏 / 播放条 / 提示条 | `--hig-glass-material-bar` / `-dock` | `--hig-glass-blur-sm`(16px) |
+| 侧栏 | `--hig-glass-material-rail` | `--hig-glass-blur-lg`(36px) |
+| 抽屉 / sheet / 弹窗 / 菜单 / select | `--hig-glass-material-sheet` | `--hig-glass-blur-md`(26px) + `saturate-strong` |
+| 内容面板 / 分组容器 | `--hig-glass-material-panel` | `--hig-glass-blur-sm`(16px) |
+
+每条玻璃面都要带 `border-color: var(--hig-glass-edge)` 与 `--hig-glass-edge-shadow` 内外高光：只调透明度做不出玻璃厚度。
+新增玻璃面必须同步 `src/app/globals.css` 两处降级块（`@supports not (backdrop-filter)` 与
+`@media (prefers-reduced-transparency: reduce)`）：关掉模糊就要一起撤 `background-image`，否则半透明白罩在实底上发灰。
 | 浮层投影 | `--hig-shadow-overlay`（单层淡影，暖色推进感） |
 | 实心按钮 / 开关与滑块拇指 | `--hig-shadow-thumb`（开关、滑块）；按钮用 `shadow-sm` |
 

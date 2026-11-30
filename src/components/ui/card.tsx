@@ -18,7 +18,7 @@ const Card = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElemen
     <div
       ref={ref}
       className={cn(
-        'overflow-hidden rounded-(--hig-cmp-card-radius,var(--hig-shape-control)) bg-(--hig-cmp-card-bg,var(--hig-color-surface-02))',
+        'overflow-hidden rounded-(--hig-cmp-card-radius,var(--hig-shape-control)) bg-(--hig-cmp-card-bg,var(--hig-glass-material-panel)) bg-[image:var(--hig-glass-refraction-02)] backdrop-blur-(--hig-glass-blur-sm) backdrop-saturate-(--hig-glass-saturate)',
         className
       )}
       data-slot="card"

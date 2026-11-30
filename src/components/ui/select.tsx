@@ -49,7 +49,7 @@ const SelectScrollUpButton = React.forwardRef<
   <SelectPrimitive.ScrollUpButton
     ref={ref}
     className={cn(
-      'flex h-8 cursor-default items-center justify-center bg-(--hig-color-material-sheet) backdrop-blur-[20px]',
+      'flex h-8 cursor-default items-center justify-center bg-(--hig-glass-material-sheet) backdrop-blur-(--hig-glass-blur-md)',
       className
     )}
     {...props}
@@ -66,7 +66,7 @@ const SelectScrollDownButton = React.forwardRef<
   <SelectPrimitive.ScrollDownButton
     ref={ref}
     className={cn(
-      'flex h-8 cursor-default items-center justify-center bg-(--hig-color-material-sheet) backdrop-blur-[20px]',
+      'flex h-8 cursor-default items-center justify-center bg-(--hig-glass-material-sheet) backdrop-blur-(--hig-glass-blur-md)',
       className
     )}
     {...props}
@@ -85,8 +85,9 @@ const SelectContent = React.forwardRef<
       ref={ref}
       data-slot="select-content"
       className={cn(
-        // 菜单浮层：材质底（半透明 + 模糊）、0.5px 发丝边；单层淡影 + 短淡入，位移只有 2px
-        'rounded-(--hig-cmp-popover-radius,var(--hig-shape-08)) border-(length:--hig-size-hairline) border-(--hig-cmp-popover-border,var(--hig-color-separator-01)) bg-(--hig-cmp-popover-bg,var(--hig-color-material-sheet)) backdrop-blur-(--hig-cmp-popover-blur,20px) backdrop-saturate-[180%]',
+        // 菜单浮层：玻璃面（折射高光 + 材质底 + 深模糊，与 hig.css 的浮层同材质）、0.5px 厚边；
+        // 单层淡影 + 短淡入，位移只有 2px
+        'rounded-(--hig-cmp-popover-radius,var(--hig-shape-08)) border-(length:--hig-size-hairline) border-(--hig-glass-edge) bg-(--hig-glass-material-sheet) bg-[image:var(--hig-glass-refraction-01)] backdrop-blur-(--hig-glass-blur-md) backdrop-saturate-(--hig-glass-saturate-strong)',
         'data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0',
         'data-[state=open]:duration-fast-02 data-[state=closed]:duration-fast-02',
         'data-[state=open]:ease-entrance data-[state=closed]:ease-exit',

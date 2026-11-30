@@ -173,7 +173,7 @@ export function CommandsPage() {
             <CardContent className="space-y-3">
               <CrabDeckCalculator onOutput={setCalcOutput} />
               {calcOutput && (
-                <div className="flex flex-wrap items-center gap-2 rounded-sm bg-(--hig-color-surface-01) p-3 shadow-sm">
+                <div className="flex flex-wrap items-center gap-2 rounded-sm bg-(--hig-glass-material-panel) bg-[image:var(--hig-glass-refraction-02)] backdrop-blur-(--hig-glass-blur-sm) backdrop-saturate-(--hig-glass-saturate) p-3">
                   <code className="flex-1 break-all font-mono text-label">{calcOutput}</code>
                   <Button
                     variant="outline"

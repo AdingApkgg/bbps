@@ -15,7 +15,7 @@ const Table = React.forwardRef<HTMLTableElement, React.HTMLAttributes<HTMLTableE
   ({ className, ...props }, ref) => (
     <div
       data-slot="table-wrap"
-      className="relative w-full overflow-auto rounded-(--hig-cmp-table-radius,var(--hig-shape-control)) border-(length:--hig-size-hairline) border-(--hig-cmp-table-border,var(--hig-color-separator-01)) bg-(--hig-cmp-table-bg,var(--hig-color-surface-02))"
+      className="relative w-full overflow-auto rounded-(--hig-cmp-table-radius,var(--hig-shape-control)) border-(length:--hig-size-hairline) border-(--hig-cmp-table-border,var(--hig-color-separator-01)) bg-(--hig-cmp-table-bg,var(--hig-glass-material-panel)) bg-[image:var(--hig-glass-refraction-02)] backdrop-blur-(--hig-glass-blur-sm) backdrop-saturate-(--hig-glass-saturate)"
     >
       <table
         ref={ref}

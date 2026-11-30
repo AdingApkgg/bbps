@@ -113,7 +113,7 @@ export function GlobalStats() {
     return (
       <section>
         {heading}
-        <div className="grid gap-2 rounded-sm bg-(--hig-color-surface-02) p-4 sm:grid-cols-2">
+        <div className="grid gap-2 rounded-sm bg-(--hig-glass-material-panel) bg-[image:var(--hig-glass-refraction-02)] backdrop-blur-(--hig-glass-blur-sm) backdrop-saturate-(--hig-glass-saturate) p-4 sm:grid-cols-2">
           {Array.from({ length: 8 }).map((_, i) => (
             <Skeleton key={i} className="h-9 w-full" />
           ))}
@@ -126,7 +126,7 @@ export function GlobalStats() {
     return (
       <section>
         {heading}
-        <p className="rounded-sm bg-(--hig-color-surface-02) px-4 py-8 text-center text-body-02 text-(--hig-color-error)">
+        <p className="rounded-sm bg-(--hig-glass-material-panel) bg-[image:var(--hig-glass-refraction-02)] backdrop-blur-(--hig-glass-blur-sm) backdrop-saturate-(--hig-glass-saturate) px-4 py-8 text-center text-body-02 text-(--hig-color-error)">
           {t.error}
         </p>
       </section>
@@ -153,7 +153,7 @@ export function GlobalStats() {
               </h3>
               <dl
                 data-list-group
-                className="overflow-hidden rounded-sm bg-(--hig-color-surface-02)"
+                className="overflow-hidden rounded-sm bg-(--hig-glass-material-panel) bg-[image:var(--hig-glass-refraction-02)] backdrop-blur-(--hig-glass-blur-sm) backdrop-saturate-(--hig-glass-saturate)"
               >
                 {rows.map((row) => (
                   <StatRow
@@ -172,7 +172,10 @@ export function GlobalStats() {
             <h3 className="mb-1 px-4 text-label font-semibold text-(--hig-color-label-secondary)">
               {t.globalLoot}
             </h3>
-            <dl data-list-group className="overflow-hidden rounded-sm bg-(--hig-color-surface-02)">
+            <dl
+              data-list-group
+              className="overflow-hidden rounded-sm bg-(--hig-glass-material-panel) bg-[image:var(--hig-glass-refraction-02)] backdrop-blur-(--hig-glass-blur-sm) backdrop-saturate-(--hig-glass-saturate)"
+            >
               {loot.map((r) => (
                 <StatRow key={r.id} label={r.name} value={formatCompact(r.value, locale)} />
               ))}
@@ -186,7 +189,10 @@ export function GlobalStats() {
               <Terminal className="h-3.5 w-3.5" />
               {t.globalTopCommands}
             </h3>
-            <ul data-list-group className="overflow-hidden rounded-sm bg-(--hig-color-surface-02)">
+            <ul
+              data-list-group
+              className="overflow-hidden rounded-sm bg-(--hig-glass-material-panel) bg-[image:var(--hig-glass-refraction-02)] backdrop-blur-(--hig-glass-blur-sm) backdrop-saturate-(--hig-glass-saturate)"
+            >
               {topCommands.map((cmd, i) => {
                 const max = topCommands[0].count || 1
                 return (

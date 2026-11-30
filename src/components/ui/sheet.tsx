@@ -42,7 +42,7 @@ SheetOverlay.displayName = SheetPrimitive.Overlay.displayName
 const sheetVariants = cva(
   [
     // 抽屉：表层材质（hig.css 钩 popover/dialog 给材质与影）、面板自身滑入
-    'fixed z-(--hig-layer-modal) flex flex-col gap-4 bg-(--hig-cmp-sheet-bg,var(--hig-color-surface-01)) p-(--hig-cmp-sheet-p,1rem) shadow-(--hig-color-scrim)',
+    'fixed z-(--hig-layer-modal) flex flex-col gap-4 p-(--hig-cmp-sheet-p,1rem) shadow-(--hig-color-scrim)',
     'data-[state=open]:animate-in data-[state=closed]:animate-out',
     'data-[state=open]:duration-moderate-01 data-[state=closed]:duration-moderate-01',
     'data-[state=open]:ease-entrance data-[state=closed]:ease-exit',

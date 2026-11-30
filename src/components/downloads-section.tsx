@@ -85,7 +85,7 @@ export function DownloadsSection() {
             <TabsContent key={platform} value={platform}>
               <ol
                 data-list-group
-                className="mt-3 overflow-hidden rounded-sm bg-(--hig-color-surface-02)"
+                className="mt-3 overflow-hidden rounded-sm bg-(--hig-glass-material-panel) bg-[image:var(--hig-glass-refraction-02)] backdrop-blur-(--hig-glass-blur-sm) backdrop-saturate-(--hig-glass-saturate)"
               >
                 {d.guide[platform].steps.map((step: string, i: number) => (
                   <li key={i} data-list-item className="flex gap-3 px-4 py-3">
@@ -109,7 +109,10 @@ export function DownloadsSection() {
         {/* 行就是 FadeIn 本身：motion.div 夹在 ul>li 之间会让 `[data-list-group] [data-list-item]`
             选不到行、分隔线失效（display:contents 又会让 opacity/位移动画失效），
             所以这里用 div 当列表容器，行类直接挂在 FadeIn 上。 */}
-        <div data-list-group className="overflow-hidden rounded-sm bg-(--hig-color-surface-02)">
+        <div
+          data-list-group
+          className="overflow-hidden rounded-sm bg-(--hig-glass-material-panel) bg-[image:var(--hig-glass-refraction-02)] backdrop-blur-(--hig-glass-blur-sm) backdrop-saturate-(--hig-glass-saturate)"
+        >
           <FadeIn
             data-list-item
             delay={0.15}

@@ -749,6 +749,7 @@
  * 但仍要交代没它时什么样，否则旧 WebView 里浮层直接透明穿帮。
  * 一律回退成不透明面，不改布局。
  * ------------------------------------------------------------------- */
+/* 玻璃面降级：模糊没了就必须把折射高光一起撤掉，否则半透明白罩在实底上发灰。 */
 @supports not (backdrop-filter: blur(1px)) {
   :root header.sticky,
   :root .fixed.inset-x-0.bottom-0.border-t,
@@ -756,13 +757,45 @@
   :root [data-slot="toast"],
   :root [data-drawer],
   :root [data-slot="popover"],
-  :root [data-slot="select-content"] {
+  :root [data-slot="select-content"],
+  :root [data-list-group] {
     backdrop-filter: none;
+    background-image: none;
     background-color: var(--hig-color-surface-01);
+    border-color: var(--hig-color-separator-01);
   }
   :root [data-drawer],
   :root [data-slot="popover"],
   :root [data-slot="select-content"] {
+    background-color: var(--hig-color-surface-02);
+  }
+  :root [data-list-group] {
+    background-color: var(--hig-color-surface-02);
+  }
+}
+
+/* 关掉透明度（macOS「降低透明度」、Windows 对比度模式）：同一条降级，
+ * 但要抬到浮层的层里 —— 用户选了这个不是想要半透明。 */
+@media (prefers-reduced-transparency: reduce) {
+  :root header.sticky,
+  :root .fixed.inset-x-0.bottom-0.border-t,
+  :root [data-rail],
+  :root [data-slot="toast"],
+  :root [data-drawer],
+  :root [data-slot="popover"],
+  :root [data-slot="select-content"],
+  :root [data-list-group] {
+    backdrop-filter: none;
+    background-image: none;
+    background-color: var(--hig-color-surface-01);
+    border-color: var(--hig-color-separator-01);
+  }
+  :root [data-drawer],
+  :root [data-slot="popover"],
+  :root [data-slot="select-content"] {
+    background-color: var(--hig-color-surface-02);
+  }
+  :root [data-list-group] {
     background-color: var(--hig-color-surface-02);
   }
 }

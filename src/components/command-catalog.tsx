@@ -264,7 +264,7 @@ export function CommandCatalog({
     <div className="space-y-4">
       {/* 搜索框吸在顶栏下：目录很长，滚到一半也能直接改词，不必先滚回去
        *  顶栏高度由 hig.css 钉在 --hig-size-lg（44px），这里跟着走 */}
-      <div className="sticky top-(--hig-size-lg) z-10 -mx-1 bg-(--hig-color-surface) px-1 py-1">
+      <div className="sticky top-(--hig-size-lg) z-10 -mx-1 bg-(--hig-glass-material-bar) bg-[image:var(--hig-glass-refraction-01)] backdrop-blur-(--hig-glass-blur-sm) backdrop-saturate-(--hig-glass-saturate) px-1 py-1">
         <div className="relative">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-(--hig-color-label-secondary)" />
           <Input
@@ -287,7 +287,10 @@ export function CommandCatalog({
         </div>
       </div>
 
-      <div data-list-group className="overflow-hidden rounded-sm bg-(--hig-color-surface-02)">
+      <div
+        data-list-group
+        className="overflow-hidden rounded-sm bg-(--hig-glass-material-panel) bg-[image:var(--hig-glass-refraction-02)] backdrop-blur-(--hig-glass-blur-sm) backdrop-saturate-(--hig-glass-saturate)"
+      >
         {COMMANDS_BY_GROUP.map(({ meta, items }) => {
           const visible = items.filter((i) => matched.has(i))
           if (visible.length === 0) return null
@@ -333,7 +336,7 @@ export function CommandCatalog({
         })}
 
         {matched.size === 0 && (
-          <p className="rounded-sm bg-(--hig-color-surface-02) py-10 text-center text-body-02 text-(--hig-color-label-secondary)">
+          <p className="rounded-sm bg-(--hig-glass-material-panel) bg-[image:var(--hig-glass-refraction-02)] backdrop-blur-(--hig-glass-blur-sm) backdrop-saturate-(--hig-glass-saturate) py-10 text-center text-body-02 text-(--hig-color-label-secondary)">
             {t.noResults}
           </p>
         )}
