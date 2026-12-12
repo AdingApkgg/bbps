@@ -1,4 +1,4 @@
-import type { DictOverride } from '@/lib/i18n'
+import type { Messages } from '@/i18n/request'
 import site from './site.json'
 import meta from './meta.json'
 import nav from './nav.json'
@@ -22,8 +22,8 @@ import community from './community.json'
 import gallery from './gallery.json'
 import music from './music.json'
 
-// 繁體以简体为底做增量覆盖：基准键集变更时只需补齐差异，缺的键自动回退。
-const zhHant: DictOverride = {
+// 编译期按 Messages 对齐 zh 的键结构；缺键、多键、类型不符都过不了 tsc。
+const messages: Messages = {
   site,
   meta,
   nav,
@@ -48,4 +48,4 @@ const zhHant: DictOverride = {
   music
 }
 
-export default zhHant
+export default messages

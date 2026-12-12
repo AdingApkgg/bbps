@@ -1,8 +1,9 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
+import { messageNode } from '@/lib/message-node'
 import { ExternalLink } from 'lucide-react'
-import { useLocale } from '@/contexts/locale-context'
-import { getDictionary } from '@/lib/i18n'
+
 import { Button } from '@/components/ui/button'
 import { FadeIn } from '@/components/motion'
 import communityGroups from '@/data/community.json'
@@ -46,15 +47,14 @@ const PLATFORM_COLORS: Record<string, string> = {
 }
 
 export function CommunitySection() {
-  const locale = useLocale()
-  const dict = getDictionary(locale)
-  const d = dict.community
+  const d = useTranslations('community')
+  const groups = messageNode(d, 'community', 'groups')
 
   return (
     <div className="container-page max-w-2xl pt-8 pb-16 md:pt-12 md:pb-24">
       <FadeIn eager>
-        <h1 className="text-display-lg">{d.title}</h1>
-        <p className="mt-1 text-headline-sm text-(--hig-color-label-secondary)">{d.subtitle}</p>
+        <h1 className="text-display-lg">{d('title')}</h1>
+        <p className="mt-1 text-headline-sm text-(--hig-color-label-secondary)">{d('subtitle')}</p>
       </FadeIn>
 
       <div
@@ -64,7 +64,7 @@ export function CommunitySection() {
         {communityGroups.map((group, i) => {
           const Icon = PLATFORM_ICONS[group.platform] ?? ExternalLink
           const color = PLATFORM_COLORS[group.platform] ?? 'text-(--hig-color-label-secondary)'
-          const meta = d.groups[group.id as keyof typeof d.groups]
+          const meta = groups[group.id as keyof typeof groups]
           return (
             // 行就是 FadeIn 本身，避免 motion.div 夹在组与行之间断了分隔线选择器
             <FadeIn
@@ -84,7 +84,7 @@ export function CommunitySection() {
               </div>
               <Button variant="outline" className="w-full shrink-0 sm:w-auto" asChild>
                 <a href={group.url} target="_blank" rel="noopener noreferrer">
-                  {d.join}
+                  {d('join')}
                   <ExternalLink className="ms-2 h-3.5 w-3.5" />
                 </a>
               </Button>

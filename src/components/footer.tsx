@@ -1,14 +1,15 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import { Eye, FileText, Users } from 'lucide-react'
 import Link from 'next/link'
 import { useLocale } from '@/contexts/locale-context'
 import { useVisitorStats } from '@/hooks/use-visitor-stats'
-import { getDictionary, getIntlLocale, localizeHref } from '@/lib/i18n'
+import { getIntlLocale, localizeHref } from '@/lib/i18n'
 
 export function Footer() {
   const locale = useLocale()
-  const dict = getDictionary(locale)
+  const t = useTranslations()
   const intlLocale = getIntlLocale(locale)
   const { sitePv, siteUv, pagePv } = useVisitorStats()
 
@@ -39,24 +40,24 @@ export function Footer() {
               </span>
             </span>
           </div>
-          <p>{dict.site.copyright}</p>
+          <p>{t('site.copyright')}</p>
           <p className="mx-auto mt-3 max-w-xl text-label leading-relaxed">
-            {dict.footer.disclaimer}{' '}
+            {t('footer.disclaimer')}{' '}
             <a
-              href={dict.footer.fanContentPolicyUrl}
+              href={t('footer.fanContentPolicyUrl')}
               target="_blank"
               rel="noopener noreferrer"
               className="underline transition-colors duration-fast-01 hover:text-(--hig-color-label)"
             >
-              {dict.footer.fanContentPolicy}
+              {t('footer.fanContentPolicy')}
             </a>
           </p>
           <div className="mt-3 flex items-center justify-center gap-4">
             <Link href={localizeHref('/privacy-policy', locale)} className={linkClass}>
-              {dict.nav.privacyPolicy}
+              {t('nav.privacyPolicy')}
             </Link>
             <Link href={localizeHref('/server-rules', locale)} className={linkClass}>
-              {dict.nav.serverRules}
+              {t('nav.serverRules')}
             </Link>
           </div>
         </div>

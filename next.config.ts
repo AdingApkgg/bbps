@@ -1,6 +1,10 @@
 import type { NextConfig } from 'next'
+import createNextIntlPlugin from 'next-intl/plugin'
 
 const isDev = process.env.NODE_ENV === 'development'
+
+/* 把 next-intl/config 指到 src/i18n/request.ts；静态导出下它只做这一件事 */
+const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts')
 
 /** 游戏服务端。CORS 只精确放行 https://30hb.cn，本地开发靠下面的 rewrites 代理绕开 */
 const GAME_API = 'https://webapi.30hb.cn'
@@ -46,4 +50,4 @@ const nextConfig: NextConfig = {
     : {})
 }
 
-export default nextConfig
+export default withNextIntl(nextConfig)

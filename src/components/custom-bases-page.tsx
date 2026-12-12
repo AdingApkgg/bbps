@@ -1,5 +1,6 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import { useMemo, useState } from 'react'
 import {
   ChevronLeft,
@@ -11,7 +12,7 @@ import {
   SquarePen
 } from 'lucide-react'
 import { useLocale } from '@/contexts/locale-context'
-import { getDictionary, getIntlLocale } from '@/lib/i18n'
+import { getIntlLocale } from '@/lib/i18n'
 import { useBaseLevels, useCustomBases, useDebounced } from '@/hooks/use-custom-bases'
 import { customBaseDownloadUrl, type CustomBase, type CustomBaseSort } from '@/lib/api'
 import { baseLevelLabel } from '@/lib/custom-bases'
@@ -46,7 +47,7 @@ const ALL_LEVELS = 'all'
 
 export function CustomBasesPage() {
   const locale = useLocale()
-  const t = getDictionary(locale).maps
+  const t = useTranslations('maps')
 
   const [search, setSearch] = useState('')
   const [level, setLevel] = useState(ALL_LEVELS)
@@ -85,22 +86,24 @@ export function CustomBasesPage() {
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE))
 
   const sortOptions: { value: CustomBaseSort; label: string }[] = [
-    { value: 'updated', label: t.sortUpdated },
-    { value: 'created', label: t.sortCreated },
-    { value: 'downloads', label: t.sortDownloads },
-    { value: 'size', label: t.sortSize },
-    { value: 'name', label: t.sortName }
+    { value: 'updated', label: t('sortUpdated') },
+    { value: 'created', label: t('sortCreated') },
+    { value: 'downloads', label: t('sortDownloads') },
+    { value: 'size', label: t('sortSize') },
+    { value: 'name', label: t('sortName') }
   ]
 
   return (
     <div className="container-page pt-8 pb-16 md:pt-12 md:pb-24">
       <FadeIn eager>
-        <h1 className="text-display-lg">{t.title}</h1>
-        <p className="mt-1 text-headline-sm text-(--hig-color-label-secondary)">{t.description}</p>
+        <h1 className="text-display-lg">{t('title')}</h1>
+        <p className="mt-1 text-headline-sm text-(--hig-color-label-secondary)">
+          {t('description')}
+        </p>
         <Button asChild className="mt-4">
           <a href={EDITOR_URL} target="_blank" rel="noopener noreferrer">
             <SquarePen className="me-2 h-4 w-4" />
-            {t.openEditor}
+            {t('openEditor')}
             <ExternalLink className="ms-2 h-3.5 w-3.5" />
           </a>
         </Button>
@@ -114,7 +117,7 @@ export function CustomBasesPage() {
             <Input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder={t.searchPlaceholder}
+              placeholder={t('searchPlaceholder')}
               className="ps-8"
             />
           </div>
@@ -123,10 +126,10 @@ export function CustomBasesPage() {
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value={ALL_LEVELS}>{t.allTypes}</SelectItem>
+              <SelectItem value={ALL_LEVELS}>{t('allTypes')}</SelectItem>
               {levels.map((l) => (
                 <SelectItem key={l} value={l}>
-                  {baseLevelLabel(l, locale, t.uncategorized)}
+                  {baseLevelLabel(l, locale, t('uncategorized'))}
                 </SelectItem>
               ))}
             </SelectContent>
@@ -159,23 +162,25 @@ export function CustomBasesPage() {
             </div>
           ) : error ? (
             <p className="py-12 text-center text-body-02 text-(--hig-color-error)">
-              {error === 'rate' ? t.rateLimited : t.error}
+              {error === 'rate' ? t('rateLimited') : t('error')}
             </p>
           ) : !items.length ? (
             <p className="py-12 text-center text-body-02 text-(--hig-color-label-secondary)">
-              {t.empty}
+              {t('empty')}
             </p>
           ) : (
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>{t.colName}</TableHead>
-                  <TableHead className="hidden sm:table-cell">{t.colType}</TableHead>
-                  <TableHead className="hidden text-end md:table-cell">{t.colBuildings}</TableHead>
-                  <TableHead className="hidden text-end md:table-cell">{t.colTraps}</TableHead>
-                  <TableHead className="hidden text-end lg:table-cell">{t.colSize}</TableHead>
-                  <TableHead className="text-end">{t.colDownloads}</TableHead>
-                  <TableHead className="hidden text-end lg:table-cell">{t.colUpdated}</TableHead>
+                  <TableHead>{t('colName')}</TableHead>
+                  <TableHead className="hidden sm:table-cell">{t('colType')}</TableHead>
+                  <TableHead className="hidden text-end md:table-cell">
+                    {t('colBuildings')}
+                  </TableHead>
+                  <TableHead className="hidden text-end md:table-cell">{t('colTraps')}</TableHead>
+                  <TableHead className="hidden text-end lg:table-cell">{t('colSize')}</TableHead>
+                  <TableHead className="text-end">{t('colDownloads')}</TableHead>
+                  <TableHead className="hidden text-end lg:table-cell">{t('colUpdated')}</TableHead>
                   <TableHead className="w-12" />
                 </TableRow>
               </TableHeader>
@@ -196,7 +201,7 @@ export function CustomBasesPage() {
                     </TableCell>
                     <TableCell className="hidden sm:table-cell">
                       <Badge variant="secondary" className="font-normal">
-                        {baseLevelLabel(base.base_level, locale, t.uncategorized)}
+                        {baseLevelLabel(base.base_level, locale, t('uncategorized'))}
                       </Badge>
                     </TableCell>
                     <TableCell className="hidden text-end tabular-nums md:table-cell">
@@ -220,7 +225,7 @@ export function CustomBasesPage() {
                         size="icon"
                         onClick={(e) => e.stopPropagation()}
                       >
-                        <a href={customBaseDownloadUrl(base.name)} aria-label={t.download}>
+                        <a href={customBaseDownloadUrl(base.name)} aria-label={t('download')}>
                           <Download className="h-4 w-4" />
                         </a>
                       </Button>
@@ -236,7 +241,7 @@ export function CustomBasesPage() {
         {!error && !(loading && total === 0) && (
           <div className="mt-4 flex items-center justify-between gap-4">
             <p className="text-body-02 text-(--hig-color-label-secondary)">
-              {t.totalCount.replace('{n}', total.toLocaleString(getIntlLocale(locale)))}
+              {t('totalCount', { n: total.toLocaleString(getIntlLocale(locale)) })}
             </p>
             <div className="flex items-center gap-2">
               <Button
@@ -246,10 +251,10 @@ export function CustomBasesPage() {
                 onClick={() => goToPage(Math.max(1, page - 1))}
               >
                 <ChevronLeft className="me-1 h-4 w-4 rtl:-scale-x-100" />
-                {t.previous}
+                {t('previous')}
               </Button>
               <span className="text-body-02 tabular-nums text-(--hig-color-label-secondary)">
-                {t.pageInfo.replace('{page}', String(page)).replace('{total}', String(totalPages))}
+                {t('pageInfo', { page: String(page), total: String(totalPages) })}
               </span>
               <Button
                 variant="outline"
@@ -257,7 +262,7 @@ export function CustomBasesPage() {
                 disabled={page >= totalPages || loading}
                 onClick={() => goToPage(page + 1)}
               >
-                {t.next}
+                {t('next')}
                 <ChevronRight className="ms-1 h-4 w-4 rtl:-scale-x-100" />
               </Button>
             </div>

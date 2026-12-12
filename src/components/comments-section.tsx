@@ -1,10 +1,11 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import { useEffect, useRef, useState } from 'react'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useLocale } from '@/contexts/locale-context'
 import { usePrefersDark } from '@/hooks/use-prefers-dark'
-import { getDictionary, LOCALE_META, type Locale } from '@/lib/i18n'
+import { LOCALE_META, type Locale } from '@/lib/i18n'
 
 function ArtalkPanel({ locale, pageTitle }: { locale: Locale; pageTitle: string }) {
   const containerRef = useRef<HTMLDivElement>(null)
@@ -70,13 +71,13 @@ function ArtalkPanel({ locale, pageTitle }: { locale: Locale; pageTitle: string 
 
 export function CommentsSection() {
   const locale = useLocale()
-  const dict = getDictionary(locale)
+  const t = useTranslations()
 
   return (
     <section className="container-page max-w-4xl pt-8 pb-16 md:pt-12 md:pb-24">
-      <h1 className="text-display-lg">{dict.comments.title}</h1>
+      <h1 className="text-display-lg">{t('comments.title')}</h1>
       <div className="mt-6 rounded-sm bg-(--hig-glass-material-panel) bg-[image:var(--hig-glass-refraction-02)] backdrop-blur-(--hig-glass-blur-sm) backdrop-saturate-(--hig-glass-saturate) p-4 sm:p-6">
-        <ArtalkPanel key={locale} locale={locale} pageTitle={dict.comments.title} />
+        <ArtalkPanel key={locale} locale={locale} pageTitle={t('comments.title')} />
       </div>
     </section>
   )

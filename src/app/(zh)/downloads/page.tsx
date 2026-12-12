@@ -2,7 +2,9 @@ import type { Metadata } from 'next'
 import { DownloadsSection } from '@/components/downloads-section'
 import { localizedPageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = localizedPageMetadata('zh', 'downloads')
+export function generateMetadata(): Promise<Metadata> {
+  return localizedPageMetadata('zh', 'downloads')
+}
 
 export default function DownloadsPage() {
   return (

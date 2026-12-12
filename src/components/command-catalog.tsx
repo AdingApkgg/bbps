@@ -1,5 +1,6 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import { useMemo, useState } from 'react'
 import {
   AlertTriangle,
@@ -12,7 +13,7 @@ import {
   X
 } from 'lucide-react'
 import { useLocale } from '@/contexts/locale-context'
-import { getDictionary, isChineseLocale } from '@/lib/i18n'
+import { isChineseLocale } from '@/lib/i18n'
 import {
   COMMANDS_BY_GROUP,
   LAYOUT_OPTIONS,
@@ -43,7 +44,7 @@ function CatalogItem({
   onRun: (command: string) => void
 }) {
   const locale = useLocale()
-  const t = getDictionary(locale).commands
+  const t = useTranslations('commands')
   const [values, setValues] = useState<Record<string, string>>({})
   const [copied, setCopied] = useState(false)
   // 参数表单默认收起 —— 常驻展开时它占了整页 17% 的高度，
@@ -65,9 +66,9 @@ function CatalogItem({
       await navigator.clipboard.writeText(final)
       setCopied(true)
       setTimeout(() => setCopied(false), 1600)
-      toast({ description: t.copied })
+      toast({ description: t('copied') })
     } catch {
-      toast({ description: t.copyFailed })
+      toast({ description: t('copyFailed') })
     }
   }
 
@@ -90,17 +91,17 @@ function CatalogItem({
               {item.danger === 'destructive' && (
                 <Badge variant="destructive" className="gap-1">
                   <ShieldAlert className="h-3 w-3" />
-                  {t.dangerDestructive}
+                  {t('dangerDestructive')}
                 </Badge>
               )}
               {item.danger === 'warn' && (
                 <Badge variant="warm-gray" className="gap-1">
                   <AlertTriangle className="h-3 w-3" />
-                  {t.dangerWarn}
+                  {t('dangerWarn')}
                 </Badge>
               )}
-              {item.queryOnly && <Badge variant="secondary">{t.queryOnly}</Badge>}
-              {item.needsHome && <Badge variant="secondary">{t.needsHome}</Badge>}
+              {item.queryOnly && <Badge variant="secondary">{t('queryOnly')}</Badge>}
+              {item.needsHome && <Badge variant="secondary">{t('needsHome')}</Badge>}
             </div>
             {/* 说明来自 src/content/command-notes.zh.md（可由 AI 维护），
            commands.ts 的 desc 仅作兜底。语法与危险标记不在 md 里。 */}
@@ -109,7 +110,7 @@ function CatalogItem({
             </p>
             {item.aliases.length > 0 && (
               <p className="mt-1 flex flex-wrap items-center gap-1 text-label text-(--hig-color-label-secondary)">
-                <span>{t.aliases}</span>
+                <span>{t('aliases')}</span>
                 {item.aliases.map((a) => (
                   <code key={a} dir="ltr" className="bg-(--hig-color-fill-subtle) px-1 font-mono">
                     {a}
@@ -120,7 +121,7 @@ function CatalogItem({
           </div>
 
           <div className="flex shrink-0 gap-2">
-            <Button variant="outline" size="sm" onClick={handleCopy} aria-label={t.copyButton}>
+            <Button variant="outline" size="sm" onClick={handleCopy} aria-label={t('copyButton')}>
               {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
             </Button>
             {!item.inGameOnly &&
@@ -129,7 +130,7 @@ function CatalogItem({
                 // 有必填参数时先展开表单，而不是直接发一条缺参数的指令
                 <Button size="sm" onClick={() => setFormOpen(true)}>
                   <SlidersHorizontal className="me-1 h-3.5 w-3.5" />
-                  {t.fillParams.replace('{n}', String(required.length))}
+                  {t('fillParams', { n: String(required.length) })}
                 </Button>
               ) : (
                 <>
@@ -139,8 +140,8 @@ function CatalogItem({
                       variant="outline"
                       size="sm"
                       onClick={() => setFormOpen(true)}
-                      aria-label={t.optionalParams}
-                      title={t.optionalParams}
+                      aria-label={t('optionalParams')}
+                      title={t('optionalParams')}
                     >
                       <SlidersHorizontal className="h-3.5 w-3.5" />
                     </Button>
@@ -159,12 +160,12 @@ function CatalogItem({
 
         {item.inGameOnly && (
           <p className="mt-2 rounded-xs bg-(--hig-color-fill-subtle) px-2 py-2 text-label text-(--hig-color-label-secondary)">
-            {t.inGameOnly}
+            {t('inGameOnly')}
           </p>
         )}
         {item.advancedOnly && (
           <p className="mt-2 rounded-xs bg-(--hig-color-fill-subtle) px-2 py-2 text-label text-(--hig-color-label-secondary)">
-            {t.advancedOnlyHint}
+            {t('advancedOnlyHint')}
           </p>
         )}
 
@@ -198,13 +199,13 @@ function CatalogItem({
               // 枚举参数名太长，标签改用通用词，取值由下拉自身呈现；
               // 实体参数沿用服务端形参名（character…），换成看得懂的说法
               const label = p.value.includes('|')
-                ? t.optionLabel
+                ? t('optionLabel')
                 : (entityParamLabel(p.value, locale) ?? p.value)
               return (
                 <div key={p.value} className="flex flex-wrap items-center gap-2">
                   <span className="w-20 shrink-0 text-label text-(--hig-color-label-secondary)">
                     {label}
-                    {p.optional && <span className="ms-1 opacity-60">({t.optional})</span>}
+                    {p.optional && <span className="ms-1 opacity-60">({t('optional')})</span>}
                   </span>
                   {options ? (
                     <SearchableSelect
@@ -212,8 +213,8 @@ function CatalogItem({
                       value={values[p.value] ?? ''}
                       onChange={(v) => setValues((prev) => ({ ...prev, [p.value]: v }))}
                       ariaLabel={label}
-                      searchPlaceholder={t.pickerSearch}
-                      emptyText={t.noResults}
+                      searchPlaceholder={t('pickerSearch')}
+                      emptyText={t('noResults')}
                       options={[{ value: '', label: '—' }, ...options]}
                     />
                   ) : (
@@ -258,7 +259,7 @@ export function CommandCatalog({
   openAll?: boolean | null
 }) {
   const locale = useLocale()
-  const t = getDictionary(locale).commands
+  const t = useTranslations('commands')
   const [query, setQuery] = useState('')
   const [open, setOpen] = useState<Record<string, boolean>>({})
 
@@ -275,15 +276,15 @@ export function CommandCatalog({
           <Input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder={t.catalogSearch}
+            placeholder={t('catalogSearch')}
             className="ps-8 pe-8"
-            aria-label={t.catalogSearch}
+            aria-label={t('catalogSearch')}
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery('')}
-              aria-label={t.clearSearch}
+              aria-label={t('clearSearch')}
               className="absolute end-2 top-1/2 -translate-y-1/2 p-1 text-(--hig-color-label-secondary) hover:text-(--hig-color-label)"
             >
               <X className="h-4 w-4" />
@@ -342,7 +343,7 @@ export function CommandCatalog({
 
         {matched.size === 0 && (
           <p className="rounded-sm bg-(--hig-glass-material-panel) bg-[image:var(--hig-glass-refraction-02)] backdrop-blur-(--hig-glass-blur-sm) backdrop-saturate-(--hig-glass-saturate) py-10 text-center text-body-02 text-(--hig-color-label-secondary)">
-            {t.noResults}
+            {t('noResults')}
           </p>
         )}
       </div>

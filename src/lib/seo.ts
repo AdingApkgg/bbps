@@ -1,13 +1,7 @@
+import { getTranslations } from 'next-intl/server'
 import type { Metadata } from 'next'
-import {
-  DEFAULT_LOCALE,
-  LOCALES,
-  LOCALE_META,
-  type Dict,
-  type Locale,
-  getDictionary,
-  localizeHref
-} from '@/lib/i18n'
+import { DEFAULT_LOCALE, LOCALES, LOCALE_META, type Locale, localizeHref } from '@/lib/i18n'
+import type { Messages } from '@/i18n/request'
 import { SITE_URL } from '@/lib/site'
 
 type PageMetadataOptions = {
@@ -20,7 +14,7 @@ type PageMetadataOptions = {
   absolute?: boolean
 }
 
-export type PageMetaKey = 'home' | keyof Dict['meta']
+export type PageMetaKey = 'home' | keyof Messages['meta']
 
 const PAGE_PATHS: Record<PageMetaKey, string> = {
   home: '/',
@@ -75,23 +69,27 @@ export function pageMetadata({
   }
 }
 
-/** 按语言与页面键统一生成元数据，避免在 30 个路由文件里重复拼接 title/description */
-export function localizedPageMetadata(locale: Locale, key: PageMetaKey): Metadata {
-  const dict = getDictionary(locale)
+/**
+ * 按语言与页面键统一生成元数据，避免在 30 个路由文件里重复拼接 title/description。
+ *
+ * `getTranslations` 是异步 API，所以各页面的 `metadata` 常量要换成 `generateMetadata()`。
+ */
+export async function localizedPageMetadata(locale: Locale, key: PageMetaKey): Promise<Metadata> {
   if (key === 'home') {
+    const t = await getTranslations({ locale, namespace: 'site' })
     return pageMetadata({
       path: PAGE_PATHS.home,
       locale,
-      title: dict.site.fullTitle,
-      description: dict.site.description,
+      title: t('fullTitle'),
+      description: t('description'),
       absolute: true
     })
   }
-  const entry = dict.meta[key]
+  const t = await getTranslations({ locale, namespace: 'meta' })
   return pageMetadata({
     path: PAGE_PATHS[key],
     locale,
-    title: entry.title,
-    description: entry.description
+    title: t(`${key}.title`),
+    description: t(`${key}.description`)
   })
 }

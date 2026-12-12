@@ -1,12 +1,13 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import { useState, useCallback, useEffect } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { m, AnimatePresence } from 'framer-motion'
 import { Download, ArrowRight, Play, X, Eye, Users } from 'lucide-react'
 import { useLocale } from '@/contexts/locale-context'
-import { getDictionary, getIntlLocale, localizeHref } from '@/lib/i18n'
+import { getIntlLocale, localizeHref } from '@/lib/i18n'
 import { Button } from '@/components/ui/button'
 import { useVisitorStats } from '@/hooks/use-visitor-stats'
 import { ASSETS } from '@/lib/assets'
@@ -120,7 +121,7 @@ function VideoOverlay({ onClose, closeLabel }: { onClose: () => void; closeLabel
 export function HeroSection() {
   const revealMs = useMotionDuration(DURATION_REVEAL)
   const locale = useLocale()
-  const dict = getDictionary(locale)
+  const t = useTranslations()
   const downloadsHref = localizeHref('/downloads', locale)
   const commandsHref = localizeHref('/commands', locale)
   const intlLocale = getIntlLocale(locale)
@@ -146,7 +147,7 @@ export function HeroSection() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: revealMs, ease: EASE_ENTRANCE }}
               >
-                {dict.hero.welcome}
+                {t('hero.welcome')}
               </m.p>
 
               <m.h1
@@ -155,7 +156,7 @@ export function HeroSection() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: revealMs, ease: EASE_ENTRANCE, delay: 0.04 }}
               >
-                {dict.site.name}
+                {t('site.name')}
               </m.h1>
 
               <m.p
@@ -164,7 +165,7 @@ export function HeroSection() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: revealMs, ease: EASE_ENTRANCE, delay: 0.08 }}
               >
-                {dict.hero.subtitle}
+                {t('hero.subtitle')}
               </m.p>
 
               <m.div
@@ -176,12 +177,12 @@ export function HeroSection() {
                 <Button size="lg" asChild>
                   <Link href={downloadsHref}>
                     <Download className="me-2 h-4 w-4" />
-                    {dict.hero.download}
+                    {t('hero.download')}
                   </Link>
                 </Button>
                 <Button variant="outline" size="lg" asChild>
                   <Link href={commandsHref}>
-                    {dict.cta.viewCommands}
+                    {t('cta.viewCommands')}
                     <ArrowRight className="ms-2 h-4 w-4 rtl:-scale-x-100" />
                   </Link>
                 </Button>
@@ -196,14 +197,14 @@ export function HeroSection() {
               >
                 <span className="inline-flex items-center gap-2">
                   <Eye className="h-3.5 w-3.5" />
-                  <span>{dict.hero.visits}</span>
+                  <span>{t('hero.visits')}</span>
                   <span className="font-semibold tabular-nums text-(--hig-color-label)">
                     {sitePv !== null ? sitePv.toLocaleString(intlLocale) : '-'}
                   </span>
                 </span>
                 <span className="inline-flex items-center gap-2">
                   <Users className="h-3.5 w-3.5" />
-                  <span>{dict.hero.visitors}</span>
+                  <span>{t('hero.visitors')}</span>
                   <span className="font-semibold tabular-nums text-(--hig-color-label)">
                     {siteUv !== null ? siteUv.toLocaleString(intlLocale) : '-'}
                   </span>
@@ -225,7 +226,7 @@ export function HeroSection() {
 
       {/* 全屏播放器遮罩 */}
       <AnimatePresence>
-        {playing && <VideoOverlay onClose={closePlayer} closeLabel={dict.site.close} />}
+        {playing && <VideoOverlay onClose={closePlayer} closeLabel={t('site.close')} />}
       </AnimatePresence>
     </>
   )

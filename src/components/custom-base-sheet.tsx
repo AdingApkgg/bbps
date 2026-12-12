@@ -1,8 +1,9 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import { Download, Lock, KeyRound } from 'lucide-react'
 import { useLocale } from '@/contexts/locale-context'
-import { getDictionary } from '@/lib/i18n'
+
 import { customBaseDownloadUrl, type CustomBase } from '@/lib/api'
 import { baseLevelLabel } from '@/lib/custom-bases'
 import { formatBytes, formatServerTime } from '@/lib/format'
@@ -31,27 +32,27 @@ export function CustomBaseSheet({
   onOpenChange: (open: boolean) => void
 }) {
   const locale = useLocale()
-  const t = getDictionary(locale).maps
+  const t = useTranslations('maps')
 
   const rows = base
     ? [
         {
-          label: t.colType,
-          value: baseLevelLabel(base.base_level, locale, t.uncategorized)
+          label: t('colType'),
+          value: baseLevelLabel(base.base_level, locale, t('uncategorized'))
         },
-        { label: t.colBuildings, value: base.building_count.toLocaleString() },
-        { label: t.colTraps, value: base.trap_count.toLocaleString() },
-        { label: t.colSize, value: formatBytes(base.byte_size) },
+        { label: t('colBuildings'), value: base.building_count.toLocaleString() },
+        { label: t('colTraps'), value: base.trap_count.toLocaleString() },
+        { label: t('colSize'), value: formatBytes(base.byte_size) },
         {
-          label: t.downloadCount,
+          label: t('downloadCount'),
           value: base.download_count.toLocaleString()
         },
         {
-          label: t.artifactType,
+          label: t('artifactType'),
           value: base.artifact_type == null ? '—' : String(base.artifact_type)
         },
-        { label: t.created, value: formatServerTime(base.created_at, locale) },
-        { label: t.colUpdated, value: formatServerTime(base.updated_at, locale) }
+        { label: t('created'), value: formatServerTime(base.created_at, locale) },
+        { label: t('colUpdated'), value: formatServerTime(base.updated_at, locale) }
       ]
     : []
 
@@ -63,11 +64,11 @@ export function CustomBaseSheet({
           <SheetDescription>
             {base?.owner_name ? (
               <span className="inline-flex items-center gap-1">
-                {t.owner}
+                {t('owner')}
                 <PlayerName name={base.owner_name} />
               </span>
             ) : (
-              t.unowned
+              t('unowned')
             )}
           </SheetDescription>
         </SheetHeader>
@@ -77,12 +78,12 @@ export function CustomBaseSheet({
             <div className="flex flex-wrap gap-2">
               <Badge variant={base.locked ? 'secondary' : 'default'}>
                 {base.locked ? <Lock className="me-1 h-3 w-3" /> : null}
-                {base.locked ? t.locked : t.editable}
+                {base.locked ? t('locked') : t('editable')}
               </Badge>
               {base.has_password && (
                 <Badge variant="outline">
                   <KeyRound className="me-1 h-3 w-3" />
-                  {t.hasPassword}
+                  {t('hasPassword')}
                 </Badge>
               )}
             </div>
@@ -107,10 +108,10 @@ export function CustomBaseSheet({
               <Button asChild className="w-full">
                 <a href={customBaseDownloadUrl(base.name)}>
                   <Download className="me-2 h-4 w-4" />
-                  {t.download}
+                  {t('download')}
                 </a>
               </Button>
-              <p className="text-label text-(--hig-color-label-secondary)">{t.downloadHint}</p>
+              <p className="text-label text-(--hig-color-label-secondary)">{t('downloadHint')}</p>
             </div>
           </div>
         )}

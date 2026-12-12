@@ -2,10 +2,12 @@
 
 import { useMemo, useState } from 'react'
 import Image from 'next/image'
+import { useTranslations } from 'next-intl'
 import { ExternalLink } from 'lucide-react'
+import { useLocale } from '@/contexts/locale-context'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { sortPosts, BLOG_SORT_KEYS, type BlogPost, type BlogSortKey } from '@/lib/blog'
-import { getIntlLocale, type Dict, type Locale } from '@/lib/i18n'
+import { getIntlLocale, type Locale } from '@/lib/i18n'
 
 function formatDate(iso: string, locale: Locale): string {
   const d = new Date(iso)
@@ -23,39 +25,39 @@ const SORT_LABEL_KEY: Record<BlogSortKey, 'sortByDate' | 'sortByModified'> = {
 
 interface BlogListProps {
   posts: BlogPost[]
-  dict: Dict['blog']
-  locale: Locale
 }
 
-export function BlogList({ posts, dict, locale }: BlogListProps) {
+export function BlogList({ posts }: BlogListProps) {
+  const locale = useLocale()
+  const t = useTranslations('blog')
   const [sortKey, setSortKey] = useState<BlogSortKey>('date')
   const sorted = useMemo(() => sortPosts(posts, sortKey), [posts, sortKey])
 
   if (posts.length === 0) {
     return (
       <div className="container-page max-w-3xl py-16 text-center text-(--hig-color-label-secondary)">
-        <p>{dict.error}</p>
+        <p>{t('error')}</p>
       </div>
     )
   }
 
   return (
     <div className="container-page max-w-3xl pt-8 pb-16 md:pt-12 md:pb-24">
-      <h1 className="text-display-lg">{dict.title}</h1>
-      <p className="mt-1 text-headline-sm text-(--hig-color-label-secondary)">{dict.description}</p>
+      <h1 className="text-display-lg">{t('title')}</h1>
+      <p className="mt-1 text-headline-sm text-(--hig-color-label-secondary)">{t('description')}</p>
 
       <div className="mt-8 flex flex-wrap items-center gap-2">
-        <span className="text-body-02 text-(--hig-color-label-secondary)">{dict.sortBy}</span>
+        <span className="text-body-02 text-(--hig-color-label-secondary)">{t('sortBy')}</span>
         <RadioGroup
           variant="segmented"
           value={sortKey}
           onValueChange={(v) => setSortKey(v as BlogSortKey)}
-          aria-label={dict.sortBy}
+          aria-label={t('sortBy')}
           className="inline-flex gap-0 rounded-sm bg-(--hig-color-fill-subtle) p-1"
         >
           {BLOG_SORT_KEYS.map((key) => (
             <RadioGroupItem key={key} value={key}>
-              {dict[SORT_LABEL_KEY[key]]}
+              {t(SORT_LABEL_KEY[key])}
             </RadioGroupItem>
           ))}
         </RadioGroup>
@@ -86,11 +88,11 @@ export function BlogList({ posts, dict, locale }: BlogListProps) {
                   {/* 日期与原文链接同一行：两行元信息在窄屏会把每行顶到 160px */}
                   <span className="mt-0.5 flex items-center gap-2 text-label text-(--hig-color-label-secondary)">
                     {sortKey === 'modified'
-                      ? `${dict.updatedAt} ${formatDate(post.modified, locale)}`
+                      ? `${t('updatedAt')} ${formatDate(post.modified, locale)}`
                       : formatDate(post.date, locale)}
                     <span className="opacity-40">·</span>
                     <span className="inline-flex items-center gap-1 font-medium text-(--hig-color-primary)">
-                      {dict.openPost}
+                      {t('openPost')}
                       <ExternalLink className="size-3" aria-hidden />
                     </span>
                   </span>

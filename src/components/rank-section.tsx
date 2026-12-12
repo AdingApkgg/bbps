@@ -1,9 +1,9 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 import { Trophy, Shell, Skull, Swords } from 'lucide-react'
-import { useLocale } from '@/contexts/locale-context'
-import { getDictionary } from '@/lib/i18n'
+
 import { useRank } from '@/hooks/use-rank'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { Badge } from '@/components/ui/badge'
@@ -127,9 +127,8 @@ function RankTable({
 }
 
 export function RankSection() {
-  const locale = useLocale()
-  const dict = getDictionary(locale)
-  const r = dict.rank
+  const t = useTranslations()
+  const r = useTranslations('rank')
   const [scope, setScope] = useState<LeaderboardScope>('GLOBAL')
   const [target, setTarget] = useState<PlayerBaseTarget | null>(null)
   const { data, loading, error } = useRank(scope)
@@ -140,27 +139,27 @@ export function RankSection() {
   const casualtiesList = data?.casualties ?? []
 
   const shared = {
-    colRank: r.colRank,
-    colLevel: r.colLevel,
-    colPlayer: r.colPlayer,
-    noData: r.noData,
+    colRank: r('colRank'),
+    colLevel: r('colLevel'),
+    colPlayer: r('colPlayer'),
+    noData: r('noData'),
     loading,
     onSelect: setTarget
   }
 
   const scopes: { id: LeaderboardScope; label: string }[] = [
-    { id: 'GLOBAL', label: r.scopeGlobal },
-    { id: 'LOCAL', label: r.scopeLocal }
+    { id: 'GLOBAL', label: r('scopeGlobal') },
+    { id: 'LOCAL', label: r('scopeLocal') }
   ]
 
   return (
     <div className="container-page max-w-4xl pt-8 pb-16 md:pt-12 md:pb-24" data-page="rank">
       <FadeIn eager>
-        <h1 className="text-display-lg">{r.title}</h1>
-        <p className="mt-1 text-headline-sm text-(--hig-color-label-secondary)">{r.subtitle}</p>
+        <h1 className="text-display-lg">{r('title')}</h1>
+        <p className="mt-1 text-headline-sm text-(--hig-color-label-secondary)">{r('subtitle')}</p>
       </FadeIn>
 
-      {error && <p className="mt-4 text-body-02 text-(--hig-color-error)">{r.error}</p>}
+      {error && <p className="mt-4 text-body-02 text-(--hig-color-error)">{r('error')}</p>}
 
       {/* 全球 / 本地切换。阵亡榜没有本地档，两边共用同一份数据 */}
       <div className="mt-6" data-toolbar>
@@ -168,7 +167,7 @@ export function RankSection() {
           variant="segmented"
           value={scope}
           onValueChange={(v) => setScope(v as LeaderboardScope)}
-          aria-label={r.title}
+          aria-label={r('title')}
           className="inline-flex gap-0 rounded-sm bg-(--hig-color-fill-subtle) p-1"
         >
           {scopes.map((s) => (
@@ -183,37 +182,37 @@ export function RankSection() {
         <TabsList className="h-auto w-full flex-wrap">
           <TabsTrigger value="vp" className="flex-1 gap-2">
             <Trophy className="h-4 w-4" />
-            {r.tabVp}
+            {r('tabVp')}
           </TabsTrigger>
           <TabsTrigger value="megacrab" className="flex-1 gap-2">
             <Shell className="h-4 w-4" />
-            {r.tabMegaCrab}
+            {r('tabMegaCrab')}
           </TabsTrigger>
           <TabsTrigger value="coe" className="flex-1 gap-2">
             <Swords className="h-4 w-4" />
-            {r.tabCoe}
+            {r('tabCoe')}
           </TabsTrigger>
           <TabsTrigger value="casualties" className="flex-1 gap-2">
             <Skull className="h-4 w-4" />
-            {r.tabCasualties}
+            {r('tabCasualties')}
           </TabsTrigger>
         </TabsList>
 
         <p className="mt-1 mb-2 px-4 text-label text-(--hig-color-label-secondary)">
-          {dict.stats.baseViewHint}
+          {t('stats.baseViewHint')}
         </p>
 
         <TabsContent value="vp">
-          <RankTable {...shared} list={vpList} scoreLabel={r.scoreLabelVp} />
+          <RankTable {...shared} list={vpList} scoreLabel={r('scoreLabelVp')} />
         </TabsContent>
         <TabsContent value="megacrab">
-          <RankTable {...shared} list={megacrabList} scoreLabel={r.scoreLabelCrab} />
+          <RankTable {...shared} list={megacrabList} scoreLabel={r('scoreLabelCrab')} />
         </TabsContent>
         <TabsContent value="coe">
-          <RankTable {...shared} list={coeList} scoreLabel={r.colValue} />
+          <RankTable {...shared} list={coeList} scoreLabel={r('colValue')} />
         </TabsContent>
         <TabsContent value="casualties">
-          <RankTable {...shared} list={casualtiesList} scoreLabel={r.scoreLabelCasualties} />
+          <RankTable {...shared} list={casualtiesList} scoreLabel={r('scoreLabelCasualties')} />
         </TabsContent>
       </Tabs>
 

@@ -1,4 +1,4 @@
-import { getDictionary, getIntlLocale, isLocale, type Locale } from '@/lib/i18n'
+import { getIntlLocale, isChineseLocale, isLocale, type Locale } from '@/lib/i18n'
 
 /** 展示用的格式化工具 */
 
@@ -20,18 +20,26 @@ export function parseUptimeSeconds(raw: unknown): number | null {
   return Number(d ?? 0) * 86400 + Number(h) * 3600 + Number(mi) * 60 + Number(sec)
 }
 
-/** 秒 → 按当前语种字典拼接「3 天 4 小时 5 分」 */
-export function formatDuration(seconds: number, locale: string): string {
+/** `site` 命名空间里三个单位文案的翻译器，形如 `{n} 天` */
+type UnitTranslations = (
+  key: 'unitDay' | 'unitHour' | 'unitMinute',
+  values: { n: number }
+) => string
+
+/**
+ * 秒 → 「3 天 4 小时 5 分」。
+ * 单位文案由调用方的 `t` 提供：本模块不能 import 任何语种字典，否则 11 语全文又会被打进公共 chunk。
+ */
+export function formatDuration(seconds: number, t: UnitTranslations): string {
   if (!Number.isFinite(seconds) || seconds < 0) return '—'
   const s = Math.floor(seconds)
   const d = Math.floor(s / 86400)
   const h = Math.floor((s % 86400) / 3600)
   const m = Math.floor((s % 3600) / 60)
-  const site = getDictionary(toLocale(locale)).site
   const parts: string[] = []
-  if (d) parts.push(site.unitDay.replace('{n}', String(d)))
-  if (h) parts.push(site.unitHour.replace('{n}', String(h)))
-  if (m || parts.length === 0) parts.push(site.unitMinute.replace('{n}', String(m)))
+  if (d) parts.push(t('unitDay', { n: d }))
+  if (h) parts.push(t('unitHour', { n: h }))
+  if (m || parts.length === 0) parts.push(t('unitMinute', { n: m }))
   return parts.join(' ')
 }
 
@@ -52,7 +60,7 @@ export function formatBytes(bytes: number): string {
 export function formatCompact(n: number, locale: string): string {
   if (!Number.isFinite(n)) return '—'
   const loc = toLocale(locale)
-  if (loc === 'zh' || loc === 'zh-hant') {
+  if (isChineseLocale(loc)) {
     const units: [number, string][] =
       loc === 'zh-hant'
         ? [

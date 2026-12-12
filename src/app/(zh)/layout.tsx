@@ -8,7 +8,9 @@ import '@/app/globals.css'
  * 与 `(locale)/[locale]/layout.tsx` 共同组成多根 layout，确保每门语言都在构建期
  * 输出正确的 `<html lang dir>` 与根级元数据。
  */
-export const metadata: Metadata = shellMetadata('zh')
+export function generateMetadata(): Promise<Metadata> {
+  return shellMetadata('zh')
+}
 export { viewport } from '@/components/site-shell'
 
 export default function ZhLayout({ children }: Readonly<{ children: React.ReactNode }>) {

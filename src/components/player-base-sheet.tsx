@@ -1,9 +1,10 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import { useEffect, useMemo, useState } from 'react'
 import { Loader2 } from 'lucide-react'
 import { useLocale } from '@/contexts/locale-context'
-import { getDictionary } from '@/lib/i18n'
+
 import { ApiError, fetchPlayerBase, type PlayerBase } from '@/lib/api'
 import { buildingName, HQ_BUILDING_ID } from '@/lib/game-data'
 import { PlayerName } from '@/components/player-name'
@@ -35,7 +36,7 @@ export function PlayerBaseSheet({
   onOpenChange: (open: boolean) => void
 }) {
   const locale = useLocale()
-  const t = getDictionary(locale).stats
+  const t = useTranslations('stats')
   const [entry, setEntry] = useState<{
     id: number
     data?: PlayerBase
@@ -117,20 +118,20 @@ export function PlayerBaseSheet({
           <SheetTitle className="pe-6">
             {target ? <PlayerName name={target.name} /> : ''}
           </SheetTitle>
-          <SheetDescription>{t.baseSheetDesc}</SheetDescription>
+          <SheetDescription>{t('baseSheetDesc')}</SheetDescription>
         </SheetHeader>
 
         <div className="px-4 pb-6">
           {loading && (
             <div className="flex items-center justify-center gap-2 py-12 text-body-02 text-(--hig-color-label-secondary)">
               <Loader2 className="h-4 w-4 animate-spin" />
-              {t.loading}
+              {t('loading')}
             </div>
           )}
 
           {!loading && errorKind && (
             <p className="py-12 text-center text-body-02 text-(--hig-color-error)">
-              {errorKind === 'rate' ? t.baseRateLimited : t.baseError}
+              {errorKind === 'rate' ? t('baseRateLimited') : t('baseError')}
             </p>
           )}
 
@@ -139,7 +140,7 @@ export function PlayerBaseSheet({
               <div className="flex flex-wrap gap-2">
                 {summary.hqLevel != null && (
                   <Badge>
-                    {t.baseHq} {summary.hqLevel}
+                    {t('baseHq')} {summary.hqLevel}
                   </Badge>
                 )}
                 {summary.seasonName && <Badge variant="secondary">{summary.seasonName}</Badge>}
@@ -147,13 +148,13 @@ export function PlayerBaseSheet({
 
               <dl className="grid grid-cols-2 gap-x-6">
                 {[
-                  { label: t.baseBuildings, value: summary.buildingCount },
-                  { label: t.baseTraps, value: summary.trapCount },
-                  { label: t.baseObstacles, value: summary.obstacleCount },
-                  { label: t.baseDecos, value: summary.decoCount },
-                  { label: t.baseOutposts, value: summary.outposts },
+                  { label: t('baseBuildings'), value: summary.buildingCount },
+                  { label: t('baseTraps'), value: summary.trapCount },
+                  { label: t('baseObstacles'), value: summary.obstacleCount },
+                  { label: t('baseDecos'), value: summary.decoCount },
+                  { label: t('baseOutposts'), value: summary.outposts },
                   {
-                    label: t.baseExplored,
+                    label: t('baseExplored'),
                     value: `${summary.exploredRegions}/${summary.totalRegions}`
                   }
                 ].map((row) => (
@@ -169,7 +170,7 @@ export function PlayerBaseSheet({
 
               {summary.top.length > 0 && (
                 <div>
-                  <h3 className="mb-2 text-body-02 font-medium">{t.baseComposition}</h3>
+                  <h3 className="mb-2 text-body-02 font-medium">{t('baseComposition')}</h3>
                   <ul className="space-y-1">
                     {summary.top.map((b) => (
                       <li

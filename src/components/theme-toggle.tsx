@@ -1,5 +1,6 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import { Monitor, Moon, Sun } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Button } from '@/components/ui/button'
@@ -9,8 +10,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu'
-import { getDictionary } from '@/lib/i18n'
-import { useLocale } from '@/contexts/locale-context'
+
 import { applyTheme, isTheme, readTheme, THEME_EVENT, type Theme } from '@/lib/theme'
 import { cn } from '@/lib/utils'
 
@@ -25,8 +25,7 @@ const LABELS = { auto: 'themeAuto', light: 'themeLight', dark: 'themeDark' } as 
  * `THEME_SCRIPT` 内联脚本先落地，这里挂载后只是读回来保持图标同步。
  */
 export function ThemeToggle() {
-  const locale = useLocale()
-  const dict = getDictionary(locale)
+  const t = useTranslations()
   /* null = 还没挂载，先按 auto 渲染，免得图标和服务端不一致 */
   const [theme, setTheme] = useState<Theme | null>(null)
 
@@ -52,7 +51,7 @@ export function ThemeToggle() {
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" size="icon">
           <Icon className="h-[1.2rem] w-[1.2rem]" />
-          <span className="sr-only">{dict.nav.theme}</span>
+          <span className="sr-only">{t('nav.theme')}</span>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
@@ -65,7 +64,7 @@ export function ThemeToggle() {
               className={cn(current === option && 'font-medium text-(--hig-color-link)')}
             >
               <OptionIcon className="me-2 h-4 w-4" />
-              {dict.nav[LABELS[option]]}
+              {t(`nav.${LABELS[option]}`)}
             </DropdownMenuItem>
           )
         })}

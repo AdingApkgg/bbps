@@ -1,9 +1,10 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useLocale } from '@/contexts/locale-context'
-import { getDictionary } from '@/lib/i18n'
+
 import { getNavItems } from '@/lib/nav-items'
 import { cn } from '@/lib/utils'
 
@@ -15,8 +16,8 @@ function normalizePath(path: string): string {
 export function SitePivot() {
   const pathname = usePathname()
   const locale = useLocale()
-  const dict = getDictionary(locale)
-  const items = getNavItems(locale, dict)
+  const t = useTranslations()
+  const items = getNavItems(locale, t)
 
   const current = pathname ? normalizePath(pathname) : ''
   const isActive = (href: string) => current === normalizePath(href)

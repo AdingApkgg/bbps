@@ -1,16 +1,34 @@
-import arOverride from '@/locales/ar'
-import en from '@/locales/en'
-import esOverride from '@/locales/es'
-import idOverride from '@/locales/id'
-import koOverride from '@/locales/ko'
-import ptOverride from '@/locales/pt'
-import ruOverride from '@/locales/ru'
-import trOverride from '@/locales/tr'
-import viOverride from '@/locales/vi'
-import zh from '@/locales/zh'
-import zhHantOverride from '@/locales/zh-hant'
+/**
+ * 语言清单与纯函数工具。
+ *
+ * 这里刻意不 import 任何语种字典：字典只经由 `src/i18n/request.ts` 进入 next-intl，
+ * 本模块被大量客户端组件引用，一旦碰字典，11 语全文又会被打回公共 chunk。
+ * 同理，客户端组件也不要从 `src/i18n/request.ts` 取值（哪怕只是一个常量），
+ * 类型用 `import type`，常量放这里。
+ */
 
-export const LOCALES = ['zh', 'en', 'zh-hant', 'ko', 'ru', 'id', 'tr', 'pt', 'vi', 'es', 'ar'] as const
+/**
+ * next-intl 的时区固定为 UTC，只影响 `useFormatter()` / `getFormatter()` 这类日期格式化。
+ *
+ * 不能留空：留空时 next-intl 在每个服务端渲染进程里报一次 ENVIRONMENT_FALLBACK，
+ * 日期会悄悄落到构建机时区。站内给访客看的时间（服务器状态、聊天、排名）不走 useFormatter，
+ * 而是 `toLocaleString(访客本地时区)`，见 `formatServerTime`，不受这个值影响。
+ */
+export const INTL_TIME_ZONE = 'UTC'
+
+export const LOCALES = [
+  'zh',
+  'en',
+  'zh-hant',
+  'ko',
+  'ru',
+  'id',
+  'tr',
+  'pt',
+  'vi',
+  'es',
+  'ar'
+] as const
 
 export type Locale = (typeof LOCALES)[number]
 
@@ -74,7 +92,7 @@ export const LOCALE_META: Record<Locale, LocaleMeta> = {
     htmlLang: 'zh-Hant',
     hreflang: 'zh-Hant',
     ogLocale: 'zh_TW',
-    intlLocale: 'zh-TW',
+    intlLocale: 'zh-Hant',
     artalkLocale: 'zh-TW',
     dir: 'ltr'
   },
@@ -196,7 +214,7 @@ export function getIntlLocale(locale: Locale): string {
 }
 
 /** 仅提供中/英双套数据的模块（如游戏指令名、实体表）用此判断 */
-export function isChineseLocale(locale: Locale): boolean {
+export function isChineseLocale(locale: string): boolean {
   return locale === 'zh' || locale === 'zh-hant'
 }
 
@@ -207,7 +225,7 @@ export function getLocalePrefix(locale: Locale): string {
 /** 剥离路径前导的带前缀语言段，保留以 / 开头的形式 */
 export function stripLocalePrefix(pathname: string): string {
   const normalized = pathname.startsWith('/') ? pathname : `/${pathname}`
-  const match = normalized.match(/^\/([a-z]+)(\/.*|$)/)
+  const match = normalized.match(/^\/([a-z-]+)(\/.*|$)/)
   if (match && isPrefixedLocale(match[1])) {
     return match[2] || '/'
   }
@@ -217,7 +235,7 @@ export function stripLocalePrefix(pathname: string): string {
 /** 从 pathname 解析当前语言，未命中前缀时回退默认语言 zh */
 export function getLocaleFromPathname(pathname: string): Locale {
   const normalized = pathname.startsWith('/') ? pathname : `/${pathname}`
-  const match = normalized.match(/^\/([a-z]+)(\/|$)/)
+  const match = normalized.match(/^\/([a-z-]+)(\/|$)/)
   if (match && isPrefixedLocale(match[1])) {
     return match[1]
   }
@@ -283,53 +301,4 @@ export function matchBrowserLanguages(languages: readonly string[] | undefined):
     if (matched) return matched
   }
   return null
-}
-
-export type Dict = typeof zh
-
-export type DeepPartial<T> = {
-  [K in keyof T]?: T[K] extends readonly unknown[]
-    ? T[K]
-    : T[K] extends Record<string, unknown>
-      ? DeepPartial<T[K]>
-      : T[K]
-}
-
-export type DictOverride = DeepPartial<Dict>
-
-function isPlainObject(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value)
-}
-
-function deepMerge<T extends Record<string, unknown>>(base: T, override: DeepPartial<T>): T {
-  const result: Record<string, unknown> = { ...base }
-  for (const key of Object.keys(override)) {
-    const overrideVal = (override as Record<string, unknown>)[key]
-    if (overrideVal === undefined) continue
-    const baseVal = (base as Record<string, unknown>)[key]
-    if (isPlainObject(baseVal) && isPlainObject(overrideVal)) {
-      result[key] = deepMerge(baseVal, overrideVal as DeepPartial<typeof baseVal>)
-    } else {
-      result[key] = overrideVal
-    }
-  }
-  return result as T
-}
-
-const dictionaries: Record<Locale, Dict> = {
-  zh,
-  en,
-  'zh-hant': deepMerge(zh, zhHantOverride),
-  ko: deepMerge(en, koOverride),
-  ru: deepMerge(en, ruOverride),
-  id: deepMerge(en, idOverride),
-  tr: deepMerge(en, trOverride),
-  pt: deepMerge(en, ptOverride),
-  vi: deepMerge(en, viOverride),
-  es: deepMerge(en, esOverride),
-  ar: deepMerge(en, arOverride)
-}
-
-export function getDictionary(locale: Locale): Dict {
-  return dictionaries[locale]
 }

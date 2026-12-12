@@ -1,7 +1,7 @@
 'use client'
 
-import { useLocale } from '@/contexts/locale-context'
-import { getDictionary } from '@/lib/i18n'
+import { useTranslations } from 'next-intl'
+
 import { SiteNavList } from '@/components/site-nav-list'
 
 /* 桌面左侧导航栏（iPad 分栏布局的 sidebar 位）
@@ -11,11 +11,10 @@ import { SiteNavList } from '@/components/site-nav-list'
  * 常驻 DOM 以保证显示状态切换不重挂载。
  */
 export function SiteRail() {
-  const locale = useLocale()
-  const dict = getDictionary(locale)
+  const t = useTranslations()
 
   return (
-    <aside data-rail className="hidden" aria-label={dict.nav.toggleMenu}>
+    <aside data-rail className="hidden" aria-label={t('nav.toggleMenu')}>
       <nav className="sticky top-14 flex max-h-[calc(100dvh-3.5rem)] flex-col overflow-y-auto py-2">
         <SiteNavList />
       </nav>

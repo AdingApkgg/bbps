@@ -1,9 +1,9 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 import { Play } from 'lucide-react'
-import { useLocale } from '@/contexts/locale-context'
-import { getDictionary } from '@/lib/i18n'
+
 import { findCatalogEntry, type DangerLevel } from '@/lib/commands'
 import { Button } from '@/components/ui/button'
 
@@ -34,8 +34,7 @@ export function RunButton({
   className?: string
   children?: React.ReactNode
 }) {
-  const locale = useLocale()
-  const t = getDictionary(locale).commands
+  const t = useTranslations('commands')
   const [confirming, setConfirming] = useState(0)
 
   const level = danger ?? findCatalogEntry(command)?.danger
@@ -55,12 +54,12 @@ export function RunButton({
   // 未开始确认时必须显示动作名，否则用户看不出这个按钮是干什么的
   const label =
     confirming === 0
-      ? (children ?? t.runButton)
+      ? (children ?? t('runButton'))
       : level === 'destructive'
         ? confirming < needed
-          ? t.confirmDestructive
-          : t.confirmAgain
-        : t.confirmOnce
+          ? t('confirmDestructive')
+          : t('confirmAgain')
+        : t('confirmOnce')
 
   return (
     <Button
@@ -69,7 +68,7 @@ export function RunButton({
       className={className}
       onClick={handleClick}
       disabled={!canRun || disabled}
-      title={!canRun ? t.runNeedsLogin : command}
+      title={!canRun ? t('runNeedsLogin') : command}
     >
       {children && confirming === 0 ? null : <Play className="me-1 h-3.5 w-3.5 rtl:-scale-x-100" />}
       {label}

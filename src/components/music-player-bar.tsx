@@ -1,5 +1,6 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import { useRef, useEffect, useMemo } from 'react'
 import { m, AnimatePresence } from 'framer-motion'
 import {
@@ -19,8 +20,7 @@ import {
   X,
   ArrowRight
 } from 'lucide-react'
-import { useLocale } from '@/contexts/locale-context'
-import { getDictionary } from '@/lib/i18n'
+
 import { useMusicPlayer, useMusicTime } from '@/contexts/music-player-context'
 import { Button } from '@/components/ui/button'
 import { Slider } from '@/components/ui/slider'
@@ -72,8 +72,7 @@ export function MusicPlayerBar() {
   /* 歌词是全屏浮层，走 decelerate 进场 / accelerate 退场（长时长）；
     底部播放条是固定栏位，按揭幕处理：同样 240ms，但只做位移不淡入 */
   const overlayMs = useMotionDuration(DURATION_REVEAL)
-  const locale = useLocale()
-  const dict = getDictionary(locale)
+  const t = useTranslations()
   const player = useMusicPlayer()
   const { time, duration } = useMusicTime()
 
@@ -116,10 +115,10 @@ export function MusicPlayerBar() {
           : ArrowRight
 
   const modeLabel = {
-    sequential: dict.music.sequential,
-    'repeat-all': dict.music.repeatAll,
-    'repeat-one': dict.music.repeatOne,
-    shuffle: dict.music.shuffle
+    sequential: t('music.sequential'),
+    'repeat-all': t('music.repeatAll'),
+    'repeat-one': t('music.repeatOne'),
+    shuffle: t('music.shuffle')
   }[mode]
 
   const VolIcon = volume === 0 ? VolumeX : volume < 0.5 ? Volume1 : Volume2
@@ -173,7 +172,7 @@ export function MusicPlayerBar() {
                   </div>
                 ) : lyrics.length === 0 ? (
                   <p className="py-8 text-center text-(--hig-color-label-secondary)">
-                    {dict.music.noLyrics}
+                    {t('music.noLyrics')}
                   </p>
                 ) : (
                   <div className="space-y-5 py-16 text-center">
@@ -204,7 +203,7 @@ export function MusicPlayerBar() {
                 value={time}
                 max={duration}
                 onChange={player.seek}
-                label={dict.music.seekLabel}
+                label={t('music.seekLabel')}
                 className="mb-4"
               />
               <div className="flex items-center justify-center gap-4">
@@ -251,7 +250,7 @@ export function MusicPlayerBar() {
           value={time}
           max={duration}
           onChange={player.seek}
-          label={dict.music.seekLabel}
+          label={t('music.seekLabel')}
           className="absolute -top-0.5 start-0 h-1 "
         />
 
@@ -287,7 +286,7 @@ export function MusicPlayerBar() {
               size="icon"
               className="size-8"
               onClick={player.prevTrack}
-              title={dict.music.prevTrack}
+              title={t('music.prevTrack')}
             >
               <SkipBack className="size-4" />
             </Button>
@@ -296,7 +295,7 @@ export function MusicPlayerBar() {
               size="icon"
               className="size-9"
               onClick={player.togglePlay}
-              title={playing ? dict.music.pause : dict.music.play}
+              title={playing ? t('music.pause') : t('music.play')}
             >
               {buffering ? (
                 <Loader2 className="size-5 animate-spin" />
@@ -311,7 +310,7 @@ export function MusicPlayerBar() {
               size="icon"
               className="size-8"
               onClick={player.nextTrack}
-              title={dict.music.nextTrack}
+              title={t('music.nextTrack')}
             >
               <SkipForward className="size-4" />
             </Button>
@@ -328,7 +327,7 @@ export function MusicPlayerBar() {
             size="icon"
             className={cn('hidden size-8 md:inline-flex', showLyrics && 'text-(--hig-color-label)')}
             onClick={player.toggleLyrics}
-            title={dict.music.lyrics}
+            title={t('music.lyrics')}
           >
             <Mic2 className="size-4" />
           </Button>
@@ -354,7 +353,7 @@ export function MusicPlayerBar() {
               size="icon"
               className="size-8"
               onClick={() => player.setVolume(volume === 0 ? 0.8 : 0)}
-              title={dict.music.volume}
+              title={t('music.volume')}
             >
               <VolIcon className="size-4" />
             </Button>
@@ -362,7 +361,7 @@ export function MusicPlayerBar() {
               value={volume}
               max={1}
               onChange={player.setVolume}
-              label={dict.music.volumeLabel}
+              label={t('music.volumeLabel')}
               className="w-20"
             />
           </div>

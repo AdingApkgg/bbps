@@ -10,7 +10,8 @@ import {
   useLocalePref,
   useLocaleSuggestDismissed
 } from '@/contexts/locale-context'
-import { getDictionary, getHtmlLang, getLocaleDir, LOCALE_META, localizeHref } from '@/lib/i18n'
+import { getHtmlLang, getLocaleDir, LOCALE_META, localizeHref } from '@/lib/i18n'
+import { SUGGEST_MESSAGES } from '@/i18n/suggest-messages'
 
 /**
  * 「本站有你的语言版本」提示条。
@@ -31,7 +32,7 @@ export function LocaleSuggestBar() {
   const suggested = detectBrowserLocale()
   if (!suggested || suggested === locale) return null
 
-  const targetDict = getDictionary(suggested)
+  const copy = SUGGEST_MESSAGES[suggested]
   const targetMeta = LOCALE_META[suggested]
   const href = localizeHref(pathname ?? '/', suggested)
 
@@ -44,19 +45,19 @@ export function LocaleSuggestBar() {
       dir={getLocaleDir(suggested)}
     >
       <div className="container-page flex items-center gap-3 py-2 text-body-02">
-        <p className="text-(--hig-color-label-secondary)">{targetDict.site.suggestPrompt}</p>
+        <p className="text-(--hig-color-label-secondary)">{copy.prompt}</p>
         <a
           href={href}
           hrefLang={targetMeta.hreflang}
           onClick={() => rememberLocale(suggested)}
           className="font-medium underline underline-offset-4"
         >
-          {targetDict.site.suggestAction}
+          {copy.action}
         </a>
         <button
           type="button"
           onClick={dismissLocaleSuggest}
-          aria-label={targetDict.site.suggestDismiss}
+          aria-label={copy.dismiss}
           className="ms-auto shrink-0 p-1 text-(--hig-color-label-secondary) hover:bg-(--hig-color-fill-secondary) hover:text-(--hig-color-label)"
         >
           <X className="h-4 w-4" />

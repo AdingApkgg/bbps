@@ -1,9 +1,10 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
+import { messageNode } from '@/lib/message-node'
 import Image from 'next/image'
 import { ChevronRight } from 'lucide-react'
-import { useLocale } from '@/contexts/locale-context'
-import { getDictionary } from '@/lib/i18n'
+
 import { FadeIn } from '@/components/motion'
 import teamData from '@/data/teams.json'
 
@@ -13,16 +14,15 @@ import teamData from '@/data/teams.json'
  * 列表一行一个人、头像与名字同一基线，扫视成本更低。
  */
 export function TeamsPage() {
-  const locale = useLocale()
-  const dict = getDictionary(locale)
+  // 命名空间翻译器：messageNode 取子树时，key 相对于这个命名空间
+  const t = useTranslations('teams')
+  const members = messageNode(t, 'teams', 'members')
 
   return (
     <section className="container-page max-w-4xl pt-8 pb-16 md:pt-12 md:pb-24">
       <FadeIn eager>
-        <h1 className="text-display-lg">{dict.teams.title}</h1>
-        <p className="mt-1 text-headline-sm text-(--hig-color-label-secondary)">
-          {dict.teams.subtitle}
-        </p>
+        <h1 className="text-display-lg">{t('title')}</h1>
+        <p className="mt-1 text-headline-sm text-(--hig-color-label-secondary)">{t('subtitle')}</p>
       </FadeIn>
 
       <ul
@@ -30,7 +30,7 @@ export function TeamsPage() {
         className="mt-6 overflow-hidden rounded-sm bg-(--hig-glass-material-panel) bg-[image:var(--hig-glass-refraction-02)] backdrop-blur-(--hig-glass-blur-sm) backdrop-saturate-(--hig-glass-saturate)"
       >
         {teamData.map((member) => {
-          const info = dict.teams.members[member.id as keyof typeof dict.teams.members]
+          const info = members[member.id as keyof typeof members]
           if (!info) return null
 
           return (

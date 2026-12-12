@@ -1,9 +1,10 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 import { ChevronsDownUp, ChevronsUpDown, Info, Send, Terminal, Zap } from 'lucide-react'
 import { useLocale } from '@/contexts/locale-context'
-import { getDictionary, isChineseLocale } from '@/lib/i18n'
+import { isChineseLocale } from '@/lib/i18n'
 import { QUICK_COMMANDS } from '@/lib/quick-commands'
 import { useCommandRunner, RunFeedback, SessionBar, VerifyPanel } from '@/components/remote-console'
 import { CommandCatalog } from '@/components/command-catalog'
@@ -29,8 +30,8 @@ import { toast } from '@/components/ui/toast-store'
 
 export function CommandsPage() {
   const locale = useLocale()
-  const dict = getDictionary(locale)
-  const t = dict.commands
+  const tx = useTranslations()
+  const t = useTranslations('commands')
   const runner = useCommandRunner()
   const history = useCommandHistory()
   const [calcOutput, setCalcOutput] = useState('')
@@ -47,15 +48,15 @@ export function CommandsPage() {
   return (
     <div className="container-page max-w-4xl pt-10 pb-16 md:pt-16 md:pb-24">
       <FadeIn eager>
-        <h1 className="text-display-lg">{t.title}</h1>
-        <p className="mt-2 text-body-02 text-(--hig-color-label-secondary)">{t.subtitle}</p>
+        <h1 className="text-display-lg">{t('title')}</h1>
+        <p className="mt-2 text-body-02 text-(--hig-color-label-secondary)">{t('subtitle')}</p>
       </FadeIn>
 
       {/* 常驻提示：指令结果只回游戏内 */}
       <FadeIn delay={0.05}>
         <p className="mt-5 flex gap-2 text-label leading-relaxed text-(--hig-color-label-secondary)">
           <Info className="mt-0.5 h-4 w-4 shrink-0" />
-          {t.resultInGameOnly}
+          {t('resultInGameOnly')}
         </p>
       </FadeIn>
 
@@ -88,7 +89,7 @@ export function CommandsPage() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-body-02">
               <Zap className="h-4 w-4" />
-              {t.quickTitle}
+              {t('quickTitle')}
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -124,7 +125,7 @@ export function CommandsPage() {
 
       <FadeIn delay={0.2}>
         <div className="mt-10 flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-title-lg">{t.catalogTitle}</h2>
+          <h2 className="text-title-lg">{t('catalogTitle')}</h2>
           {/* 组默认全收起；想通读时一键摊开，再点一次收回 */}
           <Button
             variant="ghost"
@@ -137,15 +138,15 @@ export function CommandsPage() {
             ) : (
               <ChevronsUpDown className="me-1 h-3.5 w-3.5" />
             )}
-            {catalogAll ? t.collapseAll : t.expandAll}
+            {catalogAll ? t('collapseAll') : t('expandAll')}
           </Button>
         </div>
 
         {/* 参数记号图例 */}
         <div className="mt-3 space-y-1 rounded-sm bg-(--hig-color-field) p-3 text-label leading-relaxed text-(--hig-color-label-secondary)">
-          <p className="font-semibold text-(--hig-color-label)">{t.paramNotationTitle}</p>
-          <p>{t.notationPlayer}</p>
-          <p>{t.notationData}</p>
+          <p className="font-semibold text-(--hig-color-label)">{t('paramNotationTitle')}</p>
+          <p>{t('notationPlayer')}</p>
+          <p>{t('notationData')}</p>
         </div>
 
         <div className="mt-4">
@@ -158,17 +159,17 @@ export function CommandsPage() {
         <div className="mt-10 space-y-6">
           <Card>
             <CardHeader>
-              <CardTitle className="text-body-02">{t.browserTitle}</CardTitle>
+              <CardTitle className="text-body-02">{t('browserTitle')}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
-              <p className="text-label text-(--hig-color-label-secondary)">{t.copyHint}</p>
+              <p className="text-label text-(--hig-color-label-secondary)">{t('copyHint')}</p>
               <CommandBrowser canRun={runner.canRun} onRun={run} />
             </CardContent>
           </Card>
 
           <Card>
             <CardHeader>
-              <CardTitle className="text-body-02">{t.calculatorTitle}</CardTitle>
+              <CardTitle className="text-body-02">{t('calculatorTitle')}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
               <CrabDeckCalculator onOutput={setCalcOutput} />
@@ -183,16 +184,16 @@ export function CommandsPage() {
                     onClick={async () => {
                       try {
                         await navigator.clipboard.writeText(calcOutput)
-                        toast({ description: t.copied })
+                        toast({ description: t('copied') })
                       } catch {
-                        toast({ description: t.copyFailed })
+                        toast({ description: t('copyFailed') })
                       }
                     }}
                   >
-                    {t.copyButton}
+                    {t('copyButton')}
                   </Button>
                   <Button size="sm" disabled={!runner.canRun} onClick={() => run(calcOutput)}>
-                    {t.runButton}
+                    {t('runButton')}
                   </Button>
                 </div>
               )}
@@ -204,7 +205,7 @@ export function CommandsPage() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-body-02">
                 <Terminal className="h-4 w-4" />
-                {dict.console.advancedTitle}
+                {tx('console.advancedTitle')}
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
@@ -219,16 +220,16 @@ export function CommandsPage() {
                   dir="ltr"
                   value={freeInput}
                   onChange={(e) => setFreeInput(e.target.value)}
-                  placeholder={dict.console.advancedPlaceholder}
+                  placeholder={tx('console.advancedPlaceholder')}
                   className="font-mono"
                   maxLength={2048}
                 />
                 <Button type="submit" disabled={!runner.canRun || !freeInput.trim()}>
                   <Send className="h-4 w-4 rtl:-scale-x-100" />
-                  <span className="ms-2 hidden sm:inline">{dict.console.send}</span>
+                  <span className="ms-2 hidden sm:inline">{tx('console.send')}</span>
                 </Button>
               </form>
-              <p className="text-label text-(--hig-color-label-secondary)">{t.repeatHint}</p>
+              <p className="text-label text-(--hig-color-label-secondary)">{t('repeatHint')}</p>
               <CommandHistory
                 items={history.items}
                 canRun={runner.canRun}
@@ -243,7 +244,7 @@ export function CommandsPage() {
 
       <FadeIn delay={0.3}>
         <p className="mt-8 text-label leading-relaxed text-(--hig-color-label-secondary)">
-          {dict.console.permissionNote}
+          {tx('console.permissionNote')}
         </p>
       </FadeIn>
     </div>

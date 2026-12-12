@@ -11,6 +11,7 @@
  */
 
 import { ENTITY_TABLES } from '@/lib/generated/entities'
+import { isChineseLocale } from '@/lib/i18n'
 
 /** 司令部 */
 export const HQ_BUILDING_ID = 1000000
@@ -36,7 +37,7 @@ function getPlaceNameMap() {
 export function buildingName(id: number, locale = 'zh'): string {
   const hit = getPlaceNameMap().get(id)
   if (!hit) return `#${id}`
-  return locale === 'zh' || locale === 'zh-hant' ? hit.zh : hit.en
+  return isChineseLocale(locale) ? hit.zh : hit.en
 }
 
 /**
@@ -48,7 +49,7 @@ export function resourceName(id: number, locale: string): string | null {
   if (instance < 0) return null
   const hit = ENTITY_TABLES.resource?.options.find((o) => o.value === String(instance))
   if (!hit) return null
-  return locale === 'zh' || locale === 'zh-hant' ? hit.zh : hit.en
+  return isChineseLocale(locale) ? hit.zh : hit.en
 }
 
 export const MAIN_RESOURCE_IDS = [3000001, 3000002, 3000003, 3000004]

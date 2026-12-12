@@ -1,9 +1,9 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import { useCallback, useState, useSyncExternalStore } from 'react'
 import { CheckSquare, History, Play, Trash2 } from 'lucide-react'
-import { useLocale } from '@/contexts/locale-context'
-import { getDictionary } from '@/lib/i18n'
+
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 
@@ -93,8 +93,7 @@ export function CommandHistory({
   onClear: () => void
   onRemove: (cmds: string[]) => void
 }) {
-  const locale = useLocale()
-  const t = getDictionary(locale).commands
+  const t = useTranslations('commands')
   const [selected, setSelected] = useState<string[]>([])
   if (items.length === 0) return null
 
@@ -109,7 +108,7 @@ export function CommandHistory({
       <div className="flex items-center gap-2">
         <p className="flex items-center gap-2 text-label font-medium text-(--hig-color-label-secondary)">
           <History className="h-3.5 w-3.5" />
-          {t.historyTitle}
+          {t('historyTitle')}
         </p>
         <div className="ms-auto flex items-center gap-3">
           <button
@@ -118,7 +117,7 @@ export function CommandHistory({
             className="flex items-center gap-1 text-label text-(--hig-color-label-secondary) hover:text-(--hig-color-label)"
           >
             <CheckSquare className="h-3 w-3" />
-            {t.historySelectAll}
+            {t('historySelectAll')}
           </button>
           {selecting ? (
             <>
@@ -131,14 +130,14 @@ export function CommandHistory({
                 className="flex items-center gap-1 text-label text-(--hig-color-error)"
               >
                 <Trash2 className="h-3 w-3" />
-                {t.historyDelete}
+                {t('historyDelete')}
               </button>
               <button
                 type="button"
                 onClick={() => setSelected([])}
                 className="text-label text-(--hig-color-label-secondary) hover:text-(--hig-color-label)"
               >
-                {t.historyExitSelect}
+                {t('historyExitSelect')}
               </button>
             </>
           ) : (
@@ -148,7 +147,7 @@ export function CommandHistory({
               className="flex items-center gap-1 text-label text-(--hig-color-label-secondary) hover:text-(--hig-color-label)"
             >
               <Trash2 className="h-3 w-3" />
-              {t.historyClear}
+              {t('historyClear')}
             </button>
           )}
         </div>
@@ -174,7 +173,7 @@ export function CommandHistory({
               className="h-7 shrink-0 px-2"
               disabled={!canRun}
               onClick={() => onRun(cmd)}
-              aria-label={t.historyRerun}
+              aria-label={t('historyRerun')}
             >
               <Play className="h-3.5 w-3.5" />
             </Button>

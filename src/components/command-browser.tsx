@@ -1,9 +1,10 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import { useMemo, useState } from 'react'
 import { Check, Copy, Search, X } from 'lucide-react'
 import { useLocale } from '@/contexts/locale-context'
-import { getDictionary, isChineseLocale } from '@/lib/i18n'
+import { isChineseLocale } from '@/lib/i18n'
 import { categories, commands, type Command } from '@/lib/commands-data'
 import { optionLabel, searchEntries, type CommandGroup } from '@/lib/command-groups'
 import { fillTemplate, isRunnable, isTemplateReady, parseTemplate } from '@/lib/command-template'
@@ -32,7 +33,7 @@ function CommandItem({
   onRun: (command: string) => void
 }) {
   const locale = useLocale()
-  const t = getDictionary(locale).commands
+  const t = useTranslations('commands')
   const [copied, setCopied] = useState(false)
 
   // 两套可编辑机制：家族数值参数（698 条），或显式 <参数> 占位符（114 条）
@@ -59,9 +60,9 @@ function CommandItem({
       await navigator.clipboard.writeText(final)
       setCopied(true)
       setTimeout(() => setCopied(false), 1600)
-      toast({ description: t.copied })
+      toast({ description: t('copied') })
     } catch {
-      toast({ description: t.copyFailed })
+      toast({ description: t('copyFailed') })
     }
   }
 
@@ -95,10 +96,10 @@ function CommandItem({
               onClick={() => setNumbers(originalNumbers)}
               className="text-label text-(--hig-color-label-secondary) hover:text-(--hig-color-label)"
             >
-              {t.resetValues}
+              {t('resetValues')}
             </button>
           )}
-          <Button variant="outline" size="sm" onClick={handleCopy} aria-label={t.copyButton}>
+          <Button variant="outline" size="sm" onClick={handleCopy} aria-label={t('copyButton')}>
             {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
           </Button>
           {runnable && !cmd.copyOnly && (
@@ -111,7 +112,7 @@ function CommandItem({
       </div>
 
       {runnable && cmd.copyOnly && (
-        <p className="mt-1 text-label text-(--hig-color-label-secondary)">{t.copyOnlyHint}</p>
+        <p className="mt-1 text-label text-(--hig-color-label-secondary)">{t('copyOnlyHint')}</p>
       )}
 
       {/* 家族数值：把写死的数量/等级/坐标开放成输入框，实体位保持不动 */}
@@ -153,7 +154,7 @@ function CommandItem({
             <label key={p.value} className="flex items-center gap-2">
               <span className="text-label text-(--hig-color-label-secondary)">
                 {p.value}
-                {p.optional && <span className="ms-1 opacity-60">({t.optional})</span>}
+                {p.optional && <span className="ms-1 opacity-60">({t('optional')})</span>}
               </span>
               <Input
                 value={values[p.value] ?? ''}
@@ -183,7 +184,7 @@ function GroupItem({
   onRun: (command: string) => void
 }) {
   const locale = useLocale()
-  const t = getDictionary(locale).commands
+  const t = useTranslations('commands')
   const [copied, setCopied] = useState(false)
 
   // 搜索命中时下拉框只留命中项，并默认选中最相关的那个
@@ -208,9 +209,9 @@ function GroupItem({
       await navigator.clipboard.writeText(final)
       setCopied(true)
       setTimeout(() => setCopied(false), 1600)
-      toast({ description: t.copied })
+      toast({ description: t('copied') })
     } catch {
-      toast({ description: t.copyFailed })
+      toast({ description: t('copyFailed') })
     }
   }
 
@@ -232,7 +233,7 @@ function GroupItem({
             <p className="text-body-02 font-medium">
               {isChineseLocale(locale) ? group.labelZh : group.labelEn}
             </p>
-            <Badge variant="secondary">{t.groupCount.replace('{n}', String(options.length))}</Badge>
+            <Badge variant="secondary">{t('groupCount', { n: String(options.length) })}</Badge>
           </div>
           <code
             dir="ltr"
@@ -249,10 +250,10 @@ function GroupItem({
               onClick={() => setNumbers([])}
               className="text-label text-(--hig-color-label-secondary) hover:text-(--hig-color-label)"
             >
-              {t.resetValues}
+              {t('resetValues')}
             </button>
           )}
-          <Button variant="outline" size="sm" onClick={handleCopy} aria-label={t.copyButton}>
+          <Button variant="outline" size="sm" onClick={handleCopy} aria-label={t('copyButton')}>
             {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
           </Button>
           {!group.family.copyOnly && <RunButton command={final} canRun={canRun} onRun={onRun} />}
@@ -260,7 +261,7 @@ function GroupItem({
       </div>
 
       {group.family.copyOnly && (
-        <p className="mt-1 text-label text-(--hig-color-label-secondary)">{t.copyOnlyHint}</p>
+        <p className="mt-1 text-label text-(--hig-color-label-secondary)">{t('copyOnlyHint')}</p>
       )}
 
       <div className="mt-2 flex flex-wrap items-center gap-2">
@@ -270,8 +271,8 @@ function GroupItem({
           value={current.id}
           onChange={handleSelect}
           ariaLabel={isChineseLocale(locale) ? group.labelZh : group.labelEn}
-          searchPlaceholder={t.pickerSearch}
-          emptyText={t.noResults}
+          searchPlaceholder={t('pickerSearch')}
+          emptyText={t('noResults')}
           options={options.map((o) => ({
             value: o.id,
             label: optionLabel(o, group.family)
@@ -319,8 +320,7 @@ export function CommandBrowser({
   onRun: (command: string) => void
 }) {
   const locale = useLocale()
-  const dict = getDictionary(locale)
-  const t = dict.commands
+  const t = useTranslations('commands')
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState<string>('all')
   const [limit, setLimit] = useState(PAGE_SIZE)
@@ -345,15 +345,15 @@ export function CommandBrowser({
         <Input
           value={query}
           onChange={(e) => reset(() => setQuery(e.target.value))}
-          placeholder={t.searchPlaceholder.replace('{count}', String(commands.length))}
+          placeholder={t('searchPlaceholder', { count: String(commands.length) })}
           className="ps-8 pe-8"
-          aria-label={t.searchPlaceholder.replace('{count}', String(commands.length))}
+          aria-label={t('searchPlaceholder', { count: String(commands.length) })}
         />
         {query && (
           <button
             type="button"
             onClick={() => reset(() => setQuery(''))}
-            aria-label={t.clearSearch}
+            aria-label={t('clearSearch')}
             className="absolute end-2 top-1/2 -translate-y-1/2 p-1 text-(--hig-color-label-secondary) hover:text-(--hig-color-label)"
           >
             <X className="h-4 w-4" />
@@ -373,7 +373,7 @@ export function CommandBrowser({
               : 'border-(--hig-color-separator-emphasis) hover:bg-(--hig-color-fill-hover)'
           )}
         >
-          {t.filterAll}
+          {t('filterAll')}
         </button>
         {pickable.map((c) => (
           <button
@@ -392,24 +392,22 @@ export function CommandBrowser({
         ))}
       </div>
 
-      <p className="text-label text-(--hig-color-label-secondary)">{t.collapsedHint}</p>
+      <p className="text-label text-(--hig-color-label-secondary)">{t('collapsedHint')}</p>
 
       <div className="flex items-center justify-between">
         <p className="text-label text-(--hig-color-label-secondary)">
-          {t.resultCount
-            .replace('{shown}', String(visible.length))
-            .replace('{total}', String(filtered.length))}
+          {t('resultCount', { shown: String(visible.length), total: String(filtered.length) })}
         </p>
         {!canRun && (
           <Badge variant="outline" className="text-label">
-            {t.runNeedsLogin}
+            {t('runNeedsLogin')}
           </Badge>
         )}
       </div>
 
       {filtered.length === 0 ? (
         <p className="rounded-sm bg-(--hig-glass-material-panel) bg-[image:var(--hig-glass-refraction-02)] backdrop-blur-(--hig-glass-blur-sm) backdrop-saturate-(--hig-glass-saturate) py-12 text-center text-body-02 text-(--hig-color-label-secondary)">
-          {t.noResults}
+          {t('noResults')}
         </p>
       ) : (
         <>
@@ -438,7 +436,7 @@ export function CommandBrowser({
               className="w-full"
               onClick={() => setLimit((n) => n + PAGE_SIZE * 2)}
             >
-              {t.loadMore}
+              {t('loadMore')}
             </Button>
           )}
         </>

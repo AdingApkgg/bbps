@@ -2,7 +2,9 @@ import type { Metadata } from 'next'
 import { RankSection } from '@/components/rank-section'
 import { localizedPageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = localizedPageMetadata('zh', 'rank')
+export function generateMetadata(): Promise<Metadata> {
+  return localizedPageMetadata('zh', 'rank')
+}
 
 export default function RankPage() {
   return (

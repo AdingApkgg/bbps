@@ -1,3 +1,4 @@
+import type { Messages } from '@/i18n/request'
 import site from './site.json'
 import meta from './meta.json'
 import nav from './nav.json'
@@ -21,7 +22,7 @@ import community from './community.json'
 import gallery from './gallery.json'
 import music from './music.json'
 
-const en = {
+const messages: Messages = {
   site,
   meta,
   nav,
@@ -46,4 +47,4 @@ const en = {
   music
 }
 
-export default en
+export default messages

@@ -1,5 +1,7 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
+import { messageNode } from '@/lib/message-node'
 import type { LucideIcon } from 'lucide-react'
 import {
   Download,
@@ -12,8 +14,7 @@ import {
   Apple,
   Smartphone
 } from 'lucide-react'
-import { useLocale } from '@/contexts/locale-context'
-import { getDictionary } from '@/lib/i18n'
+
 import { Button } from '@/components/ui/button'
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs'
 import { FadeIn } from '@/components/motion'
@@ -46,37 +47,40 @@ function GroupTitle({ children }: { children: React.ReactNode }) {
 }
 
 export function DownloadsSection() {
-  const locale = useLocale()
-  const dict = getDictionary(locale)
-  const d = dict.downloads
+  const d = useTranslations('downloads')
+  const guide = messageNode(d, 'downloads', 'guide')
+  const servers = messageNode(d, 'downloads', 'servers')
+  const nav = useTranslations('nav')
 
   return (
     <div className="container-page max-w-2xl pt-8 pb-16 md:pt-12 md:pb-24">
       <FadeIn eager>
-        <h1 className="text-display-lg">{d.title}</h1>
-        <p className="mt-1 text-headline-sm text-(--hig-color-label-secondary)">{d.subtitle}</p>
+        <h1 className="text-display-lg">{d('title')}</h1>
+        <p className="mt-1 text-headline-sm text-(--hig-color-label-secondary)">{d('subtitle')}</p>
       </FadeIn>
 
       {/* 安装教程 */}
       <FadeIn delay={0.1} className="mt-8">
-        <GroupTitle>{d.guideTitle}</GroupTitle>
-        <p className="mb-3 px-4 text-label text-(--hig-color-label-secondary)">{d.guideSubtitle}</p>
+        <GroupTitle>{d('guideTitle')}</GroupTitle>
+        <p className="mb-3 px-4 text-label text-(--hig-color-label-secondary)">
+          {d('guideSubtitle')}
+        </p>
 
         <Tabs defaultValue="android" className="w-full">
           <TabsList className="mx-4 grid w-[calc(100%-2rem)] grid-cols-3">
             <TabsTrigger value="android" className="gap-2">
               <Smartphone className="h-4 w-4" />
-              <span className="hidden sm:inline">{d.guide.android.label}</span>
+              <span className="hidden sm:inline">{d('guide.android.label')}</span>
               <span className="sm:hidden">Android</span>
             </TabsTrigger>
             <TabsTrigger value="apple" className="gap-2">
               <Apple className="h-4 w-4" />
-              <span className="hidden sm:inline">{d.guide.apple.label}</span>
+              <span className="hidden sm:inline">{d('guide.apple.label')}</span>
               <span className="sm:hidden">iOS</span>
             </TabsTrigger>
             <TabsTrigger value="windows" className="gap-2">
               <Monitor className="h-4 w-4" />
-              <span className="hidden sm:inline">{d.guide.windows.label}</span>
+              <span className="hidden sm:inline">{d('guide.windows.label')}</span>
               <span className="sm:hidden">Win</span>
             </TabsTrigger>
           </TabsList>
@@ -87,7 +91,7 @@ export function DownloadsSection() {
                 data-list-group
                 className="mt-3 overflow-hidden rounded-sm bg-(--hig-glass-material-panel) bg-[image:var(--hig-glass-refraction-02)] backdrop-blur-(--hig-glass-blur-sm) backdrop-saturate-(--hig-glass-saturate)"
               >
-                {d.guide[platform].steps.map((step: string, i: number) => (
+                {guide[platform].steps.map((step, i) => (
                   <li key={i} data-list-item className="flex gap-3 px-4 py-3">
                     <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-(--hig-color-fill-subtle) text-label font-semibold">
                       {i + 1}
@@ -105,7 +109,7 @@ export function DownloadsSection() {
 
       {/* 客户端与私服：同一张列表，行尾是动作 */}
       <div className="mt-10">
-        <GroupTitle>{d.clientsHeading}</GroupTitle>
+        <GroupTitle>{d('clientsHeading')}</GroupTitle>
         {/* 行就是 FadeIn 本身：motion.div 夹在 ul>li 之间会让 `[data-list-group] [data-list-item]`
             选不到行、分隔线失效（display:contents 又会让 opacity/位移动画失效），
             所以这里用 div 当列表容器，行类直接挂在 FadeIn 上。 */}
@@ -123,22 +127,22 @@ export function DownloadsSection() {
                 <Download className="h-5 w-5" />
               </span>
               <div>
-                <p className="text-body-02 font-semibold">{d.primary}</p>
+                <p className="text-body-02 font-semibold">{d('primary')}</p>
                 <p className="text-label text-(--hig-color-label-secondary)">
-                  {d.recommendedClient}
+                  {d('recommendedClient')}
                 </p>
               </div>
             </div>
             <Button className="w-full shrink-0 sm:w-auto" asChild>
               <a href={DOWNLOAD_URL} target="_blank" rel="noopener noreferrer">
-                {d.primary}
+                {d('primary')}
               </a>
             </Button>
           </FadeIn>
 
           {privateServers.map((server, i) => {
             const Icon = ICON_MAP[server.icon] ?? Download
-            const meta = d.servers[server.id as keyof typeof d.servers]
+            const meta = servers[server.id as keyof typeof servers]
             return (
               <FadeIn
                 key={server.id}
@@ -157,7 +161,7 @@ export function DownloadsSection() {
                 </div>
                 <Button variant="outline" className="w-full shrink-0 sm:w-auto" asChild>
                   <a href={server.url} target="_blank" rel="noopener noreferrer">
-                    {d.downloadApk}
+                    {d('downloadApk')}
                   </a>
                 </Button>
               </FadeIn>
@@ -174,13 +178,15 @@ export function DownloadsSection() {
                 <HardDrive className="h-5 w-5 text-(--hig-color-label-secondary)" />
               </span>
               <div>
-                <p className="text-body-02 font-semibold">{d.moreServers}</p>
-                <p className="text-label text-(--hig-color-label-secondary)">{d.driveAndOthers}</p>
+                <p className="text-body-02 font-semibold">{d('moreServers')}</p>
+                <p className="text-label text-(--hig-color-label-secondary)">
+                  {d('driveAndOthers')}
+                </p>
               </div>
             </div>
             <Button variant="outline" className="w-full shrink-0 sm:w-auto" asChild>
               <a href={DRIVE_URL} target="_blank" rel="noopener noreferrer">
-                {dict.nav.drive}
+                {nav('drive')}
               </a>
             </Button>
           </FadeIn>

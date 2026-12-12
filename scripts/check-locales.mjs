@@ -1,18 +1,78 @@
 #!/usr/bin/env node
 // 多语言覆盖包门禁：每个覆盖键必须存在于基准字典、类型一致、数组等长、占位符不丢，且覆盖率必须 100%。
 // zh-hant 以 zh 为基准，其余语言以 en 为基准；缺失的键会静默回退到基准语言，所以这里直接判失败而不是只给警告。
+// 另外逐条用 next-intl 运行时同一套 ICU 解析器把 11 语的消息都格式化一遍：生产构建里消息语法错误不会报错，
+// 页面上会直接显示成键路径，只有在这里才能提前拦住。
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { createTranslator } from 'use-intl/core'
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..')
 const localesDir = join(repoRoot, 'src/locales')
 const BASE_OF = { 'zh-hant': 'zh' }
 const LOCALES = ['zh-hant', 'ko', 'ru', 'id', 'tr', 'pt', 'vi', 'es', 'ar']
-const PLACEHOLDER = /\{[a-zA-Z0-9_]+\}/g
+// 只做 ICU 校验的基准语言（没有覆盖包可比）
+const BASE_LOCALES = ['zh', 'en']
+// 目录名 → BCP 47 标签；`zh` / `zh-hant` 不是合法的 Intl 标签，会被解析成 en-US
+const INTL_LOCALE = { zh: 'zh-Hans', en: 'en', 'zh-hant': 'zh-Hant' }
+// 这些子树在组件里经 t.raw / messageNode 整块取出、不经 ICU 格式化，语法不受 ICU 约束
+const RAW_ONLY = [
+  'stats.globalLabels',
+  'teams.members',
+  'downloads.guide',
+  'downloads.servers',
+  'community.groups'
+]
+// 占位符参数名：`{n}`，也兼容 `{n, plural, ...}` 这类带类型的写法
+const PLACEHOLDER = /\{(\w+)(?:,|\})/g
 
 const readJson = (file) => JSON.parse(readFileSync(file, 'utf8'))
-const placeholdersOf = (text) => new Set(text.match(PLACEHOLDER) ?? [])
+const placeholdersOf = (text) =>
+  new Set([...text.matchAll(PLACEHOLDER)].map((match) => `{${match[1]}}`))
+
+function checkIcu(locale, errors) {
+  const dir = join(localesDir, locale)
+  const messages = Object.fromEntries(
+    readdirSync(dir)
+      .filter((file) => file.endsWith('.json'))
+      .map((file) => [file.replace(/\.json$/, ''), readJson(join(dir, file))])
+  )
+  let failures = []
+  const t = createTranslator({
+    locale: INTL_LOCALE[locale] ?? locale,
+    messages,
+    onError: (error) => failures.push(`${error.code}: ${error.message}`)
+  })
+  const walk = (node, path, inArray) => {
+    if (typeof node === 'string') {
+      if (inArray || RAW_ONLY.some((prefix) => path === prefix || path.startsWith(`${prefix}.`))) {
+        return
+      }
+      failures = []
+      const values = Object.fromEntries(
+        [...node.matchAll(PLACEHOLDER)].map((match) => [match[1], 1])
+      )
+      let result
+      try {
+        result = t(path, values)
+      } catch (error) {
+        errors.push(`${path}: ICU threw ${error.message}`)
+        return
+      }
+      for (const failure of failures) errors.push(`${path}: ICU ${failure}`)
+      if (typeof result !== 'string') errors.push(`${path}: ICU result is ${typeof result}`)
+      return
+    }
+    if (node !== null && typeof node === 'object') {
+      const nestedArray = Array.isArray(node)
+      for (const [key, value] of Object.entries(node)) {
+        walk(value, path ? `${path}.${key}` : key, inArray || nestedArray)
+      }
+    }
+  }
+  walk(messages, '', false)
+}
 
 function compare(base, over, path, errors) {
   if (Array.isArray(base)) {
@@ -118,6 +178,7 @@ for (const locale of LOCALES) {
     total += t
     done += d
   }
+  if (existsSync(join(localesDir, locale))) checkIcu(locale, errors)
   if (errors.length > 0) {
     failed = true
     console.error(
@@ -127,6 +188,19 @@ for (const locale of LOCALES) {
     if (errors.length > 60) console.error(`  ... ${errors.length - 60} more`)
   } else {
     console.log(`[locales] ${locale}: OK (${done}/${total} leaves)`)
+  }
+}
+
+for (const locale of BASE_LOCALES) {
+  if (only && only !== locale) continue
+  const errors = []
+  checkIcu(locale, errors)
+  if (errors.length > 0) {
+    failed = true
+    console.error(`[locales] ${locale}: ${errors.length} ICU problem(s)`)
+    for (const error of errors.slice(0, 60)) console.error(`  - ${error}`)
+  } else {
+    console.log(`[locales] ${locale}: OK (ICU)`)
   }
 }
 

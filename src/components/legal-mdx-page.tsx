@@ -1,3 +1,4 @@
+import { getTranslations } from 'next-intl/server'
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import Link from 'next/link'
@@ -10,7 +11,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator
 } from '@/components/ui/breadcrumb'
-import { getDictionary, type Locale, localizeHref } from '@/lib/i18n'
+import { type Locale, localizeHref } from '@/lib/i18n'
 
 const LEGAL_DIR = join(process.cwd(), 'src/content/legal')
 
@@ -67,7 +68,7 @@ async function readLegalMdx(
 }
 
 export async function LegalMdxPage({ locale, legalKey }: LegalMdxPageProps) {
-  const dict = getDictionary(locale)
+  const t = await getTranslations({ locale: locale })
   const fileBase = LEGAL_KEY_TO_FILE[legalKey]
   const { source, isFallback } = await readLegalMdx(fileBase, locale)
 
@@ -79,8 +80,8 @@ export async function LegalMdxPage({ locale, legalKey }: LegalMdxPageProps) {
 
   const pageTitle = isFallback
     ? legalKey === 'privacy'
-      ? dict.meta.privacyPolicy.title
-      : dict.meta.serverRules.title
+      ? t('meta.privacyPolicy.title')
+      : t('meta.serverRules.title')
     : frontmatter.title
 
   return (
@@ -89,7 +90,7 @@ export async function LegalMdxPage({ locale, legalKey }: LegalMdxPageProps) {
         <BreadcrumbList>
           <BreadcrumbItem>
             <BreadcrumbLink asChild>
-              <Link href={localizeHref('/', locale)}>{dict.site.breadcrumbHome}</Link>
+              <Link href={localizeHref('/', locale)}>{t('site.breadcrumbHome')}</Link>
             </BreadcrumbLink>
           </BreadcrumbItem>
           <BreadcrumbSeparator />
@@ -101,12 +102,12 @@ export async function LegalMdxPage({ locale, legalKey }: LegalMdxPageProps) {
 
       <h1 className="mt-8 text-headline-md font-normal">{pageTitle}</h1>
 
-      {isFallback && dict.site.legalFallbackNotice ? (
+      {isFallback && t('site.legalFallbackNotice') ? (
         <p
           role="note"
           className="mt-6 rounded-sm bg-(--hig-color-fill-secondary) px-4 py-3 text-body-02 text-(--hig-color-label-secondary)"
         >
-          {dict.site.legalFallbackNotice}
+          {t('site.legalFallbackNotice')}
         </p>
       ) : null}
 
@@ -120,7 +121,7 @@ export async function LegalMdxPage({ locale, legalKey }: LegalMdxPageProps) {
       </div>
 
       <p className="mt-10 text-body-02 text-(--hig-color-label-secondary)">
-        {dict.site.legalLastUpdated}
+        {t('site.legalLastUpdated')}
         <span dir="ltr">{frontmatter.lastUpdated}</span>
       </p>
     </div>

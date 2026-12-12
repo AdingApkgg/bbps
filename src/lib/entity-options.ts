@@ -12,6 +12,7 @@
  * 标签一律带上 ID，因为确实存在重名（迫击炮、加农炮各有两个）。
  */
 import { ENTITY_TABLES } from '@/lib/generated/entities'
+import { isChineseLocale } from '@/lib/i18n'
 import type { ParamOption } from '@/lib/commands'
 
 function toOptions(tableId: string): ParamOption[] {
@@ -81,5 +82,5 @@ const ENTITY_PARAM_LABELS: Record<string, { zh: string; en: string }> = {
 export function entityParamLabel(paramName: string, locale: string): string | null {
   const hit = ENTITY_PARAM_LABELS[paramName.toLowerCase()]
   if (!hit) return null
-  return locale === 'zh' || locale === 'zh-hant' ? hit.zh : hit.en
+  return isChineseLocale(locale) ? hit.zh : hit.en
 }

@@ -1,10 +1,11 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect } from 'react'
 import { Button } from '@/components/ui/button'
-import { getDictionary, getLocaleFromPathname, type Locale, localizeHref } from '@/lib/i18n'
+import { getLocaleFromPathname, type Locale, localizeHref } from '@/lib/i18n'
 
 interface ShellErrorProps {
   error: Error & { digest?: string }
@@ -21,7 +22,7 @@ interface ShellErrorProps {
 export function ShellError({ error, reset, locale: propLocale }: ShellErrorProps) {
   const pathname = usePathname()
   const locale = propLocale ?? getLocaleFromPathname(pathname ?? '')
-  const dict = getDictionary(locale)
+  const t = useTranslations()
 
   useEffect(() => {
     console.error(error)
@@ -33,14 +34,14 @@ export function ShellError({ error, reset, locale: propLocale }: ShellErrorProps
       className="mx-auto flex min-h-[60svh] max-w-(--hig-container-narrow) flex-col items-center justify-center gap-4 px-6 py-16 text-center"
     >
       <p className="font-mono text-caption text-(--hig-color-label-tertiary)">500</p>
-      <h1 className="text-headline-lg text-(--hig-color-label)">{dict.site.errorTitle}</h1>
+      <h1 className="text-headline-lg text-(--hig-color-label)">{t('site.errorTitle')}</h1>
       <p className="text-body-02 text-(--hig-color-label-secondary)">
-        {dict.site.errorDescription}
+        {t('site.errorDescription')}
       </p>
       <div className="mt-2 flex flex-wrap justify-center gap-2">
-        <Button onClick={reset}>{dict.site.errorRetry}</Button>
+        <Button onClick={reset}>{t('site.errorRetry')}</Button>
         <Button variant="secondary" asChild>
-          <Link href={localizeHref('/', locale)}>{dict.site.backHome}</Link>
+          <Link href={localizeHref('/', locale)}>{t('site.backHome')}</Link>
         </Button>
       </div>
       {error.digest ? (

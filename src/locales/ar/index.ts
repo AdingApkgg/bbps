@@ -1,4 +1,4 @@
-import type { DictOverride } from '@/lib/i18n'
+import type { Messages } from '@/i18n/request'
 import site from './site.json'
 import meta from './meta.json'
 import nav from './nav.json'
@@ -22,7 +22,7 @@ import community from './community.json'
 import gallery from './gallery.json'
 import music from './music.json'
 
-const ar: DictOverride = {
+const messages: Messages = {
   site,
   meta,
   nav,
@@ -47,4 +47,4 @@ const ar: DictOverride = {
   music
 }
 
-export default ar
+export default messages

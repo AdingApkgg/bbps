@@ -1,9 +1,11 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
+import { messageNode } from '@/lib/message-node'
 import { useMemo } from 'react'
 import { BarChart3, Terminal } from 'lucide-react'
 import { useLocale } from '@/contexts/locale-context'
-import { getDictionary } from '@/lib/i18n'
+
 import { useGlobalStats } from '@/hooks/use-global-stats'
 import { formatCompact, formatServerTime } from '@/lib/format'
 import { resourceName, MAIN_RESOURCE_IDS } from '@/lib/game-data'
@@ -54,8 +56,7 @@ function StatRow({ label, value }: { label: string; value: string }) {
 
 export function GlobalStats() {
   const locale = useLocale()
-  const dict = getDictionary(locale)
-  const t = dict.stats
+  const t = useTranslations('stats')
   const { data, loading, error } = useGlobalStats()
 
   const ps = data?.PlayerStatistics
@@ -90,17 +91,17 @@ export function GlobalStats() {
     <div className="mb-2 flex items-center justify-between gap-3 px-4">
       <h2 className="flex items-center gap-2 text-label font-semibold text-(--hig-color-label-secondary)">
         <BarChart3 className="h-4 w-4" />
-        {t.globalTitle}
+        {t('globalTitle')}
       </h2>
       <div className="flex flex-wrap items-center justify-end gap-2">
         <Badge variant="outline">
-          {t.globalRestarts}
+          {t('globalRestarts')}
           {': '}
           {data?.ServerOpenTime?.length ?? 0}
         </Badge>
         {lastOpen && (
           <Badge variant="secondary" className="whitespace-nowrap">
-            {t.globalLastOpen}
+            {t('globalLastOpen')}
             {': '}
             {formatServerTime(lastOpen, locale)}
           </Badge>
@@ -127,13 +128,13 @@ export function GlobalStats() {
       <section>
         {heading}
         <p className="rounded-sm bg-(--hig-glass-material-panel) bg-[image:var(--hig-glass-refraction-02)] backdrop-blur-(--hig-glass-blur-sm) backdrop-saturate-(--hig-glass-saturate) px-4 py-8 text-center text-body-02 text-(--hig-color-error)">
-          {t.error}
+          {t('error')}
         </p>
       </section>
     )
   }
 
-  const statLabels = t.globalLabels as Record<string, string>
+  const statLabels = messageNode(t, 'stats', 'globalLabels')
 
   return (
     <section>
@@ -149,7 +150,7 @@ export function GlobalStats() {
           return (
             <div key={group.id}>
               <h3 className="mb-1 px-4 text-label font-semibold text-(--hig-color-label-secondary)">
-                {statLabels[group.id] ?? group.id}
+                {statLabels[group.id as keyof typeof statLabels] ?? group.id}
               </h3>
               <dl
                 data-list-group
@@ -158,7 +159,7 @@ export function GlobalStats() {
                 {rows.map((row) => (
                   <StatRow
                     key={row.key}
-                    label={statLabels[row.key] ?? row.key}
+                    label={statLabels[row.key as keyof typeof statLabels] ?? row.key}
                     value={(row.value as number).toLocaleString()}
                   />
                 ))}
@@ -170,7 +171,7 @@ export function GlobalStats() {
         {loot.length > 0 && (
           <div>
             <h3 className="mb-1 px-4 text-label font-semibold text-(--hig-color-label-secondary)">
-              {t.globalLoot}
+              {t('globalLoot')}
             </h3>
             <dl
               data-list-group
@@ -187,7 +188,7 @@ export function GlobalStats() {
           <div>
             <h3 className="mb-1 flex items-center gap-2 px-4 text-label font-semibold text-(--hig-color-label-secondary)">
               <Terminal className="h-3.5 w-3.5" />
-              {t.globalTopCommands}
+              {t('globalTopCommands')}
             </h3>
             <ul
               data-list-group

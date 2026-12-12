@@ -1,9 +1,10 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useLocale } from '@/contexts/locale-context'
-import { getDictionary } from '@/lib/i18n'
+
 import { getNavItems } from '@/lib/nav-items'
 import { cn } from '@/lib/utils'
 
@@ -18,8 +19,8 @@ function normalizePath(path: string): string {
 export function SiteTabBar() {
   const pathname = usePathname()
   const locale = useLocale()
-  const dict = getDictionary(locale)
-  const items = getNavItems(locale, dict)
+  const t = useTranslations()
+  const items = getNavItems(locale, t)
   const primary = items.slice(0, 5)
 
   const current = pathname ? normalizePath(pathname) : ''
@@ -30,7 +31,7 @@ export function SiteTabBar() {
       data-tabbar
       data-dock
       className="pointer-events-auto hidden fixed inset-x-0 bottom-0 z-(--hig-layer-dock)"
-      aria-label={dict.nav.toggleMenu}
+      aria-label={t('nav.toggleMenu')}
     >
       <div className="flex h-14 items-stretch">
         {primary.map((item) => (

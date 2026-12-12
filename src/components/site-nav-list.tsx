@@ -1,10 +1,11 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import { ExternalLink } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useLocale } from '@/contexts/locale-context'
-import { getDictionary } from '@/lib/i18n'
+
 import { getExternalItems, getNavItems } from '@/lib/nav-items'
 import { cn } from '@/lib/utils'
 
@@ -20,9 +21,9 @@ function normalizePath(path: string): string {
 export function SiteNavList({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname()
   const locale = useLocale()
-  const dict = getDictionary(locale)
-  const items = getNavItems(locale, dict)
-  const external = getExternalItems(dict)
+  const t = useTranslations()
+  const items = getNavItems(locale, t)
+  const external = getExternalItems(t)
 
   const current = pathname ? normalizePath(pathname) : ''
   const isActive = (href: string) => current === normalizePath(href)

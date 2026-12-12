@@ -2,7 +2,9 @@ import type { Metadata } from 'next'
 import { LegalMdxPage } from '@/components/legal-mdx-page'
 import { localizedPageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = localizedPageMetadata('zh', 'serverRules')
+export function generateMetadata(): Promise<Metadata> {
+  return localizedPageMetadata('zh', 'serverRules')
+}
 
 export default function ServerRulesPage() {
   return (

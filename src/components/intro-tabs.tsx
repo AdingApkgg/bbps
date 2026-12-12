@@ -1,11 +1,12 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 import Link from 'next/link'
 import { m, AnimatePresence } from 'framer-motion'
 import { ArrowRight, Puzzle, Shield, Rocket } from 'lucide-react'
 import { useLocale } from '@/contexts/locale-context'
-import { getDictionary, localizeHref } from '@/lib/i18n'
+import { localizeHref } from '@/lib/i18n'
 import { Button } from '@/components/ui/button'
 import {
   FadeIn,
@@ -19,8 +20,8 @@ const TAB_ICONS = [Puzzle, Shield, Rocket]
 
 export function IntroTabs() {
   const locale = useLocale()
-  const dict = getDictionary(locale)
-  const tabs = dict.intro.tabs
+  const t = useTranslations()
+  const tabs = t.raw('intro.tabs')
   const [active, setActive] = useState(0)
   const tabMs = useMotionDuration(DURATION_DISCLOSURE)
 
@@ -36,9 +37,9 @@ export function IntroTabs() {
       <div className="container-page py-12 md:py-20">
         {/* 标题 */}
         <FadeIn>
-          <h2 className="text-title-lg">{dict.intro.title}</h2>
+          <h2 className="text-title-lg">{t('intro.title')}</h2>
           <p className="mt-1 text-body-02 text-(--hig-color-label-secondary)">
-            {dict.intro.subtitle}
+            {t('intro.subtitle')}
           </p>
         </FadeIn>
 

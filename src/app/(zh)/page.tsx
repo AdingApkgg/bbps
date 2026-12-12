@@ -5,7 +5,9 @@ import { HeroSection } from '@/components/hero-section'
 import { IntroTabs } from '@/components/intro-tabs'
 import { localizedPageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = localizedPageMetadata('zh', 'home')
+export function generateMetadata(): Promise<Metadata> {
+  return localizedPageMetadata('zh', 'home')
+}
 
 export default function HomePage() {
   return (

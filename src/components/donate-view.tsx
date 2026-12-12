@@ -1,3 +1,4 @@
+import { getTranslations } from 'next-intl/server'
 import { ArrowUpRight } from 'lucide-react'
 import Link from 'next/link'
 import { DonateAddressCard } from '@/components/donate-address-card'
@@ -13,16 +14,17 @@ import {
 } from '@/components/ui/breadcrumb'
 import { Card } from '@/components/ui/card'
 import { DONATE_TRC20_ADDRESS, DONATE_TRC20_EXPLORER_URL, getDonateMethods } from '@/lib/donate'
-import { getDictionary, getHtmlLang, type Locale, localizeHref } from '@/lib/i18n'
+import { getHtmlLang, type Locale, localizeHref } from '@/lib/i18n'
 import { SITE_URL } from '@/lib/site'
 
 /**
  * 捐赠支持页：微信/支付宝二维码卡 + 五大平台外链卡 + TRC20 地址复制卡 + JSON-LD。
  *
  * 所有卡片均为直接渲染（不包滚动显现动画），确保无 JS 环境下也完整可见。
+ * 静态导出没有请求头，语言一律显式传给 getTranslations。
  */
-export function DonateView({ locale }: { locale: Locale }) {
-  const dict = getDictionary(locale)
+export async function DonateView({ locale }: { locale: Locale }) {
+  const t = await getTranslations({ locale })
   const methods = getDonateMethods(locale)
   const homeUrl = `${SITE_URL}${localizeHref('/', locale)}`
   const pageUrl = `${SITE_URL}${localizeHref('/donate', locale)}`
@@ -31,13 +33,13 @@ export function DonateView({ locale }: { locale: Locale }) {
     {
       '@context': 'https://schema.org',
       '@type': 'WebPage',
-      name: dict.donate.title,
-      description: dict.meta.donate.description,
+      name: t('donate.title'),
+      description: t('meta.donate.description'),
       url: pageUrl,
       inLanguage: getHtmlLang(locale),
       isPartOf: {
         '@type': 'WebSite',
-        name: dict.site.name,
+        name: t('site.name'),
         url: homeUrl
       }
     },
@@ -48,13 +50,13 @@ export function DonateView({ locale }: { locale: Locale }) {
         {
           '@type': 'ListItem',
           position: 1,
-          name: dict.site.breadcrumbHome,
+          name: t('site.breadcrumbHome'),
           item: homeUrl
         },
         {
           '@type': 'ListItem',
           position: 2,
-          name: dict.donate.title,
+          name: t('donate.title'),
           item: pageUrl
         }
       ]
@@ -62,7 +64,7 @@ export function DonateView({ locale }: { locale: Locale }) {
     {
       '@context': 'https://schema.org',
       '@type': 'ItemList',
-      name: dict.donate.channelsHeading,
+      name: t('donate.channelsHeading'),
       itemListElement: [
         ...methods.map((method, idx) => ({
           '@type': 'ListItem',
@@ -73,7 +75,7 @@ export function DonateView({ locale }: { locale: Locale }) {
         {
           '@type': 'ListItem',
           position: methods.length + 1,
-          name: dict.donate.cryptoNetwork,
+          name: t('donate.cryptoNetwork'),
           url: DONATE_TRC20_EXPLORER_URL
         }
       ]
@@ -88,36 +90,36 @@ export function DonateView({ locale }: { locale: Locale }) {
         <BreadcrumbList>
           <BreadcrumbItem>
             <BreadcrumbLink asChild>
-              <Link href={localizeHref('/', locale)}>{dict.site.breadcrumbHome}</Link>
+              <Link href={localizeHref('/', locale)}>{t('site.breadcrumbHome')}</Link>
             </BreadcrumbLink>
           </BreadcrumbItem>
           <BreadcrumbSeparator />
           <BreadcrumbItem>
-            <BreadcrumbPage>{dict.donate.title}</BreadcrumbPage>
+            <BreadcrumbPage>{t('donate.title')}</BreadcrumbPage>
           </BreadcrumbItem>
         </BreadcrumbList>
       </Breadcrumb>
 
       <header className="mt-6 space-y-2">
-        <h1 className="text-display-lg">{dict.donate.title}</h1>
-        <p className="text-body-01 text-(--hig-color-label-secondary)">{dict.donate.subtitle}</p>
+        <h1 className="text-display-lg">{t('donate.title')}</h1>
+        <p className="text-body-01 text-(--hig-color-label-secondary)">{t('donate.subtitle')}</p>
       </header>
 
       <div className="mt-8 space-y-6">
         <DonateQrCard
-          heading={dict.donate.qrHeading}
-          description={dict.donate.qrDescription}
-          wechatLabel={dict.donate.wechat}
-          alipayLabel={dict.donate.alipay}
-          wechatAlt={dict.donate.qrAltWechat}
-          alipayAlt={dict.donate.qrAltAlipay}
+          heading={t('donate.qrHeading')}
+          description={t('donate.qrDescription')}
+          wechatLabel={t('donate.wechat')}
+          alipayLabel={t('donate.alipay')}
+          wechatAlt={t('donate.qrAltWechat')}
+          alipayAlt={t('donate.qrAltAlipay')}
         />
 
         <div className="space-y-3">
           <div className="space-y-1 px-1">
-            <h2 className="text-headline-md">{dict.donate.channelsHeading}</h2>
+            <h2 className="text-headline-md">{t('donate.channelsHeading')}</h2>
             <p className="text-body-02 text-(--hig-color-label-secondary)">
-              {dict.donate.channelsDescription}
+              {t('donate.channelsDescription')}
             </p>
           </div>
 
@@ -159,19 +161,19 @@ export function DonateView({ locale }: { locale: Locale }) {
         </div>
 
         <DonateAddressCard
-          heading={dict.donate.cryptoHeading}
-          network={dict.donate.cryptoNetwork}
-          description={dict.donate.cryptoDescription}
+          heading={t('donate.cryptoHeading')}
+          network={t('donate.cryptoNetwork')}
+          description={t('donate.cryptoDescription')}
           address={DONATE_TRC20_ADDRESS}
-          copyLabel={dict.donate.copyAddress}
-          copiedLabel={dict.donate.copiedAddress}
-          copyFailedLabel={dict.donate.copyFailed}
+          copyLabel={t('donate.copyAddress')}
+          copiedLabel={t('donate.copiedAddress')}
+          copyFailedLabel={t('donate.copyFailed')}
           explorerUrl={DONATE_TRC20_EXPLORER_URL}
-          explorerLabel={dict.donate.viewOnTronscan}
+          explorerLabel={t('donate.viewOnTronscan')}
         />
 
         <p className="px-1 text-label text-(--hig-color-label-secondary)">
-          {dict.donate.disclaimer}
+          {t('donate.disclaimer')}
         </p>
       </div>
     </section>

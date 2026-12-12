@@ -1,5 +1,6 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import { Check, Globe, Heart } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -14,15 +15,15 @@ import {
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu'
 import { rememberLocale, useLocale } from '@/contexts/locale-context'
-import { getDictionary, LOCALES, LOCALE_META, localizeHref } from '@/lib/i18n'
+import { LOCALES, LOCALE_META, localizeHref } from '@/lib/i18n'
 import { getDonateItem } from '@/lib/nav-items'
 import { cn } from '@/lib/utils'
 
 export function Navbar() {
   const locale = useLocale()
   const pathname = usePathname()
-  const dict = getDictionary(locale)
-  const donate = getDonateItem(locale, dict)
+  const t = useTranslations()
+  const donate = getDonateItem(locale, t)
 
   return (
     <header className="sticky top-0 z-(--hig-layer-header) h-14 w-full border-b border-(--hig-glass-edge)">
@@ -33,13 +34,13 @@ export function Navbar() {
           {/* 28px 固定，档位落在 imageSizes 的 112 上；retina 也不该拉更大的图 */}
           <Image
             src="/assets/images/logo/logo.avif"
-            alt={dict.site.name}
+            alt={t('site.name')}
             width={28}
             height={28}
             sizes="28px"
             className="h-7 w-7 object-contain"
           />
-          <span className="font-medium text-title-sm">{dict.site.name}</span>
+          <span className="font-medium text-title-sm">{t('site.name')}</span>
         </Link>
 
         {/* End side actions */}
@@ -63,9 +64,9 @@ export function Navbar() {
           {/* 11 语语言切换菜单：采用原生 <a> 整页导航，确保跨 LTR/RTL 时 <html dir> 与组件完全干净 */}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="icon" aria-label={dict.site.languageSwitch}>
+              <Button variant="ghost" size="icon" aria-label={t('site.languageSwitch')}>
                 <Globe className="h-[1.2rem] w-[1.2rem]" />
-                <span className="sr-only">{dict.site.languageSwitch}</span>
+                <span className="sr-only">{t('site.languageSwitch')}</span>
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent

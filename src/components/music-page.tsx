@@ -1,5 +1,6 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 import { m, AnimatePresence } from 'framer-motion'
 import {
@@ -13,8 +14,7 @@ import {
   AlertCircle,
   RefreshCw
 } from 'lucide-react'
-import { useLocale } from '@/contexts/locale-context'
-import { getDictionary } from '@/lib/i18n'
+
 import { useMusicPlayer } from '@/contexts/music-player-context'
 import {
   FadeIn,
@@ -38,8 +38,7 @@ import { loadApiEndpoint, DEFAULT_API } from '@/lib/music'
 
 export function MusicPage() {
   const settingsMs = useMotionDuration(DURATION_REVEAL)
-  const locale = useLocale()
-  const dict = getDictionary(locale)
+  const tx = useTranslations()
   const player = useMusicPlayer()
   const { playlistTracks, loading, error, playingPlaylist, currentTrackIdx, playing, playlists } =
     player
@@ -83,9 +82,9 @@ export function MusicPage() {
     <div className="container-page pt-8 pb-16 md:pt-12 md:pb-24">
       {/* Header */}
       <FadeIn eager>
-        <h1 className="text-display-lg">{dict.music.title}</h1>
+        <h1 className="text-display-lg">{tx('music.title')}</h1>
         <p className="mt-1 text-headline-sm text-(--hig-color-label-secondary)">
-          {dict.music.description}
+          {tx('music.description')}
         </p>
       </FadeIn>
 
@@ -97,7 +96,7 @@ export function MusicPage() {
           className="flex w-full items-center gap-2 px-3 py-2 text-body-02 font-medium text-(--hig-color-label-secondary) transition-colors duration-fast-01 hover:bg-(--hig-color-fill-secondary) hover:text-(--hig-color-label)"
         >
           <Settings className="size-4" />
-          {dict.music.settings}
+          {tx('music.settings')}
           {showSettings ? (
             <ChevronUp className="ms-auto size-4" />
           ) : (
@@ -125,7 +124,7 @@ export function MusicPage() {
                 {/* API endpoint */}
                 <div className="space-y-2">
                   <label htmlFor="music-api-endpoint" className="text-body-02 font-medium">
-                    {dict.music.apiEndpoint}
+                    {tx('music.apiEndpoint')}
                   </label>
                   <div className="flex gap-2">
                     <Input
@@ -136,14 +135,14 @@ export function MusicPage() {
                       className="flex-1"
                     />
                     <Button size="sm" onClick={handleSaveApi}>
-                      {dict.music.save}
+                      {tx('music.save')}
                     </Button>
                   </div>
                 </div>
 
                 {/* Playlists */}
                 <div className="space-y-2">
-                  <p className="text-body-02 font-medium">{dict.music.playlists}</p>
+                  <p className="text-body-02 font-medium">{tx('music.playlists')}</p>
                   <div className="space-y-2">
                     {playlists.map((p, i) => (
                       <div
@@ -173,22 +172,22 @@ export function MusicPage() {
                           htmlFor="music-new-label"
                           className="mb-1 block text-label text-(--hig-color-label-secondary)"
                         >
-                          {dict.music.tabName}
+                          {tx('music.tabName')}
                         </label>
                         <Input
                           id="music-new-label"
                           value={newLabel}
                           onChange={(e) => setNewLabel(e.target.value)}
-                          placeholder={dict.music.tabName}
+                          placeholder={tx('music.tabName')}
                           className="h-8 text-label"
                         />
                       </div>
                       <div className="w-28">
                         <p className="mb-1 block text-label text-(--hig-color-label-secondary)">
-                          {dict.music.server}
+                          {tx('music.server')}
                         </p>
                         <Select value={newServer} onValueChange={setNewServer}>
-                          <SelectTrigger aria-label={dict.music.server} className="h-8 text-label">
+                          <SelectTrigger aria-label={tx('music.server')} className="h-8 text-label">
                             <SelectValue />
                           </SelectTrigger>
                           <SelectContent>
@@ -202,10 +201,10 @@ export function MusicPage() {
                       </div>
                       <div className="w-28">
                         <p className="mb-1 block text-label text-(--hig-color-label-secondary)">
-                          {dict.music.type}
+                          {tx('music.type')}
                         </p>
                         <Select value={newType} onValueChange={setNewType}>
-                          <SelectTrigger aria-label={dict.music.type} className="h-8 text-label">
+                          <SelectTrigger aria-label={tx('music.type')} className="h-8 text-label">
                             <SelectValue />
                           </SelectTrigger>
                           <SelectContent>
@@ -240,7 +239,7 @@ export function MusicPage() {
                         disabled={!newId.trim()}
                       >
                         <Plus className="size-3.5" />
-                        {dict.music.add}
+                        {tx('music.add')}
                       </Button>
                     </div>
                   </div>
@@ -256,21 +255,21 @@ export function MusicPage() {
         {loading ? (
           <div className="flex flex-col items-center gap-3 py-16 text-(--hig-color-label-secondary)">
             <Loader2 className="size-6 animate-spin" />
-            <span className="text-body-02">{dict.music.loading}</span>
+            <span className="text-body-02">{tx('music.loading')}</span>
           </div>
         ) : error ? (
           <div className="flex flex-col items-center gap-3 py-16 text-(--hig-color-label-secondary)">
             <AlertCircle className="size-6" />
-            <span className="text-body-02">{dict.music.loadError}</span>
+            <span className="text-body-02">{tx('music.loadError')}</span>
             <Button variant="outline" size="sm" onClick={player.retry}>
               <RefreshCw className="me-1 size-3.5" />
-              {dict.music.retry}
+              {tx('music.retry')}
             </Button>
           </div>
         ) : totalTracks === 0 ? (
           <div className="flex flex-col items-center gap-3 py-16 text-(--hig-color-label-secondary)">
             <Music className="size-6" />
-            <span className="text-body-02">{dict.music.noTracks}</span>
+            <span className="text-body-02">{tx('music.noTracks')}</span>
           </div>
         ) : (
           <Tabs value={activeTab} onValueChange={setActiveTab}>
@@ -292,7 +291,7 @@ export function MusicPage() {
                   {tracks.length === 0 ? (
                     <div className="flex flex-col items-center gap-3 py-12 text-(--hig-color-label-secondary)">
                       <Music className="size-6" />
-                      <span className="text-body-02">{dict.music.noTracks}</span>
+                      <span className="text-body-02">{tx('music.noTracks')}</span>
                     </div>
                   ) : (
                     <div

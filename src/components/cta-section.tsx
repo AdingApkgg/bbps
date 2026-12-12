@@ -1,5 +1,6 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import Link from 'next/link'
 import {
   ChevronRight,
@@ -11,7 +12,7 @@ import {
   BarChart3
 } from 'lucide-react'
 import { useLocale } from '@/contexts/locale-context'
-import { getDictionary, localizeHref } from '@/lib/i18n'
+import { localizeHref } from '@/lib/i18n'
 import { FadeIn } from '@/components/motion'
 
 interface FeatureItem {
@@ -30,43 +31,43 @@ interface FeatureItem {
  */
 export function CtaSection() {
   const locale = useLocale()
-  const dict = getDictionary(locale)
+  const t = useTranslations()
   const features: FeatureItem[] = [
     {
       icon: <Terminal className="h-5 w-5" />,
-      title: dict.nav.commands,
-      description: dict.cta.description,
+      title: t('nav.commands'),
+      description: t('cta.description'),
       href: localizeHref('/commands', locale)
     },
     {
       icon: <Map className="h-5 w-5" />,
-      title: dict.nav.maps,
-      description: dict.cta.editorDescription,
+      title: t('nav.maps'),
+      description: t('cta.editorDescription'),
       href: localizeHref('/maps', locale)
     },
     {
       icon: <HardDrive className="h-5 w-5" />,
-      title: dict.nav.drive,
-      description: dict.cta.driveDesc,
+      title: t('nav.drive'),
+      description: t('cta.driveDesc'),
       href: 'https://drive.saop.cc/%E7%99%BD%E9%B9%85%E7%BD%91%E7%9B%98',
       external: true
     },
     {
       icon: <Trophy className="h-5 w-5" />,
-      title: dict.nav.rank,
-      description: dict.rank?.subtitle ?? '',
+      title: t('nav.rank'),
+      description: t('rank.subtitle') ?? '',
       href: localizeHref('/rank', locale)
     },
     {
       icon: <BarChart3 className="h-5 w-5" />,
-      title: dict.nav.stats,
-      description: dict.cta.statsDesc,
+      title: t('nav.stats'),
+      description: t('cta.statsDesc'),
       href: localizeHref('/stats', locale)
     },
     {
       icon: <MessageSquare className="h-5 w-5" />,
-      title: dict.nav.comments,
-      description: dict.cta.commentsDesc,
+      title: t('nav.comments'),
+      description: t('cta.commentsDesc'),
       href: localizeHref('/comments', locale)
     }
   ]
@@ -74,8 +75,8 @@ export function CtaSection() {
   return (
     <section className="container-page py-16 md:py-24">
       <FadeIn>
-        <h2 className="text-title-lg">{dict.cta.title}</h2>
-        <p className="mt-1 text-body-02 text-(--hig-color-label-secondary)">{dict.hero.subtitle}</p>
+        <h2 className="text-title-lg">{t('cta.title')}</h2>
+        <p className="mt-1 text-body-02 text-(--hig-color-label-secondary)">{t('hero.subtitle')}</p>
       </FadeIn>
 
       <FadeIn delay={0.1} className="mt-6">

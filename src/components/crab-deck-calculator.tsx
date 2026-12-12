@@ -1,11 +1,11 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import { useState, useMemo, useCallback } from 'react'
 import Image from 'next/image'
 import { X, Trash2, Calculator } from 'lucide-react'
-import { useLocale } from '@/contexts/locale-context'
 import { ASSETS } from '@/lib/assets'
-import { getDictionary } from '@/lib/i18n'
+
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Checkbox } from '@/components/ui/checkbox'
@@ -13,7 +13,7 @@ import { Checkbox } from '@/components/ui/checkbox'
 /* ── 螃蟹甲板计算器 ── */
 
 export function CrabDeckCalculator({ onOutput }: { onOutput: (v: string) => void }) {
-  const t = getDictionary(useLocale()).commands
+  const t = useTranslations('commands')
   const [selectedDecks, setSelectedDecks] = useState<number[]>([])
   const [result, setResult] = useState<{ sum: number; command: string } | null>(null)
 
@@ -55,7 +55,7 @@ export function CrabDeckCalculator({ onOutput }: { onOutput: (v: string) => void
     <div className="space-y-4">
       {/* 位掩码面板：每个值对应 2^n 的一位 */}
       <div className="flex items-center justify-between">
-        <p className="text-label text-(--hig-color-label-secondary)">{t.deckLabel}</p>
+        <p className="text-label text-(--hig-color-label-secondary)">{t('deckLabel')}</p>
         <label
           htmlFor="deck-select-all"
           className="flex items-center gap-2 text-label text-(--hig-color-label-secondary)"
@@ -65,7 +65,7 @@ export function CrabDeckCalculator({ onOutput }: { onOutput: (v: string) => void
             checked={sorted.length === 17}
             onCheckedChange={(v) => handleSelectAll(v === true)}
           />
-          {t.deckSelectAll}
+          {t('deckSelectAll')}
         </label>
       </div>
       <div className="grid grid-cols-6 gap-1 rounded-sm bg-(--hig-color-field) p-3 sm:grid-cols-9 lg:grid-cols-[repeat(17,minmax(0,1fr))]">

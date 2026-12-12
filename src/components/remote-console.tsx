@@ -1,9 +1,9 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { AlertCircle, Check, Loader2, LogOut, ShieldAlert, Terminal } from 'lucide-react'
-import { useLocale } from '@/contexts/locale-context'
-import { getDictionary } from '@/lib/i18n'
+
 import { useWebSession } from '@/hooks/use-web-session'
 import { useServerStats } from '@/hooks/use-server-stats'
 import { ApiError, runCommand } from '@/lib/api'
@@ -19,8 +19,7 @@ export type Feedback = { kind: 'ok' | 'warn' | 'error'; text: string } | null
  * 指令库和常用指令共用这一份，避免重复发起会话校验与 /api/server 轮询。
  */
 export function useCommandRunner() {
-  const locale = useLocale()
-  const t = getDictionary(locale).console
+  const t = useTranslations('console')
   const session = useWebSession()
   // 复用已有的 /api/server 轮询，不额外发请求
   const { players, stats, loading: statsLoading } = useServerStats()
@@ -38,7 +37,7 @@ export function useCommandRunner() {
       const command = rawCommand.trim().replace(/^\/+/, '') // 不要带开头的 /
       if (!command || busy) return
       if (command.length > 2048) {
-        setFeedback({ kind: 'error', text: t.resultTooLong })
+        setFeedback({ kind: 'error', text: t('resultTooLong') })
         return
       }
       setBusy(true)
@@ -47,21 +46,21 @@ export function useCommandRunner() {
         const res = await runCommand(command)
         setFeedback(
           res.result === 1
-            ? { kind: 'ok', text: t.resultSent }
-            : { kind: 'warn', text: t.resultRejected }
+            ? { kind: 'ok', text: t('resultSent') }
+            : { kind: 'warn', text: t('resultRejected') }
         )
       } catch (err) {
         if (err instanceof ApiError) {
-          if (err.kind === 'offline') setFeedback({ kind: 'error', text: t.resultOffline })
+          if (err.kind === 'offline') setFeedback({ kind: 'error', text: t('resultOffline') })
           else if (err.kind === 'unauthorized')
             return // 令牌已清，自动退回验证页
           else if (err.kind === 'bad_request')
-            setFeedback({ kind: 'error', text: t.resultBadRequest })
+            setFeedback({ kind: 'error', text: t('resultBadRequest') })
           else if (err.kind === 'rate_limited')
-            setFeedback({ kind: 'error', text: t.resultRateLimited })
-          else setFeedback({ kind: 'error', text: t.errorNetwork })
+            setFeedback({ kind: 'error', text: t('resultRateLimited') })
+          else setFeedback({ kind: 'error', text: t('errorNetwork') })
         } else {
-          setFeedback({ kind: 'error', text: t.errorNetwork })
+          setFeedback({ kind: 'error', text: t('errorNetwork') })
         }
       } finally {
         setBusy(false)
@@ -148,8 +147,7 @@ export function VerifyPanel({
 }: {
   onVerify: (id: number, code: string) => Promise<unknown>
 }) {
-  const locale = useLocale()
-  const t = getDictionary(locale).console
+  const t = useTranslations('console')
   const [playerId, setPlayerId] = useState('')
   const [code, setCode] = useState('')
   const [busy, setBusy] = useState(false)
@@ -168,7 +166,9 @@ export function VerifyPanel({
     } catch (err) {
       // 服务端刻意不区分「码错了 / 码过期了 / 没要过码」——
       // 能区分就等于泄露哪些账号正在等待验证。统一提示。
-      setError(err instanceof ApiError && err.kind === 'network' ? t.errorNetwork : t.verifyFailed)
+      setError(
+        err instanceof ApiError && err.kind === 'network' ? t('errorNetwork') : t('verifyFailed')
+      )
     } finally {
       setBusy(false)
     }
@@ -179,7 +179,7 @@ export function VerifyPanel({
       <CardHeader className="pb-1">
         <CardTitle className="flex items-center gap-2">
           <Terminal className="h-4 w-4" />
-          {t.verifyTitle}
+          {t('verifyTitle')}
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-5">
@@ -190,7 +190,7 @@ export function VerifyPanel({
               1
             </span>
             <span className="text-(--hig-color-label-secondary)">
-              {t.step1Prefix}{' '}
+              {t('step1Prefix')}{' '}
               <code
                 dir="ltr"
                 className="inline-block bg-(--hig-color-fill-subtle) px-2 py-0.5 font-mono text-(--hig-color-label)"
@@ -203,40 +203,40 @@ export function VerifyPanel({
             <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-(--hig-color-fill-subtle) text-label font-semibold">
               2
             </span>
-            <span className="text-(--hig-color-label-secondary)">{t.step2}</span>
+            <span className="text-(--hig-color-label-secondary)">{t('step2')}</span>
           </li>
           <li className="flex gap-3">
             <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-(--hig-color-fill-subtle) text-label font-semibold">
               3
             </span>
-            <span className="text-(--hig-color-label-secondary)">{t.step3}</span>
+            <span className="text-(--hig-color-label-secondary)">{t('step3')}</span>
           </li>
         </ol>
 
         {/* 防诈骗提示 —— 与游戏内发码时的提示对齐 */}
         <div className="flex gap-2 rounded-sm bg-[color-mix(in_srgb,var(--hig-color-error)_10%,transparent)] p-3">
           <ShieldAlert className="h-4 w-4 shrink-0 text-(--hig-color-error)" />
-          <p className="text-label leading-relaxed text-(--hig-color-error)">{t.scamWarning}</p>
+          <p className="text-label leading-relaxed text-(--hig-color-error)">{t('scamWarning')}</p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-3">
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="space-y-2">
               <label htmlFor="rc-player-id" className="text-body-02 font-medium">
-                {t.playerIdLabel}
+                {t('playerIdLabel')}
               </label>
               <Input
                 id="rc-player-id"
                 inputMode="numeric"
                 autoComplete="off"
-                placeholder={t.playerIdPlaceholder}
+                placeholder={t('playerIdPlaceholder')}
                 value={playerId}
                 onChange={(e) => setPlayerId(e.target.value.replace(/\D/g, '').slice(0, 12))}
               />
             </div>
             <div className="space-y-2">
               <label htmlFor="rc-code" className="text-body-02 font-medium">
-                {t.codeLabel}
+                {t('codeLabel')}
               </label>
               <Input
                 id="rc-code"
@@ -261,15 +261,15 @@ export function VerifyPanel({
             {busy ? (
               <>
                 <Loader2 className="me-2 h-4 w-4 animate-spin" />
-                {t.verifying}
+                {t('verifying')}
               </>
             ) : (
-              t.verifySubmit
+              t('verifySubmit')
             )}
           </Button>
         </form>
 
-        <p className="text-label text-(--hig-color-label-secondary)">{t.codeRules}</p>
+        <p className="text-label text-(--hig-color-label-secondary)">{t('codeRules')}</p>
       </CardContent>
     </Card>
   )
@@ -290,8 +290,7 @@ export function SessionBar({
   statsLoading: boolean
   onLogout: () => Promise<void>
 }) {
-  const locale = useLocale()
-  const t = getDictionary(locale).console
+  const t = useTranslations('console')
   const [loggingOut, setLoggingOut] = useState(false)
 
   const handleLogout = async () => {
@@ -312,13 +311,13 @@ export function SessionBar({
           </Badge>
           {/* 仅作参考：这是 60 秒刷新一次的缓存快照，不用它拦请求 */}
           {statsLoading ? (
-            <Badge variant="outline">{t.checkingOnline}</Badge>
+            <Badge variant="outline">{t('checkingOnline')}</Badge>
           ) : (
             <Badge variant="outline" className="font-normal">
-              {isOnline ? t.online : t.offline}
+              {isOnline ? t('online') : t('offline')}
               {snapshotAgeSec != null && (
                 <span className="ms-1 opacity-60">
-                  {t.snapshotAge.replace('{n}', String(snapshotAgeSec))}
+                  {t('snapshotAge', { n: String(snapshotAgeSec) })}
                 </span>
               )}
             </Badge>
@@ -335,12 +334,12 @@ export function SessionBar({
             ) : (
               <LogOut className="me-2 h-4 w-4 rtl:-scale-x-100" />
             )}
-            {t.logout}
+            {t('logout')}
           </Button>
         </CardRow>
       </Card>
 
-      <p className="text-label text-(--hig-color-label-secondary)">{t.onlineIsHint}</p>
+      <p className="text-label text-(--hig-color-label-secondary)">{t('onlineIsHint')}</p>
     </div>
   )
 }

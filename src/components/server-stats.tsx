@@ -1,9 +1,10 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 import { Users, Trophy, Video, Server } from 'lucide-react'
 import { useLocale } from '@/contexts/locale-context'
-import { getDictionary, getIntlLocale } from '@/lib/i18n'
+import { getIntlLocale } from '@/lib/i18n'
 import { useServerStats } from '@/hooks/use-server-stats'
 import { Badge } from '@/components/ui/badge'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -33,7 +34,7 @@ function GroupTitle({ children, aside }: { children: React.ReactNode; aside?: Re
 
 export function ServerStats() {
   const locale = useLocale()
-  const dict = getDictionary(locale)
+  const t = useTranslations()
   const [target, setTarget] = useState<PlayerBaseTarget | null>(null)
   const { serverVersion, onlinePlayers, totalPlayers, totalReplays, players, loading, error } =
     useServerStats()
@@ -42,23 +43,23 @@ export function ServerStats() {
   const metrics = [
     {
       icon: <Server className="h-3.5 w-3.5" />,
-      label: dict.stats.serverVersion,
+      label: t('stats.serverVersion'),
       value: serverVersion || '-',
       raw: true
     },
     {
       icon: <Users className="h-3.5 w-3.5" />,
-      label: dict.stats.onlinePlayers,
+      label: t('stats.onlinePlayers'),
       value: onlinePlayers
     },
     {
       icon: <Trophy className="h-3.5 w-3.5" />,
-      label: dict.stats.totalPlayers,
+      label: t('stats.totalPlayers'),
       value: totalPlayers
     },
     {
       icon: <Video className="h-3.5 w-3.5" />,
-      label: dict.stats.totalReplays,
+      label: t('stats.totalReplays'),
       value: totalReplays
     }
   ]
@@ -66,9 +67,9 @@ export function ServerStats() {
   return (
     <section className="container-page max-w-4xl pt-8 pb-16 md:pt-12 md:pb-24">
       <FadeIn eager>
-        <h1 className="text-display-lg">{dict.stats.onlinePlayers}</h1>
+        <h1 className="text-display-lg">{t('stats.onlinePlayers')}</h1>
         <p className="mt-1 text-headline-sm text-(--hig-color-label-secondary)">
-          {dict.stats.liveStatus}
+          {t('stats.liveStatus')}
         </p>
       </FadeIn>
 
@@ -101,7 +102,7 @@ export function ServerStats() {
       {/* 在线玩家 */}
       <FadeIn delay={0.1} className="mt-8">
         <GroupTitle aside={<Badge variant="secondary">{players.length}</Badge>}>
-          {dict.stats.onlinePlayers}
+          {t('stats.onlinePlayers')}
         </GroupTitle>
 
         <div
@@ -122,20 +123,20 @@ export function ServerStats() {
 
           {!loading && error && (
             <p className="px-4 py-8 text-center text-body-02 text-(--hig-color-error)">
-              {dict.stats.error}
+              {t('stats.error')}
             </p>
           )}
 
           {!loading && !error && players.length === 0 && (
             <p className="px-4 py-8 text-center text-body-02 text-(--hig-color-label-secondary)">
-              {dict.stats.noPlayers}
+              {t('stats.noPlayers')}
             </p>
           )}
 
           {!loading && players.length > 0 && (
             <>
               <p className="px-4 py-2 text-label text-(--hig-color-label-secondary)">
-                {dict.stats.baseViewHint}
+                {t('stats.baseViewHint')}
               </p>
               <ul className="max-h-(--hig-size-log-height) overflow-y-auto">
                 {players.map((player, index) => (

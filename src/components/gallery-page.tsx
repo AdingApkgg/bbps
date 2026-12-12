@@ -1,9 +1,9 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import { useState, useEffect, useRef, useCallback } from 'react'
 import Image from 'next/image'
-import { useLocale } from '@/contexts/locale-context'
-import { getDictionary } from '@/lib/i18n'
+
 import { FadeIn } from '@/components/motion'
 import type { GalleryImage } from '@/lib/gallery'
 
@@ -31,8 +31,7 @@ function useMasonryColumns(containerRef: React.RefObject<HTMLDivElement | null>,
 }
 
 export function GalleryPage({ images }: GalleryPageProps) {
-  const locale = useLocale()
-  const dict = getDictionary(locale)
+  const t = useTranslations()
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
   const [loaded, setLoaded] = useState<Set<number>>(() => new Set())
   const containerRef = useRef<HTMLDivElement>(null)
@@ -67,9 +66,9 @@ export function GalleryPage({ images }: GalleryPageProps) {
   return (
     <div className="container-page pt-8 pb-16 md:pt-12 md:pb-24">
       <FadeIn eager>
-        <h1 className="text-display-lg">{dict.gallery.title}</h1>
+        <h1 className="text-display-lg">{t('gallery.title')}</h1>
         <p className="mt-1 text-headline-sm text-(--hig-color-label-secondary)">
-          {dict.gallery.description}
+          {t('gallery.description')}
         </p>
       </FadeIn>
 
@@ -93,7 +92,7 @@ export function GalleryPage({ images }: GalleryPageProps) {
  */}
                 <Image
                   src={img.src}
-                  alt={`${dict.gallery.title} ${idx + 1}`}
+                  alt={`${t('gallery.title')} ${idx + 1}`}
                   width={img.width}
                   height={img.height}
                   sizes="(max-width: 479px) 48vw, (max-width: 767px) 32vw, 24vw"
@@ -112,7 +111,7 @@ export function GalleryPage({ images }: GalleryPageProps) {
           className="fixed inset-0 z-(--hig-layer-modal-full) flex items-center justify-center bg-(--hig-color-scrim)"
           role="dialog"
           aria-modal="true"
-          aria-label={dict.gallery.viewer}
+          aria-label={t('gallery.viewer')}
         >
           {/*
  遮罩做成独立的绝对定位按钮，而不是给外层 div 挂 onClick：
@@ -120,13 +119,13 @@ export function GalleryPage({ images }: GalleryPageProps) {
  */}
           <button
             type="button"
-            aria-label={dict.gallery.close}
+            aria-label={t('gallery.close')}
             className="absolute inset-0 cursor-default"
             onClick={() => setLightboxIndex(null)}
           />
           <button
             type="button"
-            aria-label={dict.gallery.prev}
+            aria-label={t('gallery.prev')}
             className="absolute start-4 top-1/2 -translate-y-1/2 bg-(--hig-glass-material-bar) bg-[image:var(--hig-glass-refraction-01)] backdrop-blur-(--hig-glass-blur-sm) backdrop-saturate-(--hig-glass-saturate) p-2 text-(--hig-color-label) transition-colors duration-fast-01 hover:bg-(--hig-color-fill-secondary)"
             onClick={() => setLightboxIndex((prev) => (prev! - 1 + images.length) % images.length)}
           >
@@ -156,7 +155,7 @@ export function GalleryPage({ images }: GalleryPageProps) {
             <img
               src={images[lightboxIndex].src}
               srcSet={`${images[lightboxIndex].src} 1600w`}
-              alt={`${dict.gallery.title} ${lightboxIndex + 1}`}
+              alt={`${t('gallery.title')} ${lightboxIndex + 1}`}
               className="max-h-[85vh] max-w-[90vw] object-contain"
             />
             <p className="mt-2 text-center text-body-02 text-(--hig-color-on-primary)/70">
@@ -166,7 +165,7 @@ export function GalleryPage({ images }: GalleryPageProps) {
 
           <button
             type="button"
-            aria-label={dict.gallery.next}
+            aria-label={t('gallery.next')}
             className="absolute end-4 top-1/2 -translate-y-1/2 bg-(--hig-glass-material-bar) bg-[image:var(--hig-glass-refraction-01)] backdrop-blur-(--hig-glass-blur-sm) backdrop-saturate-(--hig-glass-saturate) p-2 text-(--hig-color-label) transition-colors duration-fast-01 hover:bg-(--hig-color-fill-secondary)"
             onClick={() => setLightboxIndex((prev) => (prev! + 1) % images.length)}
           >
@@ -189,7 +188,7 @@ export function GalleryPage({ images }: GalleryPageProps) {
 
           <button
             type="button"
-            aria-label={dict.gallery.close}
+            aria-label={t('gallery.close')}
             className="absolute end-4 top-4 bg-(--hig-glass-material-bar) bg-[image:var(--hig-glass-refraction-01)] backdrop-blur-(--hig-glass-blur-sm) backdrop-saturate-(--hig-glass-saturate) p-2 text-(--hig-color-label) transition-colors duration-fast-01 hover:bg-(--hig-color-fill-secondary)"
             onClick={() => setLightboxIndex(null)}
           >

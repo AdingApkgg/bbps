@@ -1,9 +1,10 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { MessageSquare, RefreshCw } from 'lucide-react'
 import { useLocale } from '@/contexts/locale-context'
-import { getDictionary, getIntlLocale, type Locale } from '@/lib/i18n'
+import { getIntlLocale, type Locale } from '@/lib/i18n'
 import { useChat } from '@/hooks/use-chat'
 import { PlayerName } from '@/components/player-name'
 import { Badge } from '@/components/ui/badge'
@@ -32,7 +33,7 @@ function formatTime(unixSeconds: number, locale: Locale): string {
  */
 export function ChatFeed() {
   const locale = useLocale()
-  const dict = getDictionary(locale)
+  const t = useTranslations()
   const { entries, loading, error, refresh, loadMore, hasMore, polling, setPolling } = useChat()
   const [refreshing, setRefreshing] = useState(false)
   const scrollRef = useRef<HTMLDivElement>(null)
@@ -62,7 +63,7 @@ export function ChatFeed() {
       <div className="mb-2 flex items-center justify-between gap-3 px-4">
         <h2 className="flex items-center gap-2 text-label font-semibold text-(--hig-color-label-secondary)">
           <MessageSquare className="h-4 w-4" />
-          {dict.stats.chatTitle}
+          {t('stats.chatTitle')}
         </h2>
         <div className="flex items-center gap-3">
           <label
@@ -70,7 +71,7 @@ export function ChatFeed() {
             className="flex items-center gap-2 text-label text-(--hig-color-label-secondary)"
           >
             <Switch id="chat-auto-refresh" checked={polling} onCheckedChange={setPolling} />
-            <span className="hidden sm:inline">{dict.stats.chatAutoRefresh}</span>
+            <span className="hidden sm:inline">{t('stats.chatAutoRefresh')}</span>
           </label>
           {!loading && !error && <Badge variant="secondary">{entries.length}</Badge>}
           <Button
@@ -79,8 +80,8 @@ export function ChatFeed() {
             className="h-8 w-8"
             onClick={handleRefresh}
             disabled={refreshing || loading}
-            aria-label={dict.stats.chatRefresh}
-            title={dict.stats.chatRefresh}
+            aria-label={t('stats.chatRefresh')}
+            title={t('stats.chatRefresh')}
           >
             <RefreshCw className={`h-4 w-4 ${refreshing ? 'animate-spin' : ''}`} />
           </Button>
@@ -95,7 +96,7 @@ export function ChatFeed() {
         {(loading || refreshing) && <ProgressIndeterminate />}
 
         <p className="px-4 py-2 text-label text-(--hig-color-label-secondary)">
-          {dict.stats.chatHint}
+          {t('stats.chatHint')}
         </p>
 
         {loading && (
@@ -111,13 +112,13 @@ export function ChatFeed() {
 
         {!loading && error && (
           <p className="px-4 py-8 text-center text-body-02 text-(--hig-color-error)">
-            {dict.stats.chatError}
+            {t('stats.chatError')}
           </p>
         )}
 
         {!loading && !error && newestFirst.length === 0 && (
           <p className="px-4 py-8 text-center text-body-02 text-(--hig-color-label-secondary)">
-            {dict.stats.chatEmpty}
+            {t('stats.chatEmpty')}
           </p>
         )}
 
@@ -152,7 +153,7 @@ export function ChatFeed() {
             </ul>
             {hasMore && (
               <p className="px-4 py-2 text-center text-label text-(--hig-color-label-secondary)">
-                {dict.stats.chatMore}
+                {t('stats.chatMore')}
               </p>
             )}
           </div>

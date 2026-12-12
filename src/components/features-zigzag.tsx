@@ -1,9 +1,9 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { Check } from 'lucide-react'
-import { useLocale } from '@/contexts/locale-context'
-import { getDictionary } from '@/lib/i18n'
+
 import { ASSETS } from '@/lib/assets'
 import { FadeIn } from '@/components/motion'
 
@@ -71,18 +71,17 @@ function FeatureRow({
 }
 
 export function FeaturesZigzag() {
-  const locale = useLocale()
-  const dict = getDictionary(locale)
-  const items = dict.features.items as FeatureItem[]
+  const t = useTranslations()
+  const items = t.raw('features.items') as FeatureItem[]
 
   return (
     <section className="border-b">
       <div className="container-page py-12 md:py-20">
         {/* 标题 */}
         <FadeIn className="pb-10 md:pb-16">
-          <h2 className="text-title-lg">{dict.features.title}</h2>
+          <h2 className="text-title-lg">{t('features.title')}</h2>
           <p className="mt-1 text-body-02 text-(--hig-color-label-secondary)">
-            {dict.features.subtitle}
+            {t('features.subtitle')}
           </p>
         </FadeIn>
 
