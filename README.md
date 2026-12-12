@@ -122,15 +122,18 @@ BFM 被重新开启时的兜底。
 
 ## 目录说明
 
-- `src/app/` — App Router：`/`（中文首页）、`/en`（英文首页）、`/commands`、`/en/commands`
+- `src/app/` — App Router：`(zh)/` 是无前缀的简体站（`/`、`/commands`…），`(locale)/[locale]/` 是其余 10 门带前缀的语种（`/en`、`/zh-hant`、`/ar`…）
 - `src/components/` — 业务组件；`src/components/ui/` — 设计系统组件（手写，按 HIG 取形）
 - `src/styles/tokens.css` — 设计令牌，改配色/圆角/动效只动这里
 - `src/styles/hig.css` — HIG 布局语汇（列表组、分隔线、指标条、提示）
 - `src/styles/prefs.css` — 阅读偏好变量（`--pref-*`）
 - `scripts/shots.mjs` — 截图与可达性闸门
 - `docs/design-system.md` — 设计系统约定（改样式前先读）
-- `src/contexts/locale-context.tsx` — 基于 pathname 的 locale（zh/en）
-- `src/locales/` — 按语言分目录（`zh/`、`en/`），每种语言再按域拆 JSON，由同目录 `index.ts` 聚合
+- `src/contexts/locale-context.tsx` — 基于 pathname 的语言偏好、建议条开关、`<html lang dir>` 同步
+- `src/locales/` — 按语言分目录（11 个），每种语言再按域拆 JSON，由同目录 `index.ts` 聚合
+- `src/i18n/request.ts` — next-intl 的请求配置：11 语字典只在这里被 import
+- `src/lib/i18n.ts` — 语言清单、`LOCALE_META`、`localizeHref` 等纯函数（不碰字典）
+- `scripts/check-locales.mjs` — 校验各语种键结构与 zh/en 基准一致、占位符对得上、ICU 语法合法（`check:locales`）
 - `src/lib/` — utils、i18n、commands-data
 - `scripts/check-client-graph.mjs` — 客户端依赖图门禁（`check:client-graph`）：`'use client'` 文件的依赖链里不能出现 Node 内建模块、undici、`next/headers` 这类服务端专属模块
 - `scripts/check-i18n-pages.mjs` — 11 语运行时验收：真开浏览器逐页查 `lang` / `dir` / 键路径 / 水合报错 / 错误界面
@@ -140,6 +143,39 @@ BFM 被重新开启时的兜底。
 - `scripts/check-theme-parity.mjs` — 校验暗色的两条通路值一致（`check:theme`）
 - `src/hooks/use-server-stats.ts` — 服务器统计轮询
 - `src/lib/utils.ts` — `cn`（clsx + tailwind-merge，含字号白名单）
+
+## 多语言
+
+11 门：`zh`（默认，无前缀）、`en`、`zh-hant`、`ko`、`ru`、`id`、`tr`、`pt`、`vi`、`es`、`ar`（RTL）。
+清单和各语种的 `lang` / hreflang / `Intl` 标签都在 `src/lib/i18n.ts` 的 `LOCALES` / `LOCALE_META`。
+
+文案走 [next-intl](https://next-intl.dev)：`zh` 与 `en` 是完整的两套基准字典，其余 9 门是覆盖包
+（`zh-hant` 以 zh 为底、别的以 en 为底），缺键静默回退到基准语言，所以 `check:locales` 要求 100% 覆盖。
+类型以 zh 为准（`src/i18n/global.d.ts` 的 `Messages`），其余语种在编译期对齐。
+
+- **只下发当前语种**：`messages` 经 `src/components/intl-bridge.tsx` 随页面下发，客户端 JS 里没有任何
+  语种的文案。代价是每页 HTML 多约 9 KB（gz），换首屏少下 75 KB（gz）——实测见提交 `a9345f4d`
+- **客户端组件不能从 `@/i18n/request` 取值**（哪怕一个常量）：会把 11 语字典整个拖进公共 chunk。
+  类型用 `import type`，常量放 `src/lib/i18n.ts`
+- **静态导出没有请求头**：服务端组件和 `generateMetadata` 一律 `getTranslations({ locale })`，
+  不传 locale 会在构建期抛「Usage of next-intl APIs in Server Components currently opts into dynamic rendering」。`setRequestLocale` 已弃用，别用
+- **消息出错直接让构建失败**：`src/i18n/request.ts` 与 `intl-bridge.tsx` 两侧都设了 `onError`。
+  缺消息、占位符没传、ICU 语法错，构建就红；只改服务端那侧没用，报错的多半来自客户端组件
+- **构建全绿不代表页面能用**：服务端出的 HTML 是好的、水合后才炸的情况，构建期发现不了
+  （2026-12-13 博客页间接引到了 undici，整页变成错误界面，而 `next build` 是绿的）。
+  依赖链由 `check:client-graph` 提前拦；水合、客户端路由、语言菜单这些只有浏览器里才跑的路径，
+  靠 `SHOT_BASE=http://localhost:3100 bun scripts/check-i18n-pages.mjs`（66 个页面 + 三段交互，
+  报错里只放行本地静态服跨域打线上 API 的噪声）
+- **时区**：next-intl 的 `timeZone` 固定 `UTC`（`INTL_TIME_ZONE`），别留空（会落到构建机时区）。
+  给访客看的时间不走 `useFormatter`，而是 `formatServerTime` 的 `toLocaleString`（访客本地时区）
+- 对象/数组子树（`stats.globalLabels`、`intro.tabs` 这类）用 `t.raw('key')` 或 `src/lib/message-node.ts`
+  的 `messageNode(t, namespace, key)`，其中 `t` 必须是该命名空间的翻译器
+- 阿拉伯语是 RTL：`<html dir>` 由 `getLocaleDir` 给出，布局只用逻辑属性（`ms-` / `pe-` / `start-`），
+  方向图标加 `rtl:-scale-x-100`；`globals.css` 把 RTL 下的字距归零（负字距会拆断连体字）
+
+加一门语言：在 `LOCALES` 与 `LOCALE_META` 登记 → `src/locales/<code>/` 放 22 个域 JSON + `index.ts`
+→ `src/content/legal/` 补法律页（缺了会回退英文并显示提示）→ `src/content/donate.json` 与
+`src/i18n/suggest-messages.ts` 补多语字段 → `bun run check:locales` 转绿。
 
 ## 主题
 
