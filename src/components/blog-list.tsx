@@ -6,7 +6,7 @@ import { useTranslations } from 'next-intl'
 import { ExternalLink } from 'lucide-react'
 import { useLocale } from '@/contexts/locale-context'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
-import { sortPosts, BLOG_SORT_KEYS, type BlogPost, type BlogSortKey } from '@/lib/blog'
+import { sortPosts, BLOG_SORT_KEYS, type BlogPost, type BlogSortKey } from '@/lib/blog-posts'
 import { getIntlLocale, type Locale } from '@/lib/i18n'
 
 function formatDate(iso: string, locale: Locale): string {

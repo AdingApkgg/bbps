@@ -18,7 +18,10 @@
  * 去重/缓存，`dispatcher` 传进去不一定生效，而我们已经不需要它的缓存
  * （静态导出没有 ISR）。
  *
- * 只在 Node 侧使用（Server Component 与 scripts/*.mjs），不进客户端 bundle。
+ * 只在 Node 侧使用（Server Component），不进客户端 bundle。
+ *
+ * `import 'server-only'` 是给 bundler 看的标记：哪天有客户端组件间接 import 到这里，
+ * 构建就该直接失败，而不是等页面水合后才炸（见 `src/lib/blog-posts.ts` 的说明）。
  *
  * == CF 托管挑战 ==
  *
@@ -33,6 +36,7 @@
  * 若再次出现成片的 403 + `cf-mitigated: challenge`，先查 zone 的
  * `cf bot-management get`，而不是改这里的请求头。
  */
+import 'server-only'
 import { Agent, fetch } from 'undici'
 
 let dispatcher: Agent | undefined

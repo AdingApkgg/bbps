@@ -1,7 +1,11 @@
 /**
  * WordPress REST API — 文章列表 & 单篇文章
+ *
+ * 只在构建期（服务端）用。依赖 `http.ts` → undici → Node 内建模块，
+ * 所以不能被客户端组件 import；列表的数据形状和排序函数在 `blog-posts.ts`。
  */
 import { fetchWithBackoff } from '@/lib/http'
+import type { BlogPost } from '@/lib/blog-posts'
 
 const WP_BLOG_URL = process.env.NEXT_PUBLIC_WP_BLOG_URL ?? 'https://blog.30hb.cn'
 const WP_API = `${WP_BLOG_URL}/wp-json/wp/v2`
@@ -22,39 +26,6 @@ export interface WPPost {
   }
 }
 
-/**
- * 列表排序方式。
- *
- * 阅读量暂不可用：Argon 主题把浏览数存在 post meta 里，未注册 show_in_rest，
- * REST 返回的 meta 只有 footnotes，orderby 白名单也不含 views。
- * 待 WordPress 端开放该 meta 后，在此处加 'views' 即可。
- */
-export type BlogSortKey = 'date' | 'modified'
-
-export const BLOG_SORT_KEYS: BlogSortKey[] = ['date', 'modified']
-
-/**
- * 列表页真正要用的字段。
- *
- * WP 一篇 post 带 40 多个键，`_embed` 还会塞进整份作者/媒体/术语对象，
- * 这些全部会序列化进 RSC flight 变成首屏 HTML —— 列表只用得上封面和两行文字。
- * 所以出站前在这里裁掉，列表组件也只认这个类型。
- */
-export interface BlogPost {
-  id: number
-  link: string
-  /** 纯文本标题（已去标签、解实体） */
-  title: string
-  /** 纯文本摘要 */
-  excerpt: string
-  /** 发布时间，供排序 */
-  date: string
-  /** 最后更新时间，供排序 */
-  modified: string
-  /** 封面图 URL，没有就为空 */
-  thumb: string
-}
-
 /** 把 WP 原始对象裁成列表要的字段 */
 function mapWpPost(post: WPPost): BlogPost {
   return {
@@ -66,15 +37,6 @@ function mapWpPost(post: WPPost): BlogPost {
     modified: post.modified,
     thumb: post._embedded?.['wp:featuredmedia']?.[0]?.source_url ?? ''
   }
-}
-
-/** 按指定字段降序排序（返回新数组，不修改入参） */
-export function sortPosts(posts: BlogPost[], key: BlogSortKey): BlogPost[] {
-  return [...posts].sort((a, b) => {
-    const diff = Date.parse(b[key]) - Date.parse(a[key])
-    // 同值时用发布时间兜底，保证顺序稳定
-    return diff !== 0 ? diff : Date.parse(b.date) - Date.parse(a.date)
-  })
 }
 
 /**
