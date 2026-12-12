@@ -4,7 +4,7 @@ import { generatePrefixedLocaleParams, resolveRouteLocale } from '@/lib/route-lo
 import '@/app/globals.css'
 
 /**
- * 10 门带前缀语种的动态根 layout（en/zht/ko/ru/id/tr/pt/vi/es/ar，含 RTL 阿拉伯语）。
+ * 10 门带前缀语种的动态根 layout（en/zh-hant/ko/ru/id/tr/pt/vi/es/ar，含 RTL 阿拉伯语）。
  *
  * 静态导出下没有服务端语言协商，借助 `generateStaticParams` 枚举全部前缀语种，
  * 让每个语种在构建期获得独立的 `<html lang dir>` 与根级 OpenGraph / hreflang 元数据。

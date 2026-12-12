@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 // 多语言覆盖包门禁：每个覆盖键必须存在于基准字典、类型一致、数组等长、占位符不丢，且覆盖率必须 100%。
-// zht 以 zh 为基准，其余语言以 en 为基准；缺失的键会静默回退到基准语言，所以这里直接判失败而不是只给警告。
+// zh-hant 以 zh 为基准，其余语言以 en 为基准；缺失的键会静默回退到基准语言，所以这里直接判失败而不是只给警告。
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..')
 const localesDir = join(repoRoot, 'src/locales')
-const BASE_OF = { zht: 'zh' }
-const LOCALES = ['zht', 'ko', 'ru', 'id', 'tr', 'pt', 'vi', 'es', 'ar']
+const BASE_OF = { 'zh-hant': 'zh' }
+const LOCALES = ['zh-hant', 'ko', 'ru', 'id', 'tr', 'pt', 'vi', 'es', 'ar']
 const PLACEHOLDER = /\{[a-zA-Z0-9_]+\}/g
 
 const readJson = (file) => JSON.parse(readFileSync(file, 'utf8'))

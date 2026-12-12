@@ -23,7 +23,7 @@ import gallery from './gallery.json'
 import music from './music.json'
 
 // 繁體以简体为底做增量覆盖：基准键集变更时只需补齐差异，缺的键自动回退。
-const zht: DictOverride = {
+const zhHant: DictOverride = {
   site,
   meta,
   nav,
@@ -48,4 +48,4 @@ const zht: DictOverride = {
   music
 }
 
-export default zht
+export default zhHant

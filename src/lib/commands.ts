@@ -187,7 +187,7 @@ export function paramHint(name: string, locale: string): string | null {
   const n = name.toLowerCase()
   const hit = PARAM_HINTS.find((h) => n.includes(h.match))
   if (!hit) return null
-  return locale === 'zh' || locale === 'zht' ? hit.zh : hit.en
+  return locale === 'zh' || locale === 'zh-hant' ? hit.zh : hit.en
 }
 
 /* ── 指令目录 ── */

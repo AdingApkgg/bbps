@@ -5,7 +5,7 @@
       "url": "https://afdian.com/a/scale",
       "name": {
         "zh": "爱发电",
-        "zht": "愛發電",
+        "zh-hant": "愛發電",
         "en": "Afdian",
         "ko": "Afdian (爱发电)",
         "ru": "Afdian",
@@ -18,7 +18,7 @@
       },
       "description": {
         "zh": "支持支付宝与微信，按月或单次发电赞助。",
-        "zht": "支援支付寶與微信，按月或單次發電贊助。",
+        "zh-hant": "支援支付寶與微信，按月或單次發電贊助。",
         "en": "Supports Alipay and WeChat Pay for monthly or one-time support.",
         "ko": "Alipay 및 WeChat Pay로 월간 또는 일회성 후원을 지원합니다.",
         "ru": "Поддержка Alipay и WeChat Pay: ежемесячно или разово.",
@@ -35,7 +35,7 @@
       "url": "https://patreon.com/KirigayaAsuna",
       "name": {
         "zh": "Patreon",
-        "zht": "Patreon",
+        "zh-hant": "Patreon",
         "en": "Patreon",
         "ko": "Patreon",
         "ru": "Patreon",
@@ -48,7 +48,7 @@
       },
       "description": {
         "zh": "面向海外玩家的按月持续订阅支持。",
-        "zht": "面向海外玩家的按月持續訂閱支援。",
+        "zh-hant": "面向海外玩家的按月持續訂閱支援。",
         "en": "Monthly membership support for international players.",
         "ko": "해외 플레이어를 위한 월간 정기 후원 플랫폼입니다.",
         "ru": "Ежемесячная подписка для зарубежных игроков.",
@@ -65,7 +65,7 @@
       "url": "https://ko-fi.com/narusaka",
       "name": {
         "zh": "Ko-fi",
-        "zht": "Ko-fi",
+        "zh-hant": "Ko-fi",
         "en": "Ko-fi",
         "ko": "Ko-fi",
         "ru": "Ko-fi",
@@ -78,7 +78,7 @@
       },
       "description": {
         "zh": "请服主喝杯咖啡，支持单次或按月投喂。",
-        "zht": "請服主喝杯咖啡，支援單次或按月投餵。",
+        "zh-hant": "請服主喝杯咖啡，支援單次或按月投餵。",
         "en": "Buy the team a coffee — one-time or monthly.",
         "ko": "개발팀에게 커피 한 잔을 선물해 주세요 (일회성/월간).",
         "ru": "Угостите команду кофе — разово или каждый месяц.",
@@ -95,7 +95,7 @@
       "url": "https://paypal.me/asunanarusaka",
       "name": {
         "zh": "PayPal",
-        "zht": "PayPal",
+        "zh-hant": "PayPal",
         "en": "PayPal",
         "ko": "PayPal",
         "ru": "PayPal",
@@ -108,7 +108,7 @@
       },
       "description": {
         "zh": "通过 PayPal.me 直接完成一次性打赏。",
-        "zht": "透過 PayPal.me 直接完成一次性打賞。",
+        "zh-hant": "透過 PayPal.me 直接完成一次性打賞。",
         "en": "Send a direct one-time tip via PayPal.me.",
         "ko": "PayPal.me를 통해 간편하게 일회성 후원을 보낼 수 있습니다.",
         "ru": "Прямой разовый перевод через PayPal.me.",
@@ -125,7 +125,7 @@
       "url": "https://liberapay.com/iii/",
       "name": {
         "zh": "Liberapay",
-        "zht": "Liberapay",
+        "zh-hant": "Liberapay",
         "en": "Liberapay",
         "ko": "Liberapay",
         "ru": "Liberapay",
@@ -138,7 +138,7 @@
       },
       "description": {
         "zh": "开源非营利按周定期资助平台。",
-        "zht": "開源非營利按週定期資助平台。",
+        "zh-hant": "開源非營利按週定期資助平台。",
         "en": "Open-source non-profit platform for recurring weekly donations.",
         "ko": "오픈소스 비영리 주간 정기 후원 플랫폼입니다.",
         "ru": "Некоммерческая открытая платформа для регулярных пожертвований.",

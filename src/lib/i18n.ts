@@ -8,9 +8,9 @@ import ruOverride from '@/locales/ru'
 import trOverride from '@/locales/tr'
 import viOverride from '@/locales/vi'
 import zh from '@/locales/zh'
-import zhtOverride from '@/locales/zht'
+import zhHantOverride from '@/locales/zh-hant'
 
-export const LOCALES = ['zh', 'en', 'zht', 'ko', 'ru', 'id', 'tr', 'pt', 'vi', 'es', 'ar'] as const
+export const LOCALES = ['zh', 'en', 'zh-hant', 'ko', 'ru', 'id', 'tr', 'pt', 'vi', 'es', 'ar'] as const
 
 export type Locale = (typeof LOCALES)[number]
 
@@ -67,8 +67,8 @@ export const LOCALE_META: Record<Locale, LocaleMeta> = {
     artalkLocale: 'en',
     dir: 'ltr'
   },
-  zht: {
-    code: 'zht',
+  'zh-hant': {
+    code: 'zh-hant',
     nativeName: '繁體中文',
     shortLabel: '繁',
     htmlLang: 'zh-Hant',
@@ -197,7 +197,7 @@ export function getIntlLocale(locale: Locale): string {
 
 /** 仅提供中/英双套数据的模块（如游戏指令名、实体表）用此判断 */
 export function isChineseLocale(locale: Locale): boolean {
-  return locale === 'zh' || locale === 'zht'
+  return locale === 'zh' || locale === 'zh-hant'
 }
 
 export function getLocalePrefix(locale: Locale): string {
@@ -263,14 +263,14 @@ export function matchBrowserLanguage(tag: string | null | undefined): Locale | n
       lower.includes('-hk') ||
       lower.includes('-mo')
     ) {
-      return 'zht'
+      return 'zh-hant'
     }
     return 'zh'
   }
 
   const primary = lower.split('-')[0]
   if (primary === 'in') return 'id'
-  if (primary === 'yue') return 'zht'
+  if (primary === 'yue') return 'zh-hant'
   if (isLocale(primary)) return primary
   return null
 }
@@ -319,7 +319,7 @@ function deepMerge<T extends Record<string, unknown>>(base: T, override: DeepPar
 const dictionaries: Record<Locale, Dict> = {
   zh,
   en,
-  zht: deepMerge(zh, zhtOverride),
+  'zh-hant': deepMerge(zh, zhHantOverride),
   ko: deepMerge(en, koOverride),
   ru: deepMerge(en, ruOverride),
   id: deepMerge(en, idOverride),

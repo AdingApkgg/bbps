@@ -52,9 +52,9 @@ export function formatBytes(bytes: number): string {
 export function formatCompact(n: number, locale: string): string {
   if (!Number.isFinite(n)) return '—'
   const loc = toLocale(locale)
-  if (loc === 'zh' || loc === 'zht') {
+  if (loc === 'zh' || loc === 'zh-hant') {
     const units: [number, string][] =
-      loc === 'zht'
+      loc === 'zh-hant'
         ? [
             [1e12, '萬億'],
             [1e8, '億'],
