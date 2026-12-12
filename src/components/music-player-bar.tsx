@@ -252,14 +252,14 @@ export function MusicPlayerBar() {
           max={duration}
           onChange={player.seek}
           label={dict.music.seekLabel}
-          className="absolute -top-0.5 left-0 h-1 "
+          className="absolute -top-0.5 start-0 h-1 "
         />
 
         <div className="container-page flex items-center gap-3 py-2 md:gap-4">
           {/* Cover & info */}
           <button
             type="button"
-            className="flex min-w-0 flex-1 items-center gap-3 text-left"
+            className="flex min-w-0 flex-1 items-center gap-3 text-start"
             onClick={player.toggleLyrics}
           >
             <div className="relative size-12 flex-shrink-0 overflow-hidden bg-(--hig-color-fill-subtle)">

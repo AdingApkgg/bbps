@@ -180,7 +180,7 @@ export function SearchableSelect({
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-label={ariaLabel}
-        className="flex h-(--hig-size-field) min-h-0 w-full items-center justify-between gap-1 rounded-sm border border-(--hig-color-separator-field) bg-(--hig-color-field) pl-4 pr-3 text-body-01 text-(--hig-color-label) shadow-none transition-[background-color,border-color,box-shadow] duration-fast-02 ease-standard outline-none hover:border-(--hig-color-separator-emphasis) hover:bg-(--hig-color-field-hover) focus:border-(--hig-color-primary) focus:bg-(--hig-color-surface-01) focus:shadow-[0_0_0_3px_var(--hig-color-highlight)] aria-expanded:border-(--hig-color-primary) aria-expanded:bg-(--hig-color-surface-01) aria-expanded:shadow-[0_0_0_3px_var(--hig-color-highlight)]"
+        className="flex h-(--hig-size-field) min-h-0 w-full items-center justify-between gap-1 rounded-sm border border-(--hig-color-separator-field) bg-(--hig-color-field) ps-4 pe-3 text-body-01 text-(--hig-color-label) shadow-none transition-[background-color,border-color,box-shadow] duration-fast-02 ease-standard outline-none hover:border-(--hig-color-separator-emphasis) hover:bg-(--hig-color-field-hover) focus:border-(--hig-color-primary) focus:bg-(--hig-color-surface-01) focus:shadow-[0_0_0_3px_var(--hig-color-highlight)] aria-expanded:border-(--hig-color-primary) aria-expanded:bg-(--hig-color-surface-01) aria-expanded:shadow-[0_0_0_3px_var(--hig-color-highlight)]"
       >
         <span className="truncate">{current?.label ?? ''}</span>
         <ChevronsUpDown className="size-4 shrink-0 text-(--hig-color-label-secondary)" />
@@ -190,12 +190,12 @@ export function SearchableSelect({
         <div
           data-slot="popover"
           className={cn(
-            'absolute left-0 z-(--hig-layer-popover) w-full min-w-[14rem] overflow-hidden rounded-sm bg-(--hig-color-surface-02) py-2',
+            'absolute start-0 z-(--hig-layer-popover) w-full min-w-[14rem] overflow-hidden rounded-sm bg-(--hig-color-surface-02) py-2',
             placement === 'above' ? 'bottom-[calc(100%+4px)]' : 'top-[calc(100%+4px)]'
           )}
         >
           {showSearch && (
-            <div className="mx-2 mb-1 flex items-center gap-2 border-b border-(--hig-color-separator) pl-2 focus-within:border-(--hig-color-primary)">
+            <div className="mx-2 mb-1 flex items-center gap-2 border-b border-(--hig-color-separator) ps-2 focus-within:border-(--hig-color-primary)">
               <Search className="pointer-events-none size-4 shrink-0 text-(--hig-color-label-secondary)" />
               <input
                 ref={inputRef}
@@ -206,7 +206,7 @@ export function SearchableSelect({
                 }}
                 placeholder={searchPlaceholder}
                 aria-label={searchPlaceholder}
-                className="h-10 min-h-0 w-full border-0 bg-transparent pr-2 text-body-02 text-(--hig-color-label) caret-(--hig-color-label) outline-none placeholder:text-(--hig-color-label-quaternary)"
+                className="h-10 min-h-0 w-full border-0 bg-transparent pe-2 text-body-02 text-(--hig-color-label) caret-(--hig-color-label) outline-none placeholder:text-(--hig-color-label-quaternary)"
               />
             </div>
           )}
@@ -232,7 +232,7 @@ export function SearchableSelect({
                     onMouseEnter={() => setActive(i)}
                     onClick={() => commit(o.value)}
                     className={cn(
-                      'flex h-(--hig-size-row) w-full items-center gap-2 pl-4 pr-2 text-left text-body-01 transition-colors duration-fast-02',
+                      'flex h-(--hig-size-row) w-full items-center gap-2 ps-4 pe-2 text-start text-body-01 transition-colors duration-fast-02',
                       i === active && 'bg-(--hig-color-fill-pressed)'
                     )}
                   >

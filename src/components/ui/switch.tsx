@@ -41,6 +41,8 @@ function Switch({ className, ...props }: React.ComponentProps<typeof SwitchPrimi
           'transition-[translate,background-color] duration-moderate-01 ease-standard',
           'data-[state=unchecked]:translate-x-(--hig-cmp-switch-offset-off,2px)',
           'data-[state=checked]:translate-x-(--hig-cmp-switch-offset-on,22px)',
+          'rtl:data-[state=unchecked]:-translate-x-(--hig-cmp-switch-offset-off,2px)',
+          'rtl:data-[state=checked]:-translate-x-(--hig-cmp-switch-offset-on,22px)',
           'data-[state=checked]:bg-(--hig-cmp-switch-thumb-bg-on,var(--hig-color-on-button-filled))',
           'peer-disabled:shadow-none',
           'peer-disabled:data-[state=unchecked]:bg-(--hig-color-label-disabled)'

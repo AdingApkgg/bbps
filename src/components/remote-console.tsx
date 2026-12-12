@@ -191,7 +191,10 @@ export function VerifyPanel({
             </span>
             <span className="text-(--hig-color-label-secondary)">
               {t.step1Prefix}{' '}
-              <code className="bg-(--hig-color-fill-subtle) px-2 py-0.5 font-mono text-(--hig-color-label)">
+              <code
+                dir="ltr"
+                className="inline-block bg-(--hig-color-fill-subtle) px-2 py-0.5 font-mono text-(--hig-color-label)"
+              >
                 /webcode
               </code>
             </span>
@@ -257,7 +260,7 @@ export function VerifyPanel({
           <Button type="submit" className="w-full" disabled={!idValid || !codeValid || busy}>
             {busy ? (
               <>
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                <Loader2 className="me-2 h-4 w-4 animate-spin" />
                 {t.verifying}
               </>
             ) : (
@@ -314,7 +317,7 @@ export function SessionBar({
             <Badge variant="outline" className="font-normal">
               {isOnline ? t.online : t.offline}
               {snapshotAgeSec != null && (
-                <span className="ml-1 opacity-60">
+                <span className="ms-1 opacity-60">
                   {t.snapshotAge.replace('{n}', String(snapshotAgeSec))}
                 </span>
               )}
@@ -323,14 +326,14 @@ export function SessionBar({
           <Button
             variant="outline"
             size="sm"
-            className="ml-auto"
+            className="ms-auto"
             onClick={handleLogout}
             disabled={loggingOut}
           >
             {loggingOut ? (
-              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              <Loader2 className="me-2 h-4 w-4 animate-spin" />
             ) : (
-              <LogOut className="mr-2 h-4 w-4" />
+              <LogOut className="me-2 h-4 w-4 rtl:-scale-x-100" />
             )}
             {t.logout}
           </Button>

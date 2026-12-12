@@ -27,7 +27,7 @@
   /* ── 字体：HIG 的 SF Pro 栈，中文落苹方，系统无字形时才继续降级 ── */
   --font-sans:
     -apple-system, "SF Pro Text", "SF Pro Display", system-ui, "PingFang SC", "Noto Sans SC",
-    "Microsoft YaHei", sans-serif;
+    "Noto Sans Arabic", "Geeza Pro", "Segoe UI", "Microsoft YaHei", sans-serif;
   --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
 
   /* ── 间距刻度 ──
@@ -654,10 +654,13 @@
   color: var(--hig-color-on-primary);
 }
 
-/* 引用块：iOS 的引用是左侧 3px 灰竖线 + 浅灰底，圆角只给右侧 */
+/* 引用块：iOS 的引用是起始侧 3px 灰竖线 + 浅灰底，圆角只给末尾侧 */
 .atk-comment.atk-comment > .atk-main > .atk-body > .atk-reply-to {
-  border-left: 3px solid var(--hig-color-separator-01);
-  border-radius: 0 var(--hig-shape-control) var(--hig-shape-control) 0;
+  border-inline-start: 3px solid var(--hig-color-separator-01);
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+  border-start-end-radius: var(--hig-shape-control);
+  border-end-end-radius: var(--hig-shape-control);
   background: var(--hig-color-field);
   padding: 0.5rem 0.75rem;
 }
@@ -763,6 +766,12 @@
 }
 ::-webkit-scrollbar-thumb:hover {
   background: var(--hig-color-separator-emphasis);
+}
+
+/* RTL 排版修正：阿拉伯语是连体文字，负字距会把连笔强行拆断，全站 RTL 统一归零 */
+:root[dir="rtl"],
+:root[dir="rtl"] * {
+  letter-spacing: 0 !important;
 }
 
 /* ── 浏览器能力降级 ─────────────────────────────────────────────────────

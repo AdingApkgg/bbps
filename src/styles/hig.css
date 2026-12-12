@@ -654,34 +654,10 @@
     border-radius: var(--hig-shape-08);
   }
 
-  /* ── 控件：HIG 的 UISwitch / UISlider / 勾选框 / 下拉 ─────────────────
- * switch 51×31、绿底、27px 白圆（关闭态是灰 fill），拇指带 0 0 0 0.5px 描边影；
+  /* ── 控件：HIG 的 UISlider / 勾选框 / 下拉（Switch 外观已收口到 switch.tsx 单一来源） ──
  * slider 轨道 4px 填充灰、拇指 28px 白色 + 0.5px 描边 + 三影；
  * 勾选框 18px、5px 圆角、选中系统绿；下拉是填充底圆角字段。
  */
-  :root [data-slot="switch"] {
-    height: 1.9375rem;
-    width: 3.1875rem;
-    border-radius: var(--hig-shape-max);
-    background: var(--hig-color-fill-quaternary);
-  }
-  :root [data-slot="switch"][data-state="checked"] {
-    background: var(--hig-color-success);
-  }
-  :root [data-slot="switch"] > span {
-    height: 1.6875rem;
-    width: 1.6875rem;
-    background: #fff;
-    box-shadow: var(--hig-shadow-thumb);
-    transform: translateX(0.125rem);
-  }
-  :root [data-slot="switch"][data-state="checked"] > span {
-    transform: translateX(1.375rem);
-  }
-  :root [data-slot="switch"]:focus-visible {
-    outline: none;
-    box-shadow: 0 0 0 3.5px var(--hig-color-highlight);
-  }
 
   :root [data-slot="slider-track"] {
     height: 0.25rem;
@@ -790,6 +766,9 @@
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-width: none;
+  }
+  :root[dir="rtl"] [data-drawer] {
+    box-shadow: -1px 0 0 var(--hig-glass-edge-shadow);
   }
   :root body:has(.h-\[72px\]) [data-drawer] {
     padding-block-end: calc(8rem + env(safe-area-inset-bottom));

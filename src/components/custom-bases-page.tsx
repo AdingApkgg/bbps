@@ -11,7 +11,7 @@ import {
   SquarePen
 } from 'lucide-react'
 import { useLocale } from '@/contexts/locale-context'
-import { getDictionary } from '@/lib/i18n'
+import { getDictionary, getIntlLocale } from '@/lib/i18n'
 import { useBaseLevels, useCustomBases, useDebounced } from '@/hooks/use-custom-bases'
 import { customBaseDownloadUrl, type CustomBase, type CustomBaseSort } from '@/lib/api'
 import { baseLevelLabel } from '@/lib/custom-bases'
@@ -99,9 +99,9 @@ export function CustomBasesPage() {
         <p className="mt-1 text-headline-sm text-(--hig-color-label-secondary)">{t.description}</p>
         <Button asChild className="mt-4">
           <a href={EDITOR_URL} target="_blank" rel="noopener noreferrer">
-            <SquarePen className="mr-2 h-4 w-4" />
+            <SquarePen className="me-2 h-4 w-4" />
             {t.openEditor}
-            <ExternalLink className="ml-2 h-3.5 w-3.5" />
+            <ExternalLink className="ms-2 h-3.5 w-3.5" />
           </a>
         </Button>
       </FadeIn>
@@ -110,12 +110,12 @@ export function CustomBasesPage() {
         {/* 工具条 */}
         <div className="flex flex-col gap-3 sm:flex-row">
           <div className="relative flex-1">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-(--hig-color-label-secondary)" />
+            <Search className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-(--hig-color-label-secondary)" />
             <Input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder={t.searchPlaceholder}
-              className="pl-8"
+              className="ps-8"
             />
           </div>
           <Select value={level} onValueChange={setLevel}>
@@ -153,7 +153,7 @@ export function CustomBasesPage() {
                 <div key={i} className="flex items-center gap-4">
                   <Skeleton className="h-4 w-40" />
                   <Skeleton className="h-4 w-16" />
-                  <Skeleton className="ml-auto h-4 w-24" />
+                  <Skeleton className="ms-auto h-4 w-24" />
                 </div>
               ))}
             </div>
@@ -171,13 +171,11 @@ export function CustomBasesPage() {
                 <TableRow>
                   <TableHead>{t.colName}</TableHead>
                   <TableHead className="hidden sm:table-cell">{t.colType}</TableHead>
-                  <TableHead className="hidden text-right md:table-cell">
-                    {t.colBuildings}
-                  </TableHead>
-                  <TableHead className="hidden text-right md:table-cell">{t.colTraps}</TableHead>
-                  <TableHead className="hidden text-right lg:table-cell">{t.colSize}</TableHead>
-                  <TableHead className="text-right">{t.colDownloads}</TableHead>
-                  <TableHead className="hidden text-right lg:table-cell">{t.colUpdated}</TableHead>
+                  <TableHead className="hidden text-end md:table-cell">{t.colBuildings}</TableHead>
+                  <TableHead className="hidden text-end md:table-cell">{t.colTraps}</TableHead>
+                  <TableHead className="hidden text-end lg:table-cell">{t.colSize}</TableHead>
+                  <TableHead className="text-end">{t.colDownloads}</TableHead>
+                  <TableHead className="hidden text-end lg:table-cell">{t.colUpdated}</TableHead>
                   <TableHead className="w-12" />
                 </TableRow>
               </TableHeader>
@@ -201,17 +199,17 @@ export function CustomBasesPage() {
                         {baseLevelLabel(base.base_level, locale, t.uncategorized)}
                       </Badge>
                     </TableCell>
-                    <TableCell className="hidden text-right tabular-nums md:table-cell">
+                    <TableCell className="hidden text-end tabular-nums md:table-cell">
                       {base.building_count}
                     </TableCell>
-                    <TableCell className="hidden text-right tabular-nums md:table-cell">
+                    <TableCell className="hidden text-end tabular-nums md:table-cell">
                       {base.trap_count}
                     </TableCell>
-                    <TableCell className="hidden text-right tabular-nums lg:table-cell">
+                    <TableCell className="hidden text-end tabular-nums lg:table-cell">
                       {formatBytes(base.byte_size)}
                     </TableCell>
-                    <TableCell className="text-right tabular-nums">{base.download_count}</TableCell>
-                    <TableCell className="hidden text-right text-(--hig-color-label-secondary) lg:table-cell">
+                    <TableCell className="text-end tabular-nums">{base.download_count}</TableCell>
+                    <TableCell className="hidden text-end text-(--hig-color-label-secondary) lg:table-cell">
                       {formatServerTime(base.updated_at, locale)}
                     </TableCell>
                     <TableCell>
@@ -238,7 +236,7 @@ export function CustomBasesPage() {
         {!error && !(loading && total === 0) && (
           <div className="mt-4 flex items-center justify-between gap-4">
             <p className="text-body-02 text-(--hig-color-label-secondary)">
-              {t.totalCount.replace('{n}', total.toLocaleString())}
+              {t.totalCount.replace('{n}', total.toLocaleString(getIntlLocale(locale)))}
             </p>
             <div className="flex items-center gap-2">
               <Button
@@ -247,7 +245,7 @@ export function CustomBasesPage() {
                 disabled={page <= 1 || loading}
                 onClick={() => goToPage(Math.max(1, page - 1))}
               >
-                <ChevronLeft className="mr-1 h-4 w-4" />
+                <ChevronLeft className="me-1 h-4 w-4 rtl:-scale-x-100" />
                 {t.previous}
               </Button>
               <span className="text-body-02 tabular-nums text-(--hig-color-label-secondary)">
@@ -260,7 +258,7 @@ export function CustomBasesPage() {
                 onClick={() => goToPage(page + 1)}
               >
                 {t.next}
-                <ChevronRight className="ml-1 h-4 w-4" />
+                <ChevronRight className="ms-1 h-4 w-4 rtl:-scale-x-100" />
               </Button>
             </div>
           </div>

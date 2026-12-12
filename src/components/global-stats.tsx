@@ -200,13 +200,15 @@ export function GlobalStats() {
                     <span className="w-5 shrink-0 text-label text-(--hig-color-label-secondary) tabular-nums">
                       {i + 1}
                     </span>
-                    <code className="w-32 shrink-0 truncate font-mono text-label">/{cmd.name}</code>
+                    <code dir="ltr" className="w-32 shrink-0 truncate font-mono text-label">
+                      /{cmd.name}
+                    </code>
                     <Progress
                       value={(cmd.count / max) * 100}
                       aria-label={`/${cmd.name}`}
                       className="flex-1"
                     />
-                    <span className="w-16 shrink-0 text-right text-label tabular-nums text-(--hig-color-label-secondary)">
+                    <span className="w-16 shrink-0 text-end text-label tabular-nums text-(--hig-color-label-secondary)">
                       {cmd.count.toLocaleString()}
                     </span>
                   </li>

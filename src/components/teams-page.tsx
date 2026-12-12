@@ -58,7 +58,7 @@ export function TeamsPage() {
                 </span>
 
                 <ChevronRight
-                  className="size-4 shrink-0 text-(--hig-color-label-secondary)"
+                  className="size-4 shrink-0 text-(--hig-color-label-secondary) rtl:-scale-x-100"
                   aria-hidden
                 />
               </a>

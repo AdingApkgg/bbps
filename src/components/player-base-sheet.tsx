@@ -114,7 +114,7 @@ export function PlayerBaseSheet({
     <Sheet open={!!target} onOpenChange={onOpenChange}>
       <SheetContent side="right" className="w-full overflow-y-auto sm:max-w-md">
         <SheetHeader>
-          <SheetTitle className="pr-6">
+          <SheetTitle className="pe-6">
             {target ? <PlayerName name={target.name} /> : ''}
           </SheetTitle>
           <SheetDescription>{t.baseSheetDesc}</SheetDescription>
@@ -177,11 +177,11 @@ export function PlayerBaseSheet({
                         className="flex items-baseline justify-between gap-3 border-b py-2 text-body-02"
                       >
                         <span className="truncate text-(--hig-color-label-secondary)">
-                          {buildingName(b.id)}
+                          {buildingName(b.id, locale)}
                         </span>
                         <span className="shrink-0 tabular-nums">
                           ×{b.count}
-                          <span className="ml-2 text-label text-(--hig-color-label-secondary)">
+                          <span className="ms-2 text-label text-(--hig-color-label-secondary)">
                             Lv.{b.maxLvl}
                           </span>
                         </span>

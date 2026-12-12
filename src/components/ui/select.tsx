@@ -19,7 +19,7 @@ const SelectTrigger = React.forwardRef<
     ref={ref}
     data-slot="select-trigger"
     className={cn(
-      'flex h-(--hig-cmp-field-h,var(--hig-size-field)) w-full cursor-pointer items-center justify-between gap-2 whitespace-nowrap rounded-(--hig-cmp-field-radius,var(--hig-shape-control)) border-(length:--hig-cmp-field-border-width,1px) border-(--hig-cmp-field-border,var(--hig-color-separator-field)) bg-(--hig-cmp-field-bg,var(--hig-color-field)) py-0 pl-(--hig-cmp-field-px,1rem) pr-3 text-body-01 text-(--hig-cmp-field-fg,var(--hig-color-label))',
+      'flex h-(--hig-cmp-field-h,var(--hig-size-field)) w-full cursor-pointer items-center justify-between gap-2 whitespace-nowrap rounded-(--hig-cmp-field-radius,var(--hig-shape-control)) border-(length:--hig-cmp-field-border-width,1px) border-(--hig-cmp-field-border,var(--hig-color-separator-field)) bg-(--hig-cmp-field-bg,var(--hig-color-field)) py-0 ps-(--hig-cmp-field-px,1rem) pe-3 text-body-01 text-(--hig-cmp-field-fg,var(--hig-color-label))',
       'shadow-none',
       'transition-[background-color,border-color,box-shadow] duration-fast-02 ease-standard hover:border-(--hig-cmp-field-border-hover,var(--hig-color-separator-emphasis)) hover:bg-(--hig-cmp-field-bg-hover,var(--hig-color-field-hover))',
       // 聚焦是「换白底 + 3.5px tint 环」，不是换描边色；`:focus` 与 `:focus-visible` 都接，

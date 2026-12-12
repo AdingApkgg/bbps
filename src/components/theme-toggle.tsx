@@ -64,7 +64,7 @@ export function ThemeToggle() {
               onClick={() => choose(option)}
               className={cn(current === option && 'font-medium text-(--hig-color-link)')}
             >
-              <OptionIcon className="mr-2 h-4 w-4" />
+              <OptionIcon className="me-2 h-4 w-4" />
               {dict.nav[LABELS[option]]}
             </DropdownMenuItem>
           )

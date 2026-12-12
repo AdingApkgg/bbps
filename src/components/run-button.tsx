@@ -71,7 +71,7 @@ export function RunButton({
       disabled={!canRun || disabled}
       title={!canRun ? t.runNeedsLogin : command}
     >
-      {children && confirming === 0 ? null : <Play className="mr-1 h-3.5 w-3.5" />}
+      {children && confirming === 0 ? null : <Play className="me-1 h-3.5 w-3.5 rtl:-scale-x-100" />}
       {label}
     </Button>
   )

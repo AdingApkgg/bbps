@@ -53,7 +53,7 @@ function FeatureRow({
         delay={index * 0.05 + 0.1}
         className="mx-auto max-w-xl md:col-span-7 md:max-w-none lg:col-span-6"
       >
-        <div className={reverse ? 'md:pr-4 lg:pr-12 xl:pr-16' : 'md:pl-4 lg:pl-12 xl:pl-16'}>
+        <div className={reverse ? 'md:pe-4 lg:pe-12 xl:pe-16' : 'md:ps-4 lg:ps-12 xl:ps-16'}>
           <h3 className="mb-2 text-title-lg">{item.heading}</h3>
           <p className="mb-3 text-body-02 text-(--hig-color-label-secondary)">{item.description}</p>
           <ul className="space-y-2 text-(--hig-color-label-secondary)">

@@ -99,9 +99,9 @@ export function MusicPage() {
           <Settings className="size-4" />
           {dict.music.settings}
           {showSettings ? (
-            <ChevronUp className="ml-auto size-4" />
+            <ChevronUp className="ms-auto size-4" />
           ) : (
-            <ChevronDown className="ml-auto size-4" />
+            <ChevronDown className="ms-auto size-4" />
           )}
         </button>
 
@@ -158,7 +158,7 @@ export function MusicPage() {
                         <Button
                           variant="ghost"
                           size="icon"
-                          className="ml-auto size-7"
+                          className="ms-auto size-7"
                           onClick={() => handleRemovePlaylist(i)}
                         >
                           <Trash2 className="size-3.5" />
@@ -263,7 +263,7 @@ export function MusicPage() {
             <AlertCircle className="size-6" />
             <span className="text-body-02">{dict.music.loadError}</span>
             <Button variant="outline" size="sm" onClick={player.retry}>
-              <RefreshCw className="mr-1 size-3.5" />
+              <RefreshCw className="me-1 size-3.5" />
               {dict.music.retry}
             </Button>
           </div>

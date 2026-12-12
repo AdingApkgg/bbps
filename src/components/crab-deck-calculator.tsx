@@ -93,7 +93,7 @@ export function CrabDeckCalculator({ onOutput }: { onOutput: (v: string) => void
             <Badge
               key={v}
               variant="secondary"
-              className="cursor-pointer gap-1 pr-1"
+              className="cursor-pointer gap-1 pe-1"
               onClick={() => toggle(v, false)}
             >
               {v}
@@ -108,7 +108,7 @@ export function CrabDeckCalculator({ onOutput }: { onOutput: (v: string) => void
       {/* 操作按钮 */}
       <div className="flex gap-2">
         <Button className="flex-1" onClick={handleGenerate} disabled={sorted.length === 0}>
-          <Calculator className="mr-2 h-4 w-4" />
+          <Calculator className="me-2 h-4 w-4" />
           生成指令
         </Button>
         <Button
@@ -116,7 +116,7 @@ export function CrabDeckCalculator({ onOutput }: { onOutput: (v: string) => void
           onClick={handleClear}
           disabled={sorted.length === 0 && result === null}
         >
-          <Trash2 className="mr-2 h-4 w-4" />
+          <Trash2 className="me-2 h-4 w-4" />
           清空
         </Button>
       </div>
@@ -130,7 +130,9 @@ export function CrabDeckCalculator({ onOutput }: { onOutput: (v: string) => void
           </p>
           <p className="text-body-02 text-(--hig-color-label-secondary)">
             生成指令:{' '}
-            <code className="font-mono font-medium text-(--hig-color-label)">{result.command}</code>
+            <code dir="ltr" className="font-mono font-medium text-(--hig-color-label)">
+              {result.command}
+            </code>
           </p>
         </div>
       )}

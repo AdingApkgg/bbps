@@ -127,11 +127,12 @@ export function GalleryPage({ images }: GalleryPageProps) {
           <button
             type="button"
             aria-label={dict.gallery.prev}
-            className="absolute left-4 top-1/2 -translate-y-1/2 bg-(--hig-glass-material-bar) bg-[image:var(--hig-glass-refraction-01)] backdrop-blur-(--hig-glass-blur-sm) backdrop-saturate-(--hig-glass-saturate) p-2 text-(--hig-color-label) transition-colors duration-fast-01 hover:bg-(--hig-color-fill-secondary)"
+            className="absolute start-4 top-1/2 -translate-y-1/2 bg-(--hig-glass-material-bar) bg-[image:var(--hig-glass-refraction-01)] backdrop-blur-(--hig-glass-blur-sm) backdrop-saturate-(--hig-glass-saturate) p-2 text-(--hig-color-label) transition-colors duration-fast-01 hover:bg-(--hig-color-fill-secondary)"
             onClick={() => setLightboxIndex((prev) => (prev! - 1 + images.length) % images.length)}
           >
             <svg
               aria-hidden="true"
+              className="rtl:-scale-x-100"
               xmlns="http://www.w3.org/2000/svg"
               width="24"
               height="24"
@@ -166,11 +167,12 @@ export function GalleryPage({ images }: GalleryPageProps) {
           <button
             type="button"
             aria-label={dict.gallery.next}
-            className="absolute right-4 top-1/2 -translate-y-1/2 bg-(--hig-glass-material-bar) bg-[image:var(--hig-glass-refraction-01)] backdrop-blur-(--hig-glass-blur-sm) backdrop-saturate-(--hig-glass-saturate) p-2 text-(--hig-color-label) transition-colors duration-fast-01 hover:bg-(--hig-color-fill-secondary)"
+            className="absolute end-4 top-1/2 -translate-y-1/2 bg-(--hig-glass-material-bar) bg-[image:var(--hig-glass-refraction-01)] backdrop-blur-(--hig-glass-blur-sm) backdrop-saturate-(--hig-glass-saturate) p-2 text-(--hig-color-label) transition-colors duration-fast-01 hover:bg-(--hig-color-fill-secondary)"
             onClick={() => setLightboxIndex((prev) => (prev! + 1) % images.length)}
           >
             <svg
               aria-hidden="true"
+              className="rtl:-scale-x-100"
               xmlns="http://www.w3.org/2000/svg"
               width="24"
               height="24"
@@ -188,7 +190,7 @@ export function GalleryPage({ images }: GalleryPageProps) {
           <button
             type="button"
             aria-label={dict.gallery.close}
-            className="absolute right-4 top-4 bg-(--hig-glass-material-bar) bg-[image:var(--hig-glass-refraction-01)] backdrop-blur-(--hig-glass-blur-sm) backdrop-saturate-(--hig-glass-saturate) p-2 text-(--hig-color-label) transition-colors duration-fast-01 hover:bg-(--hig-color-fill-secondary)"
+            className="absolute end-4 top-4 bg-(--hig-glass-material-bar) bg-[image:var(--hig-glass-refraction-01)] backdrop-blur-(--hig-glass-blur-sm) backdrop-saturate-(--hig-glass-saturate) p-2 text-(--hig-color-label) transition-colors duration-fast-01 hover:bg-(--hig-color-fill-secondary)"
             onClick={() => setLightboxIndex(null)}
           >
             <svg

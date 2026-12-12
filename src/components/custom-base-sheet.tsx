@@ -59,7 +59,7 @@ export function CustomBaseSheet({
     <Sheet open={!!base} onOpenChange={onOpenChange}>
       <SheetContent side="right" className="w-full overflow-y-auto sm:max-w-md">
         <SheetHeader>
-          <SheetTitle className="pr-6 break-all">{base?.name ?? ''}</SheetTitle>
+          <SheetTitle className="pe-6 break-all">{base?.name ?? ''}</SheetTitle>
           <SheetDescription>
             {base?.owner_name ? (
               <span className="inline-flex items-center gap-1">
@@ -76,12 +76,12 @@ export function CustomBaseSheet({
           <div className="space-y-6 px-4 pb-6">
             <div className="flex flex-wrap gap-2">
               <Badge variant={base.locked ? 'secondary' : 'default'}>
-                {base.locked ? <Lock className="mr-1 h-3 w-3" /> : null}
+                {base.locked ? <Lock className="me-1 h-3 w-3" /> : null}
                 {base.locked ? t.locked : t.editable}
               </Badge>
               {base.has_password && (
                 <Badge variant="outline">
-                  <KeyRound className="mr-1 h-3 w-3" />
+                  <KeyRound className="me-1 h-3 w-3" />
                   {t.hasPassword}
                 </Badge>
               )}
@@ -106,7 +106,7 @@ export function CustomBaseSheet({
  */}
               <Button asChild className="w-full">
                 <a href={customBaseDownloadUrl(base.name)}>
-                  <Download className="mr-2 h-4 w-4" />
+                  <Download className="me-2 h-4 w-4" />
                   {t.download}
                 </a>
               </Button>

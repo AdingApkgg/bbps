@@ -50,7 +50,7 @@ function RankTable({
             <Skeleton className="h-4 w-8" />
             <Skeleton className="h-4 w-10" />
             <Skeleton className="h-4 w-32" />
-            <Skeleton className="ml-auto h-4 w-16" />
+            <Skeleton className="ms-auto h-4 w-16" />
           </div>
         ))}
       </div>

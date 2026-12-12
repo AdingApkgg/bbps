@@ -111,7 +111,7 @@ export function CommandHistory({
           <History className="h-3.5 w-3.5" />
           {t.historyTitle}
         </p>
-        <div className="ml-auto flex items-center gap-3">
+        <div className="ms-auto flex items-center gap-3">
           <button
             type="button"
             onClick={() => setSelected(items.slice())}

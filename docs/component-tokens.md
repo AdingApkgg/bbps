@@ -294,11 +294,11 @@
 
 | 槽位 | 默认 | 使用处 |
 | --- | --- | --- |
-| `--hig-cmp-switch-offset-off` | `2px` | src/components/ui/switch.tsx:42 |
-| `--hig-cmp-switch-offset-on` | `22px` | src/components/ui/switch.tsx:43 |
+| `--hig-cmp-switch-offset-off` | `2px` | src/components/ui/switch.tsx:42<br>src/components/ui/switch.tsx:44 |
+| `--hig-cmp-switch-offset-on` | `22px` | src/components/ui/switch.tsx:43<br>src/components/ui/switch.tsx:45 |
 | `--hig-cmp-switch-thumb` | `var(--hig-size-switch-thumb)` | src/components/ui/switch.tsx:40 |
 | `--hig-cmp-switch-thumb-bg` | `var(--hig-palette-white)` | src/components/ui/switch.tsx:40 |
-| `--hig-cmp-switch-thumb-bg-on` | `var(--hig-color-on-button-filled)` | src/components/ui/switch.tsx:44 |
+| `--hig-cmp-switch-thumb-bg-on` | `var(--hig-color-on-button-filled)` | src/components/ui/switch.tsx:46 |
 | `--hig-cmp-switch-track-bg` | `var(--hig-color-fill-quaternary)` | src/components/ui/switch.tsx:24 |
 | `--hig-cmp-switch-track-bg-on` | `var(--hig-color-success)` | src/components/ui/switch.tsx:25 |
 | `--hig-cmp-switch-track-h` | `var(--hig-size-switch-track-h)` | src/components/ui/switch.tsx:23 |
