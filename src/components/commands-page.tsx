@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { ChevronsDownUp, ChevronsUpDown, Info, Send, Terminal, Zap } from 'lucide-react'
 import { useLocale } from '@/contexts/locale-context'
-import { getDictionary } from '@/lib/i18n'
+import { getDictionary, isChineseLocale } from '@/lib/i18n'
 import { QUICK_COMMANDS } from '@/lib/quick-commands'
 import { useCommandRunner, RunFeedback, SessionBar, VerifyPanel } from '@/components/remote-console'
 import { CommandCatalog } from '@/components/command-catalog'
@@ -95,11 +95,11 @@ export function CommandsPage() {
             {QUICK_COMMANDS.map((group) => (
               <div key={group.id}>
                 <p className="text-label font-semibold">
-                  {locale === 'en' ? group.labelEn : group.labelZh}
+                  {isChineseLocale(locale) ? group.labelZh : group.labelEn}
                 </p>
                 {(group.noteZh || group.noteEn) && (
                   <p className="mt-0.5 text-label text-(--hig-color-label-secondary)">
-                    {locale === 'en' ? group.noteEn : group.noteZh}
+                    {isChineseLocale(locale) ? group.noteZh : group.noteEn}
                   </p>
                 )}
                 <div className="mt-2 flex flex-wrap gap-2">
@@ -112,7 +112,7 @@ export function CommandsPage() {
                       onRun={run}
                       variant="outline"
                     >
-                      {locale === 'en' ? item.labelEn : item.labelZh}
+                      {isChineseLocale(locale) ? item.labelZh : item.labelEn}
                     </RunButton>
                   ))}
                 </div>
@@ -133,9 +133,9 @@ export function CommandsPage() {
             aria-pressed={catalogAll === true}
           >
             {catalogAll ? (
-              <ChevronsDownUp className="mr-1 h-3.5 w-3.5" />
+              <ChevronsDownUp className="me-1 h-3.5 w-3.5" />
             ) : (
-              <ChevronsUpDown className="mr-1 h-3.5 w-3.5" />
+              <ChevronsUpDown className="me-1 h-3.5 w-3.5" />
             )}
             {catalogAll ? t.collapseAll : t.expandAll}
           </Button>
@@ -174,7 +174,9 @@ export function CommandsPage() {
               <CrabDeckCalculator onOutput={setCalcOutput} />
               {calcOutput && (
                 <div className="flex flex-wrap items-center gap-2 rounded-sm bg-(--hig-glass-material-panel) bg-[image:var(--hig-glass-refraction-02)] backdrop-blur-(--hig-glass-blur-sm) backdrop-saturate-(--hig-glass-saturate) p-3">
-                  <code className="flex-1 break-all font-mono text-label">{calcOutput}</code>
+                  <code dir="ltr" className="flex-1 break-all font-mono text-label">
+                    {calcOutput}
+                  </code>
                   <Button
                     variant="outline"
                     size="sm"
@@ -214,6 +216,7 @@ export function CommandsPage() {
                 className="flex gap-2"
               >
                 <Input
+                  dir="ltr"
                   value={freeInput}
                   onChange={(e) => setFreeInput(e.target.value)}
                   placeholder={dict.console.advancedPlaceholder}
@@ -221,8 +224,8 @@ export function CommandsPage() {
                   maxLength={2048}
                 />
                 <Button type="submit" disabled={!runner.canRun || !freeInput.trim()}>
-                  <Send className="h-4 w-4" />
-                  <span className="ml-2 hidden sm:inline">{dict.console.send}</span>
+                  <Send className="h-4 w-4 rtl:-scale-x-100" />
+                  <span className="ms-2 hidden sm:inline">{dict.console.send}</span>
                 </Button>
               </form>
               <p className="text-label text-(--hig-color-label-secondary)">{t.repeatHint}</p>

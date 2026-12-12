@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { m, AnimatePresence } from 'framer-motion'
 import { ArrowRight, Puzzle, Shield, Rocket } from 'lucide-react'
 import { useLocale } from '@/contexts/locale-context'
-import { getDictionary } from '@/lib/i18n'
+import { getDictionary, localizeHref } from '@/lib/i18n'
 import { Button } from '@/components/ui/button'
 import {
   FadeIn,
@@ -20,14 +20,16 @@ const TAB_ICONS = [Puzzle, Shield, Rocket]
 export function IntroTabs() {
   const locale = useLocale()
   const dict = getDictionary(locale)
-  const prefix = locale === 'en' ? '/en' : ''
-
   const tabs = dict.intro.tabs
   const [active, setActive] = useState(0)
   const tabMs = useMotionDuration(DURATION_DISCLOSURE)
 
   /* 每个 tab 对应的 CTA 链接 */
-  const ctaHrefs = [`${prefix}/downloads`, `${prefix}/commands`, `${prefix}/downloads`]
+  const ctaHrefs = [
+    localizeHref('/downloads', locale),
+    localizeHref('/commands', locale),
+    localizeHref('/downloads', locale)
+  ]
 
   return (
     <section className="border-b-(--hig-glass-edge) bg-(--hig-glass-material-panel) bg-[image:var(--hig-glass-refraction-02)] backdrop-blur-(--hig-glass-blur-sm) backdrop-saturate-(--hig-glass-saturate)">
@@ -86,7 +88,7 @@ export function IntroTabs() {
                 <Button className="mt-4" asChild>
                   <Link href={ctaHrefs[active]}>
                     {tabs[active].cta}
-                    <ArrowRight className="ml-2 h-4 w-4" />
+                    <ArrowRight className="ms-2 h-4 w-4 rtl:-scale-x-100" />
                   </Link>
                 </Button>
               </div>

@@ -1,4 +1,10 @@
+import { getDictionary, getIntlLocale, isLocale, type Locale } from '@/lib/i18n'
+
 /** 展示用的格式化工具 */
+
+function toLocale(raw: string): Locale {
+  return isLocale(raw) ? raw : 'zh'
+}
 
 /**
  * 解析服务端的运行时长。
@@ -14,18 +20,18 @@ export function parseUptimeSeconds(raw: unknown): number | null {
   return Number(d ?? 0) * 86400 + Number(h) * 3600 + Number(mi) * 60 + Number(sec)
 }
 
-/** 秒 → 「3天 4小时 5分」 */
+/** 秒 → 按当前语种字典拼接「3 天 4 小时 5 分」 */
 export function formatDuration(seconds: number, locale: string): string {
   if (!Number.isFinite(seconds) || seconds < 0) return '—'
   const s = Math.floor(seconds)
   const d = Math.floor(s / 86400)
   const h = Math.floor((s % 86400) / 3600)
   const m = Math.floor((s % 3600) / 60)
-  const en = locale === 'en'
+  const site = getDictionary(toLocale(locale)).site
   const parts: string[] = []
-  if (d) parts.push(en ? `${d}d` : `${d} 天`)
-  if (h) parts.push(en ? `${h}h` : `${h} 小时`)
-  if (m || parts.length === 0) parts.push(en ? `${m}m` : `${m} 分`)
+  if (d) parts.push(site.unitDay.replace('{n}', String(d)))
+  if (h) parts.push(site.unitHour.replace('{n}', String(h)))
+  if (m || parts.length === 0) parts.push(site.unitMinute.replace('{n}', String(m)))
   return parts.join(' ')
 }
 
@@ -45,7 +51,31 @@ export function formatBytes(bytes: number): string {
 /** 大数字 → 「4.77 万亿 / 4.77T」，用于掠夺资源这类天文数字 */
 export function formatCompact(n: number, locale: string): string {
   if (!Number.isFinite(n)) return '—'
-  if (locale === 'en') {
+  const loc = toLocale(locale)
+  if (loc === 'zh' || loc === 'zht') {
+    const units: [number, string][] =
+      loc === 'zht'
+        ? [
+            [1e12, '萬億'],
+            [1e8, '億'],
+            [1e4, '萬']
+          ]
+        : [
+            [1e12, '万亿'],
+            [1e8, '亿'],
+            [1e4, '万']
+          ]
+    for (const [base, suffix] of units) {
+      if (Math.abs(n) >= base) return `${(n / base).toFixed(2)} ${suffix}`
+    }
+    return n.toLocaleString(getIntlLocale(loc))
+  }
+  try {
+    return new Intl.NumberFormat(getIntlLocale(loc), {
+      notation: 'compact',
+      maximumFractionDigits: 2
+    }).format(n)
+  } catch {
     const units: [number, string][] = [
       [1e12, 'T'],
       [1e9, 'B'],
@@ -57,15 +87,6 @@ export function formatCompact(n: number, locale: string): string {
     }
     return n.toLocaleString('en-US')
   }
-  const units: [number, string][] = [
-    [1e12, '万亿'],
-    [1e8, '亿'],
-    [1e4, '万']
-  ]
-  for (const [base, suffix] of units) {
-    if (Math.abs(n) >= base) return `${(n / base).toFixed(2)} ${suffix}`
-  }
-  return n.toLocaleString('zh-CN')
 }
 
 /**
@@ -82,7 +103,7 @@ export function formatServerTime(raw: string, locale: string): string {
   const [, y, mo, d, h, mi, sec] = m
   const ts = Date.UTC(Number(y), Number(mo) - 1, Number(d), Number(h), Number(mi), Number(sec ?? 0))
   if (Number.isNaN(ts)) return raw
-  return new Date(ts).toLocaleString(locale === 'en' ? 'en-US' : 'zh-CN', {
+  return new Date(ts).toLocaleString(getIntlLocale(toLocale(locale)), {
     year: 'numeric',
     month: 'numeric',
     day: 'numeric',

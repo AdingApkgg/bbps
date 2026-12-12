@@ -1,57 +1,97 @@
 import type { Metadata } from 'next'
 import {
-  SITE_DESCRIPTION,
-  SITE_DESCRIPTION_EN,
-  SITE_LOCALE,
-  SITE_LOCALE_ALT,
-  SITE_NAME,
-  SITE_URL
-} from './site'
+  DEFAULT_LOCALE,
+  LOCALES,
+  LOCALE_META,
+  type Dict,
+  type Locale,
+  getDictionary,
+  localizeHref
+} from '@/lib/i18n'
+import { SITE_URL } from '@/lib/site'
 
-interface PageMetaArgs {
-  /** 站内路径，带尾斜杠，例如 'downloads/'；英文页以 'en/' 开头 */
+type PageMetadataOptions = {
+  /** 逻辑路径（不带语言前缀），形如 '/downloads' 或 '/' */
   path: string
-  /** 页面标题，不含站点名 —— 模板和 og:title 都由这里拼 */
+  locale: Locale
   title: string
-  description?: string
-  /** 首页这类标题已经完整说明自己的，不再套 `| 站点名` */
+  description: string
+  /** 为 true 时跳过 root layout 的 title.template */
   absolute?: boolean
 }
 
-/**
- * 页面级 metadata。
- *
- * 31 个页面原先各抄一份同构的 title/description/canonical/hreflang/openGraph，
- * 每加一页就多一处漏改的机会（尾斜杠、hreflang 顺序、og 标题漏拼站点名都踩过）。
- * 这里按 path 推语言与 canonical，页面只负责标题和描述。
- */
-export function pageMetadata({ path, title, description, absolute }: PageMetaArgs): Metadata {
-  const isEn = path.startsWith('en/')
-  const canon = `${SITE_URL}/${path}`
-  const desc = description ?? (isEn ? SITE_DESCRIPTION_EN : SITE_DESCRIPTION)
-  const siteName = isEn ? 'Horsebean Private Server' : SITE_NAME
-  const suffix = isEn ? 'Horsebean Private Server' : SITE_NAME
+export type PageMetaKey = 'home' | keyof Dict['meta']
 
-  /* 两个语言的路径去掉 en/ 前缀后配对，hreflang 才不会指向对方不存在的路径 */
-  const zhPath = isEn ? path.slice(3) : path
+const PAGE_PATHS: Record<PageMetaKey, string> = {
+  home: '/',
+  blog: '/blog',
+  commands: '/commands',
+  comments: '/comments',
+  community: '/community',
+  donate: '/donate',
+  downloads: '/downloads',
+  gallery: '/gallery',
+  maps: '/maps',
+  music: '/music',
+  privacyPolicy: '/privacy-policy',
+  rank: '/rank',
+  serverRules: '/server-rules',
+  stats: '/stats',
+  teams: '/teams'
+}
 
+export function buildLanguageAlternates(path: string): Record<string, string> {
+  const languages: Record<string, string> = {}
+  for (const locale of LOCALES) {
+    languages[LOCALE_META[locale].hreflang] = `${SITE_URL}${localizeHref(path, locale)}`
+  }
+  languages['x-default'] = `${SITE_URL}${localizeHref(path, DEFAULT_LOCALE)}`
+  return languages
+}
+
+/** 统一输出 canonical、11 语 hreflang 与 OpenGraph 地域元信息 */
+export function pageMetadata({
+  path,
+  locale,
+  title,
+  description,
+  absolute
+}: PageMetadataOptions): Metadata {
+  const canonical = `${SITE_URL}${localizeHref(path, locale)}`
+  const meta = LOCALE_META[locale]
   return {
     title: absolute ? { absolute: title } : title,
-    description: desc,
+    description,
     alternates: {
-      canonical: canon,
-      languages: {
-        zh: `${SITE_URL}/${zhPath}`,
-        en: `${SITE_URL}/en/${zhPath}`,
-        'x-default': `${SITE_URL}/en/${zhPath}`
-      }
+      canonical,
+      languages: buildLanguageAlternates(path)
     },
     openGraph: {
-      title: absolute ? title : `${title} | ${suffix}`,
-      description: desc,
-      url: canon,
-      siteName,
-      locale: isEn ? SITE_LOCALE_ALT : SITE_LOCALE
+      title,
+      description,
+      url: canonical,
+      locale: meta.ogLocale
     }
   }
+}
+
+/** 按语言与页面键统一生成元数据，避免在 30 个路由文件里重复拼接 title/description */
+export function localizedPageMetadata(locale: Locale, key: PageMetaKey): Metadata {
+  const dict = getDictionary(locale)
+  if (key === 'home') {
+    return pageMetadata({
+      path: PAGE_PATHS.home,
+      locale,
+      title: dict.site.fullTitle,
+      description: dict.site.description,
+      absolute: true
+    })
+  }
+  const entry = dict.meta[key]
+  return pageMetadata({
+    path: PAGE_PATHS[key],
+    locale,
+    title: entry.title,
+    description: entry.description
+  })
 }

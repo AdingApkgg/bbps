@@ -1,12 +1,8 @@
 import type { Metadata } from 'next'
 import { ServerStats } from '@/components/server-stats'
-import { pageMetadata } from '@/lib/seo'
+import { localizedPageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = pageMetadata({
-  path: 'stats/',
-  title: '在线玩家',
-  description: '查看蚕豆私服实时在线人数和服务器状态'
-})
+export const metadata: Metadata = localizedPageMetadata('zh', 'stats')
 
 export default function StatsPage() {
   return (

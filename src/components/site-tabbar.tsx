@@ -7,6 +7,10 @@ import { getDictionary } from '@/lib/i18n'
 import { getNavItems } from '@/lib/nav-items'
 import { cn } from '@/lib/utils'
 
+function normalizePath(path: string): string {
+  return path.endsWith('/') ? path : `${path}/`
+}
+
 /* 底部标签栏（Apple HIG 的 tab bar）
  *
  * 手机端 5 个主入口常驻底部；只在 <50rem 由 CSS 显示。
@@ -15,11 +19,11 @@ export function SiteTabBar() {
   const pathname = usePathname()
   const locale = useLocale()
   const dict = getDictionary(locale)
-  const prefix = locale === 'en' ? '/en' : ''
-  const items = getNavItems(prefix, dict)
+  const items = getNavItems(locale, dict)
   const primary = items.slice(0, 5)
 
-  const isActive = (href: string) => pathname === href || pathname === `${href}/`
+  const current = pathname ? normalizePath(pathname) : ''
+  const isActive = (href: string) => current === normalizePath(href)
 
   return (
     <nav

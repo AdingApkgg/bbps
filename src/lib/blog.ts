@@ -85,30 +85,45 @@ export function sortPosts(posts: BlogPost[], key: BlogSortKey): BlogPost[] {
  */
 const RETRY_DELAYS_MS = [1000, 2000, 4000, 8000, 15000]
 
+/**
+ * 构建期同进程缓存：11 语静态导出会并发渲染 11 次博客页，共用同一份拉取结果，
+ * 避免对 blog.30hb.cn 发起 11 倍请求；若失败则清除缓存。
+ */
+const postsCache = new Map<string, Promise<BlogPost[]>>()
+
 /** 拉取文章列表，已裁成列表页要用的字段 */
-export async function fetchBlogPosts(options?: {
-  perPage?: number
-  page?: number
-}): Promise<BlogPost[]> {
+export function fetchBlogPosts(options?: { perPage?: number; page?: number }): Promise<BlogPost[]> {
   const perPage = options?.perPage ?? 20
   const page = options?.page ?? 1
-  const url = `${WP_API}/posts?per_page=${perPage}&page=${page}&_embed`
+  const key = `${perPage}:${page}`
+  const existing = postsCache.get(key)
+  if (existing) return existing
 
-  /* 静态导出没有 ISR，revalidate 在这里不会触发；内容更新靠重新部署 */
-  const res = await fetchWithBackoff(
-    url,
-    { headers: { 'Content-Type': 'application/json' } },
-    RETRY_DELAYS_MS
-  )
+  const promise = (async () => {
+    const url = `${WP_API}/posts?per_page=${perPage}&page=${page}&_embed`
 
-  /* 有状态码就是对方已答复，不再重试；只有 404（站点未配 WP）当空列表 */
-  if (!res.ok) {
-    if (res.status === 404) return []
-    throw new Error(`WordPress API error: ${res.status}`)
-  }
+    /* 静态导出没有 ISR，revalidate 在这里不会触发；内容更新靠重新部署 */
+    const res = await fetchWithBackoff(
+      url,
+      { headers: { 'Content-Type': 'application/json' } },
+      RETRY_DELAYS_MS
+    )
 
-  const data = await res.json()
-  return Array.isArray(data) ? data.map(mapWpPost) : []
+    /* 有状态码就是对方已答复，不再重试；只有 404（站点未配 WP）当空列表 */
+    if (!res.ok) {
+      if (res.status === 404) return []
+      throw new Error(`WordPress API error: ${res.status}`)
+    }
+
+    const data = await res.json()
+    return Array.isArray(data) ? data.map(mapWpPost) : []
+  })().catch((err) => {
+    postsCache.delete(key)
+    throw err
+  })
+
+  postsCache.set(key, promise)
+  return promise
 }
 
 /* ---------- 工具 ---------- */

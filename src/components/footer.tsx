@@ -1,15 +1,15 @@
 'use client'
 
-import Link from 'next/link'
 import { Eye, FileText, Users } from 'lucide-react'
+import Link from 'next/link'
 import { useLocale } from '@/contexts/locale-context'
-import { getDictionary } from '@/lib/i18n'
 import { useVisitorStats } from '@/hooks/use-visitor-stats'
+import { getDictionary, getIntlLocale, localizeHref } from '@/lib/i18n'
 
 export function Footer() {
   const locale = useLocale()
   const dict = getDictionary(locale)
-  const prefix = locale === 'en' ? '/en' : ''
+  const intlLocale = getIntlLocale(locale)
   const { sitePv, siteUv, pagePv } = useVisitorStats()
 
   const linkClass =
@@ -23,19 +23,19 @@ export function Footer() {
             <span className="inline-flex items-center gap-1">
               <Eye className="h-3.5 w-3.5" />
               <span className="font-medium tabular-nums text-(--hig-color-label)">
-                {sitePv !== null ? sitePv.toLocaleString() : '-'}
+                {sitePv !== null ? sitePv.toLocaleString(intlLocale) : '-'}
               </span>
             </span>
             <span className="inline-flex items-center gap-1">
               <Users className="h-3.5 w-3.5" />
               <span className="font-medium tabular-nums text-(--hig-color-label)">
-                {siteUv !== null ? siteUv.toLocaleString() : '-'}
+                {siteUv !== null ? siteUv.toLocaleString(intlLocale) : '-'}
               </span>
             </span>
             <span className="inline-flex items-center gap-1">
               <FileText className="h-3.5 w-3.5" />
               <span className="font-medium tabular-nums text-(--hig-color-label)">
-                {pagePv !== null ? pagePv.toLocaleString() : '-'}
+                {pagePv !== null ? pagePv.toLocaleString(intlLocale) : '-'}
               </span>
             </span>
           </div>
@@ -52,10 +52,10 @@ export function Footer() {
             </a>
           </p>
           <div className="mt-3 flex items-center justify-center gap-4">
-            <Link href={`${prefix}/privacy-policy`} className={linkClass}>
+            <Link href={localizeHref('/privacy-policy', locale)} className={linkClass}>
               {dict.nav.privacyPolicy}
             </Link>
-            <Link href={`${prefix}/server-rules`} className={linkClass}>
+            <Link href={localizeHref('/server-rules', locale)} className={linkClass}>
               {dict.nav.serverRules}
             </Link>
           </div>

@@ -1,12 +1,8 @@
 import type { Metadata } from 'next'
 import { MusicPage } from '@/components/music-page'
-import { pageMetadata } from '@/lib/seo'
+import { localizedPageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = pageMetadata({
-  path: 'music/',
-  title: '音乐',
-  description: '在线音乐播放器'
-})
+export const metadata: Metadata = localizedPageMetadata('zh', 'music')
 
 export default function MusicRoute() {
   return (

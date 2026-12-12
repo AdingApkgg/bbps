@@ -81,5 +81,5 @@ const ENTITY_PARAM_LABELS: Record<string, { zh: string; en: string }> = {
 export function entityParamLabel(paramName: string, locale: string): string | null {
   const hit = ENTITY_PARAM_LABELS[paramName.toLowerCase()]
   if (!hit) return null
-  return locale === 'en' ? hit.en : hit.zh
+  return locale === 'zh' || locale === 'zht' ? hit.zh : hit.en
 }

@@ -5,11 +5,11 @@ import Image from 'next/image'
 import { ExternalLink } from 'lucide-react'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { sortPosts, BLOG_SORT_KEYS, type BlogPost, type BlogSortKey } from '@/lib/blog'
-import type { Dict } from '@/lib/i18n'
+import { getIntlLocale, type Dict, type Locale } from '@/lib/i18n'
 
-function formatDate(iso: string, locale: string): string {
+function formatDate(iso: string, locale: Locale): string {
   const d = new Date(iso)
-  return d.toLocaleDateString(locale === 'en' ? 'en-US' : 'zh-CN', {
+  return d.toLocaleDateString(getIntlLocale(locale), {
     year: 'numeric',
     month: 'short',
     day: 'numeric'
@@ -24,7 +24,7 @@ const SORT_LABEL_KEY: Record<BlogSortKey, 'sortByDate' | 'sortByModified'> = {
 interface BlogListProps {
   posts: BlogPost[]
   dict: Dict['blog']
-  locale: 'zh' | 'en'
+  locale: Locale
 }
 
 export function BlogList({ posts, dict, locale }: BlogListProps) {

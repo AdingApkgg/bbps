@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react'
 import { Check, Copy, Search, X } from 'lucide-react'
 import { useLocale } from '@/contexts/locale-context'
-import { getDictionary } from '@/lib/i18n'
+import { getDictionary, isChineseLocale } from '@/lib/i18n'
 import { categories, commands, type Command } from '@/lib/commands-data'
 import { optionLabel, searchEntries, type CommandGroup } from '@/lib/command-groups'
 import { fillTemplate, isRunnable, isTemplateReady, parseTemplate } from '@/lib/command-template'
@@ -80,7 +80,10 @@ function CommandItem({
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="min-w-0 flex-1">
           <p className="text-body-02 font-medium">{label}</p>
-          <code className="mt-0.5 block break-all font-mono text-label text-(--hig-color-label-secondary)">
+          <code
+            dir="ltr"
+            className="mt-0.5 block break-all font-mono text-label text-(--hig-color-label-secondary)"
+          >
             {isColorSnippet ? <PlayerName name={cmd.command} /> : final}
           </code>
         </div>
@@ -121,7 +124,7 @@ function CommandItem({
               return (
                 <label key={a.index} className="flex items-center gap-2">
                   <span className="text-label text-(--hig-color-label-secondary)">
-                    {locale === 'en' ? a.labelEn : a.labelZh}
+                    {isChineseLocale(locale) ? a.labelZh : a.labelEn}
                   </span>
                   <Input
                     inputMode="numeric"
@@ -150,7 +153,7 @@ function CommandItem({
             <label key={p.value} className="flex items-center gap-2">
               <span className="text-label text-(--hig-color-label-secondary)">
                 {p.value}
-                {p.optional && <span className="ml-0.5 opacity-60">({t.optional})</span>}
+                {p.optional && <span className="ms-1 opacity-60">({t.optional})</span>}
               </span>
               <Input
                 value={values[p.value] ?? ''}
@@ -227,11 +230,14 @@ function GroupItem({
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
             <p className="text-body-02 font-medium">
-              {locale === 'en' ? group.labelEn : group.labelZh}
+              {isChineseLocale(locale) ? group.labelZh : group.labelEn}
             </p>
             <Badge variant="secondary">{t.groupCount.replace('{n}', String(options.length))}</Badge>
           </div>
-          <code className="mt-0.5 block break-all font-mono text-label text-(--hig-color-label-secondary)">
+          <code
+            dir="ltr"
+            className="mt-0.5 block break-all font-mono text-label text-(--hig-color-label-secondary)"
+          >
             {final}
           </code>
         </div>
@@ -263,7 +269,7 @@ function GroupItem({
           className="w-full min-w-[10rem] max-w-[16rem] sm:flex-1"
           value={current.id}
           onChange={handleSelect}
-          ariaLabel={locale === 'en' ? group.labelEn : group.labelZh}
+          ariaLabel={isChineseLocale(locale) ? group.labelZh : group.labelEn}
           searchPlaceholder={t.pickerSearch}
           emptyText={t.noResults}
           options={options.map((o) => ({
@@ -279,7 +285,7 @@ function GroupItem({
             return (
               <label key={a.index} className="flex items-center gap-2">
                 <span className="text-label text-(--hig-color-label-secondary)">
-                  {locale === 'en' ? a.labelEn : a.labelZh}
+                  {isChineseLocale(locale) ? a.labelZh : a.labelEn}
                 </span>
                 <Input
                   inputMode="numeric"
@@ -335,12 +341,12 @@ export function CommandBrowser({
     <div className="space-y-4">
       {/* 搜索 —— 1042 条指令的主要入口 */}
       <div className="relative">
-        <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-(--hig-color-label-secondary)" />
+        <Search className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-(--hig-color-label-secondary)" />
         <Input
           value={query}
           onChange={(e) => reset(() => setQuery(e.target.value))}
           placeholder={t.searchPlaceholder.replace('{count}', String(commands.length))}
-          className="pl-8 pr-8"
+          className="ps-8 pe-8"
           aria-label={t.searchPlaceholder.replace('{count}', String(commands.length))}
         />
         {query && (
@@ -348,7 +354,7 @@ export function CommandBrowser({
             type="button"
             onClick={() => reset(() => setQuery(''))}
             aria-label={t.clearSearch}
-            className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-(--hig-color-label-secondary) hover:text-(--hig-color-label)"
+            className="absolute end-2 top-1/2 -translate-y-1/2 p-1 text-(--hig-color-label-secondary) hover:text-(--hig-color-label)"
           >
             <X className="h-4 w-4" />
           </button>
@@ -381,7 +387,7 @@ export function CommandBrowser({
                 : 'border-(--hig-color-separator-emphasis) hover:bg-(--hig-color-fill-hover)'
             )}
           >
-            {locale === 'en' ? c.nameEn : c.nameZh}
+            {isChineseLocale(locale) ? c.nameZh : c.nameEn}
           </button>
         ))}
       </div>

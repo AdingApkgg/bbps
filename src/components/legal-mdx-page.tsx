@@ -2,7 +2,6 @@ import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import Link from 'next/link'
 import { compileMDX } from 'next-mdx-remote/rsc'
-import type { Locale } from '@/lib/i18n'
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -11,13 +10,13 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator
 } from '@/components/ui/breadcrumb'
+import { getDictionary, type Locale, localizeHref } from '@/lib/i18n'
 
 const LEGAL_DIR = join(process.cwd(), 'src/content/legal')
 
-const LEGAL_KEY_TO_FILE: Record<'privacy' | 'serverRules' | 'donate', string> = {
+const LEGAL_KEY_TO_FILE: Record<'privacy' | 'serverRules', string> = {
   privacy: 'privacy',
-  serverRules: 'server-rules',
-  donate: 'donate'
+  serverRules: 'server-rules'
 }
 
 interface Frontmatter {
@@ -27,7 +26,7 @@ interface Frontmatter {
 
 interface LegalMdxPageProps {
   locale: Locale
-  legalKey: 'privacy' | 'serverRules' | 'donate'
+  legalKey: 'privacy' | 'serverRules'
 }
 
 const mdxComponents = {
@@ -41,7 +40,7 @@ const mdxComponents = {
     <p className="mt-3 leading-relaxed text-(--hig-color-label-secondary)" {...props} />
   ),
   ul: (props: React.HTMLAttributes<HTMLUListElement>) => (
-    <ul className="mt-3 list-disc space-y-1 pl-6 text-(--hig-color-label-secondary)" {...props} />
+    <ul className="mt-3 list-disc space-y-1 ps-6 text-(--hig-color-label-secondary)" {...props} />
   ),
   li: (props: React.HTMLAttributes<HTMLLIElement>) => <li className="leading-relaxed" {...props} />,
   a: (props: React.AnchorHTMLAttributes<HTMLAnchorElement>) => (
@@ -54,11 +53,23 @@ const mdxComponents = {
   )
 }
 
+async function readLegalMdx(
+  fileBase: string,
+  locale: Locale
+): Promise<{ source: string; isFallback: boolean }> {
+  const exactPath = join(LEGAL_DIR, `${fileBase}-${locale}.mdx`)
+  try {
+    return { source: await readFile(exactPath, 'utf-8'), isFallback: false }
+  } catch {
+    const fallbackPath = join(LEGAL_DIR, `${fileBase}-en.mdx`)
+    return { source: await readFile(fallbackPath, 'utf-8'), isFallback: locale !== 'en' }
+  }
+}
+
 export async function LegalMdxPage({ locale, legalKey }: LegalMdxPageProps) {
+  const dict = getDictionary(locale)
   const fileBase = LEGAL_KEY_TO_FILE[legalKey]
-  const filename = `${fileBase}-${locale}.mdx`
-  const filePath = join(LEGAL_DIR, filename)
-  const source = await readFile(filePath, 'utf-8')
+  const { source, isFallback } = await readLegalMdx(fileBase, locale)
 
   const { content, frontmatter } = await compileMDX<Frontmatter>({
     source,
@@ -66,8 +77,11 @@ export async function LegalMdxPage({ locale, legalKey }: LegalMdxPageProps) {
     components: mdxComponents
   })
 
-  const lastUpdatedLabel = locale === 'zh' ? '最后更新：' : 'Last updated: '
-  const homeLabel = locale === 'zh' ? '首页' : 'Home'
+  const pageTitle = isFallback
+    ? legalKey === 'privacy'
+      ? dict.meta.privacyPolicy.title
+      : dict.meta.serverRules.title
+    : frontmatter.title
 
   return (
     <div className="container-page max-w-3xl py-16 md:py-24">
@@ -75,21 +89,39 @@ export async function LegalMdxPage({ locale, legalKey }: LegalMdxPageProps) {
         <BreadcrumbList>
           <BreadcrumbItem>
             <BreadcrumbLink asChild>
-              <Link href={locale === 'en' ? '/en' : '/'}>{homeLabel}</Link>
+              <Link href={localizeHref('/', locale)}>{dict.site.breadcrumbHome}</Link>
             </BreadcrumbLink>
           </BreadcrumbItem>
           <BreadcrumbSeparator />
           <BreadcrumbItem>
-            <BreadcrumbPage>{frontmatter.title}</BreadcrumbPage>
+            <BreadcrumbPage>{pageTitle}</BreadcrumbPage>
           </BreadcrumbItem>
         </BreadcrumbList>
       </Breadcrumb>
 
-      <h1 className="mt-8 text-headline-md font-normal">{frontmatter.title}</h1>
-      <div className="mt-10">{content}</div>
+      <h1 className="mt-8 text-headline-md font-normal">{pageTitle}</h1>
+
+      {isFallback && dict.site.legalFallbackNotice ? (
+        <p
+          role="note"
+          className="mt-6 rounded-sm bg-(--hig-color-fill-secondary) px-4 py-3 text-body-02 text-(--hig-color-label-secondary)"
+        >
+          {dict.site.legalFallbackNotice}
+        </p>
+      ) : null}
+
+      {/* 缺译回退到英文正文时显式声明 lang="en" dir="ltr"，防止 RTL 页面下英文倒排 */}
+      <div
+        className="mt-10"
+        lang={isFallback ? 'en' : undefined}
+        dir={isFallback ? 'ltr' : undefined}
+      >
+        {content}
+      </div>
+
       <p className="mt-10 text-body-02 text-(--hig-color-label-secondary)">
-        {lastUpdatedLabel}
-        {frontmatter.lastUpdated}
+        {dict.site.legalLastUpdated}
+        <span dir="ltr">{frontmatter.lastUpdated}</span>
       </p>
     </div>
   )

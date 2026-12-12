@@ -1,11 +1,9 @@
 'use client'
 
-import Link from 'next/link'
+import { Check, Globe, Heart } from 'lucide-react'
 import Image from 'next/image'
-import { Globe, Heart, Languages } from 'lucide-react'
-import { useLocale, useLocalePref } from '@/contexts/locale-context'
-import { getDictionary } from '@/lib/i18n'
-import { getDonateItem } from '@/lib/nav-items'
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { SiteDrawer } from '@/components/site-drawer'
 import { ThemeToggle } from '@/components/theme-toggle'
 import { Button } from '@/components/ui/button'
@@ -15,20 +13,23 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu'
+import { rememberLocale, useLocale } from '@/contexts/locale-context'
+import { getDictionary, LOCALES, LOCALE_META, localizeHref } from '@/lib/i18n'
+import { getDonateItem } from '@/lib/nav-items'
 import { cn } from '@/lib/utils'
 
 export function Navbar() {
   const locale = useLocale()
-  const { pref, setPref } = useLocalePref()
+  const pathname = usePathname()
   const dict = getDictionary(locale)
-  const donate = getDonateItem(locale === 'en' ? '/en' : '', dict)
+  const donate = getDonateItem(locale, dict)
 
   return (
     <header className="sticky top-0 z-(--hig-layer-header) h-14 w-full border-b border-(--hig-glass-edge)">
-      {/* 导航在左侧栏（[data-rail]），顶栏只留 logo、语言开关和窄屏菜单 */}
+      {/* 导航在侧栏（[data-rail]），顶栏只留 logo、捐赠、主题、语言和窄屏菜单 */}
       <div className="container-page flex h-full items-center">
         {/* Logo */}
-        <Link href={locale === 'en' ? '/en' : '/'} className="flex items-center gap-2">
+        <Link href={localizeHref('/', locale)} className="flex items-center gap-2">
           {/* 28px 固定，档位落在 imageSizes 的 112 上；retina 也不该拉更大的图 */}
           <Image
             src="/assets/images/logo/logo.avif"
@@ -41,8 +42,8 @@ export function Navbar() {
           <span className="font-medium text-title-sm">{dict.site.name}</span>
         </Link>
 
-        {/* Right side actions */}
-        <div className="ml-auto flex items-center gap-1">
+        {/* End side actions */}
+        <div className="ms-auto flex items-center gap-1">
           {/* 捐赠：唯一常驻的彩色入口，实心爱心 + error 色，光靠颜色就跳到眼里 */}
           <Link
             href={donate.href}
@@ -59,29 +60,46 @@ export function Navbar() {
           {/* 主题：和语言同属显示偏好，排在捐赠后面，不跟功能入口争位置 */}
           <ThemeToggle />
 
-          {/* Language switcher */}
+          {/* 11 语语言切换菜单：采用原生 <a> 整页导航，确保跨 LTR/RTL 时 <html dir> 与组件完全干净 */}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="icon">
+              <Button variant="ghost" size="icon" aria-label={dict.site.languageSwitch}>
                 <Globe className="h-[1.2rem] w-[1.2rem]" />
-                <span className="sr-only">Switch language</span>
+                <span className="sr-only">{dict.site.languageSwitch}</span>
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
-              <DropdownMenuItem
-                onClick={() => setPref('zh')}
-                className={cn(pref === 'zh' && 'font-medium text-(--hig-color-link)')}
-              >
-                <Languages className="mr-2 h-4 w-4" />
-                中文
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                onClick={() => setPref('en')}
-                className={cn(pref === 'en' && 'font-medium text-(--hig-color-link)')}
-              >
-                <Languages className="mr-2 h-4 w-4" />
-                English
-              </DropdownMenuItem>
+            <DropdownMenuContent
+              align="end"
+              className="max-h-[min(80vh,34rem)] min-w-48 overflow-y-auto"
+            >
+              {LOCALES.map((code) => {
+                const meta = LOCALE_META[code]
+                const active = code === locale
+                return (
+                  <DropdownMenuItem key={code} asChild>
+                    <a
+                      href={localizeHref(pathname ?? '/', code)}
+                      hrefLang={meta.hreflang}
+                      lang={meta.htmlLang}
+                      dir={meta.dir}
+                      aria-current={active ? 'true' : undefined}
+                      onClick={() => rememberLocale(code)}
+                      className={cn(
+                        'flex w-full items-center justify-between gap-3',
+                        active && 'font-medium text-(--hig-color-link)'
+                      )}
+                    >
+                      <span>{meta.nativeName}</span>
+                      {active ? (
+                        <Check
+                          className="size-4 shrink-0 text-(--hig-color-link)"
+                          aria-hidden="true"
+                        />
+                      ) : null}
+                    </a>
+                  </DropdownMenuItem>
+                )
+              })}
             </DropdownMenuContent>
           </DropdownMenu>
 

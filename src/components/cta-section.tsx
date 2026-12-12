@@ -11,7 +11,7 @@ import {
   BarChart3
 } from 'lucide-react'
 import { useLocale } from '@/contexts/locale-context'
-import { getDictionary } from '@/lib/i18n'
+import { getDictionary, localizeHref } from '@/lib/i18n'
 import { FadeIn } from '@/components/motion'
 
 interface FeatureItem {
@@ -31,28 +31,23 @@ interface FeatureItem {
 export function CtaSection() {
   const locale = useLocale()
   const dict = getDictionary(locale)
-  const prefix = locale === 'en' ? '/en' : ''
-
   const features: FeatureItem[] = [
     {
       icon: <Terminal className="h-5 w-5" />,
       title: dict.nav.commands,
       description: dict.cta.description,
-      href: `${prefix}/commands`
+      href: localizeHref('/commands', locale)
     },
     {
       icon: <Map className="h-5 w-5" />,
       title: dict.nav.maps,
       description: dict.cta.editorDescription,
-      href: `${prefix}/maps`
+      href: localizeHref('/maps', locale)
     },
     {
       icon: <HardDrive className="h-5 w-5" />,
       title: dict.nav.drive,
-      description:
-        locale === 'zh'
-          ? '访问网盘获取更多资源和工具'
-          : 'Access the drive for more resources and tools',
+      description: dict.cta.driveDesc,
       href: 'https://drive.saop.cc/%E7%99%BD%E9%B9%85%E7%BD%91%E7%9B%98',
       external: true
     },
@@ -60,25 +55,19 @@ export function CtaSection() {
       icon: <Trophy className="h-5 w-5" />,
       title: dict.nav.rank,
       description: dict.rank?.subtitle ?? '',
-      href: `${prefix}/rank`
+      href: localizeHref('/rank', locale)
     },
     {
       icon: <BarChart3 className="h-5 w-5" />,
       title: dict.nav.stats,
-      description:
-        locale === 'zh'
-          ? '查看服务器实时在线玩家和统计数据'
-          : 'View real-time online players and server statistics',
-      href: `${prefix}/stats`
+      description: dict.cta.statsDesc,
+      href: localizeHref('/stats', locale)
     },
     {
       icon: <MessageSquare className="h-5 w-5" />,
       title: dict.nav.comments,
-      description:
-        locale === 'zh'
-          ? '加入社区讨论，分享你的游戏体验'
-          : 'Join the community discussion and share your experience',
-      href: `${prefix}/comments`
+      description: dict.cta.commentsDesc,
+      href: localizeHref('/comments', locale)
     }
   ]
 
@@ -106,7 +95,7 @@ export function CtaSection() {
                     {feature.description}
                   </span>
                 </span>
-                <ChevronRight className="h-4 w-4 shrink-0 text-(--hig-color-label-secondary)" />
+                <ChevronRight className="h-4 w-4 shrink-0 text-(--hig-color-label-secondary) rtl:-scale-x-100" />
               </>
             )
 

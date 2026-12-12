@@ -5,11 +5,7 @@ import '@/app/globals.css'
 
 /**
  * 全局 404。多根 layout 下没有「根 not-found」可以兜住未匹配的 URL ——
- * Next 会退到内置的英文骨架（无 <html lang>、无外壳、无样式），
- * 所以这里显式提供一版，导出到 `out/404.html`，由 `public/_redirects` 接住。
- *
- * 它必须自带 <html>/<body>（不能复用 layout），因此只保留最小外壳，
- * 不复刻导航栏 —— 用户此刻已经走丢了，先给出口比给菜单重要。
+ * 这里显式提供一版，导出到 out/404.html，由 public/_redirects 接住。
  */
 export const metadata: Metadata = {
   title: '页面不存在',
@@ -18,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function GlobalNotFound() {
   return (
-    <SiteHtml lang="zh-Hans">
+    <SiteHtml locale="zh">
       <main
         id="main"
         className="mx-auto flex min-h-svh max-w-(--hig-container-narrow) flex-col items-center justify-center gap-4 px-6 text-center"

@@ -12,7 +12,7 @@ import {
   X
 } from 'lucide-react'
 import { useLocale } from '@/contexts/locale-context'
-import { getDictionary } from '@/lib/i18n'
+import { getDictionary, isChineseLocale } from '@/lib/i18n'
 import {
   COMMANDS_BY_GROUP,
   LAYOUT_OPTIONS,
@@ -74,17 +74,19 @@ function CatalogItem({
   return (
     <ul
       className={cn(
-        'ml-4 border-l pl-3',
+        'ms-4 border-s ps-3',
         item.danger === 'destructive' && 'border-(--hig-color-error)',
         item.danger === 'warn' && 'border-(--hig-color-warning)',
         !item.danger && 'border-transparent'
       )}
     >
-      <li className="py-3 pr-2">
+      <li className="py-3 pe-2">
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
-              <code className="break-all font-mono text-body-02 font-medium">{item.syntax}</code>
+              <code dir="ltr" className="break-all font-mono text-body-02 font-medium">
+                {item.syntax}
+              </code>
               {item.danger === 'destructive' && (
                 <Badge variant="destructive" className="gap-1">
                   <ShieldAlert className="h-3 w-3" />
@@ -109,7 +111,7 @@ function CatalogItem({
               <p className="mt-1 flex flex-wrap items-center gap-1 text-label text-(--hig-color-label-secondary)">
                 <span>{t.aliases}</span>
                 {item.aliases.map((a) => (
-                  <code key={a} className="bg-(--hig-color-fill-subtle) px-1 font-mono">
+                  <code key={a} dir="ltr" className="bg-(--hig-color-fill-subtle) px-1 font-mono">
                     {a}
                   </code>
                 ))}
@@ -126,7 +128,7 @@ function CatalogItem({
               (required.length > 0 && !formOpen ? (
                 // 有必填参数时先展开表单，而不是直接发一条缺参数的指令
                 <Button size="sm" onClick={() => setFormOpen(true)}>
-                  <SlidersHorizontal className="mr-1 h-3.5 w-3.5" />
+                  <SlidersHorizontal className="me-1 h-3.5 w-3.5" />
                   {t.fillParams.replace('{n}', String(required.length))}
                 </Button>
               ) : (
@@ -168,12 +170,12 @@ function CatalogItem({
 
         {/* 带参数的指令：展开小表单，而不是直接发一条缺参数的指令 */}
         {params.length > 0 && formOpen && !item.inGameOnly && !item.advancedOnly && (
-          <div className="mt-2 ml-2 space-y-2 border-l border-(--hig-color-separator-variant) pl-3">
+          <div className="mt-2 ms-2 space-y-2 border-s border-(--hig-color-separator-variant) ps-3">
             {params.map((p) => {
               const hint = paramHint(p.value, locale)
               const label2 = (o: { value: string; labelZh: string; labelEn: string }) => ({
                 value: o.value,
-                label: locale === 'en' ? o.labelEn : o.labelZh
+                label: isChineseLocale(locale) ? o.labelZh : o.labelEn
               })
               // 取值来源优先级：条目自带的 paramOptions（带中文标签）→
               // 参数名本身是枚举（如 island|warship）→ layout 类 →
@@ -202,7 +204,7 @@ function CatalogItem({
                 <div key={p.value} className="flex flex-wrap items-center gap-2">
                   <span className="w-20 shrink-0 text-label text-(--hig-color-label-secondary)">
                     {label}
-                    {p.optional && <span className="ml-0.5 opacity-60">({t.optional})</span>}
+                    {p.optional && <span className="ms-1 opacity-60">({t.optional})</span>}
                   </span>
                   {options ? (
                     <SearchableSelect
@@ -230,7 +232,10 @@ function CatalogItem({
                 </div>
               )
             })}
-            <code className="block break-all bg-(--hig-color-fill-subtle) px-2 py-1 font-mono text-label">
+            <code
+              dir="ltr"
+              className="block break-all bg-(--hig-color-fill-subtle) px-2 py-1 font-mono text-label"
+            >
               {final}
             </code>
           </div>
@@ -266,12 +271,12 @@ export function CommandCatalog({
        *  顶栏高度由 hig.css 钉在 --hig-size-lg（44px），这里跟着走 */}
       <div className="sticky top-(--hig-size-lg) z-10 -mx-1 bg-(--hig-glass-material-bar) bg-[image:var(--hig-glass-refraction-01)] backdrop-blur-(--hig-glass-blur-sm) backdrop-saturate-(--hig-glass-saturate) px-1 py-1">
         <div className="relative">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-(--hig-color-label-secondary)" />
+          <Search className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-(--hig-color-label-secondary)" />
           <Input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t.catalogSearch}
-            className="pl-8 pr-8"
+            className="ps-8 pe-8"
             aria-label={t.catalogSearch}
           />
           {query && (
@@ -279,7 +284,7 @@ export function CommandCatalog({
               type="button"
               onClick={() => setQuery('')}
               aria-label={t.clearSearch}
-              className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-(--hig-color-label-secondary) hover:text-(--hig-color-label)"
+              className="absolute end-2 top-1/2 -translate-y-1/2 p-1 text-(--hig-color-label-secondary) hover:text-(--hig-color-label)"
             >
               <X className="h-4 w-4" />
             </button>
@@ -302,18 +307,18 @@ export function CommandCatalog({
             <div key={meta.id} data-list-item>
               <button
                 type="button"
-                className="flex w-full cursor-pointer items-start justify-between gap-2 px-4 py-3 text-left select-none"
+                className="flex w-full cursor-pointer items-start justify-between gap-2 px-4 py-3 text-start select-none"
                 onClick={() => setOpen((o) => ({ ...o, [meta.id]: !expanded }))}
                 aria-expanded={expanded}
               >
                 <span className="min-w-0">
                   <span className="flex items-center gap-2 text-body-01 font-semibold">
-                    {locale === 'en' ? meta.labelEn : meta.labelZh}
+                    {isChineseLocale(locale) ? meta.labelZh : meta.labelEn}
                     <Badge variant="secondary">{visible.length}</Badge>
                   </span>
                   {(meta.noteZh || meta.noteEn) && (
                     <span className="mt-1 block text-label text-(--hig-color-label-secondary)">
-                      {locale === 'en' ? meta.noteEn : meta.noteZh}
+                      {isChineseLocale(locale) ? meta.noteZh : meta.noteEn}
                     </span>
                   )}
                 </span>

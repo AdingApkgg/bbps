@@ -1,19 +1,19 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { Skeleton } from '@/components/ui/skeleton'
 import { useLocale } from '@/contexts/locale-context'
 import { usePrefersDark } from '@/hooks/use-prefers-dark'
-import { getDictionary } from '@/lib/i18n'
-import { Skeleton } from '@/components/ui/skeleton'
+import { getDictionary, LOCALE_META, type Locale } from '@/lib/i18n'
 
-function ArtalkPanel({ lang }: { lang: string }) {
+function ArtalkPanel({ locale, pageTitle }: { locale: Locale; pageTitle: string }) {
   const containerRef = useRef<HTMLDivElement>(null)
   const artalkRef = useRef<ReturnType<typeof import('artalk').default.init> | null>(null)
   const [loaded, setLoaded] = useState(false)
   const isDark = usePrefersDark()
-  const artalkLocale = lang === 'en' ? 'en' : 'zh-CN'
+  const artalkLocale = LOCALE_META[locale].artalkLocale
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: 刻意只在挂载时跑一次，依赖取自闭包的初始值
+  // biome-ignore lint/correctness/useExhaustiveDependencies: 刻意只在挂载时跑一次，切换 locale 时靠 key 重建实例
   useEffect(() => {
     const el = containerRef.current
     if (!el) return
@@ -27,11 +27,10 @@ function ArtalkPanel({ lang }: { lang: string }) {
         server: 'https://artalk.saop.cc',
         site: '蚕豆私服',
         pageKey: '/comments/',
-        pageTitle: '评论',
+        pageTitle,
         locale: artalkLocale,
         darkMode: isDark,
-        // 服务端配置里带着 locale: 'zh-CN'，会盖掉英文站的 locale。
-        // 该项默认就是 false（本地配置优先），这里显式写死，避免后端改动或默认值变化导致英文站变中文。
+        // 服务端配置带着 locale: 'zh-CN'，显式 preferRemoteConf: false 防止覆盖前端多语言设置
         preferRemoteConf: false
       })
       artalkRef.current = instance
@@ -41,8 +40,7 @@ function ArtalkPanel({ lang }: { lang: string }) {
     })
     return () => {
       cancelled = true
-      // 必须 destroy：Artalk 会把弹层挂到 document.body 上，只清空 el 会让旧实例
-      // （连同它的旧语言和事件监听）残留，每切换一次语言就多泄漏一个
+      // 必须 destroy：Artalk 会把弹层挂到 document.body 上，只清空 el 会残留旧语言与监听
       artalkRef.current?.destroy()
       artalkRef.current = null
       el.innerHTML = ''
@@ -78,7 +76,7 @@ export function CommentsSection() {
     <section className="container-page max-w-4xl pt-8 pb-16 md:pt-12 md:pb-24">
       <h1 className="text-display-lg">{dict.comments.title}</h1>
       <div className="mt-6 rounded-sm bg-(--hig-glass-material-panel) bg-[image:var(--hig-glass-refraction-02)] backdrop-blur-(--hig-glass-blur-sm) backdrop-saturate-(--hig-glass-saturate) p-4 sm:p-6">
-        <ArtalkPanel key={locale} lang={locale} />
+        <ArtalkPanel key={locale} locale={locale} pageTitle={dict.comments.title} />
       </div>
     </section>
   )

@@ -6,7 +6,7 @@ import Link from 'next/link'
 import { m, AnimatePresence } from 'framer-motion'
 import { Download, ArrowRight, Play, X, Eye, Users } from 'lucide-react'
 import { useLocale } from '@/contexts/locale-context'
-import { getDictionary } from '@/lib/i18n'
+import { getDictionary, getIntlLocale, localizeHref } from '@/lib/i18n'
 import { Button } from '@/components/ui/button'
 import { useVisitorStats } from '@/hooks/use-visitor-stats'
 import { ASSETS } from '@/lib/assets'
@@ -53,7 +53,7 @@ function HeroPoster({ className, onPlay }: { className?: string; onPlay: () => v
 
 /* ── 视口居中的视频播放器遮罩 ── */
 
-function VideoOverlay({ onClose }: { onClose: () => void }) {
+function VideoOverlay({ onClose, closeLabel }: { onClose: () => void; closeLabel: string }) {
   /* 遮罩与播放器都是模态：进场用 decelerate、退场用 accelerate 且走长时长，
      不用 fast —— 它是整屏浮层，110ms 太快像抽搐 */
   const overlayMs = useMotionDuration(DURATION_REVEAL)
@@ -84,7 +84,8 @@ function VideoOverlay({ onClose }: { onClose: () => void }) {
       <button
         type="button"
         onClick={onClose}
-        className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center bg-(--hig-color-scrim)/60 text-(--hig-color-on-primary) transition-colors duration-fast-01 hover:bg-(--hig-color-scrim)"
+        aria-label={closeLabel}
+        className="absolute end-4 top-4 z-10 flex h-10 w-10 items-center justify-center bg-(--hig-color-scrim)/60 text-(--hig-color-on-primary) transition-colors duration-fast-01 hover:bg-(--hig-color-scrim)"
       >
         <X className="h-5 w-5" />
       </button>
@@ -120,8 +121,9 @@ export function HeroSection() {
   const revealMs = useMotionDuration(DURATION_REVEAL)
   const locale = useLocale()
   const dict = getDictionary(locale)
-  const downloadsHref = locale === 'en' ? '/en/downloads' : '/downloads'
-  const commandsHref = locale === 'en' ? '/en/commands' : '/commands'
+  const downloadsHref = localizeHref('/downloads', locale)
+  const commandsHref = localizeHref('/commands', locale)
+  const intlLocale = getIntlLocale(locale)
 
   const { sitePv, siteUv } = useVisitorStats()
   const [playing, setPlaying] = useState(false)
@@ -137,7 +139,7 @@ export function HeroSection() {
 
         <div className="container-page py-12 md:py-20 lg:py-24">
           <div className="grid items-center gap-10 md:grid-cols-2 md:gap-12">
-            <div>
+            <div className="min-w-0">
               <m.p
                 className="text-body-02 font-medium text-(--hig-color-label-secondary)"
                 initial={{ opacity: 0, y: 20 }}
@@ -166,44 +168,44 @@ export function HeroSection() {
               </m.p>
 
               <m.div
-                className="mt-6 flex flex-col gap-3 sm:flex-row"
+                className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: revealMs, ease: EASE_ENTRANCE, delay: 0.12 }}
               >
                 <Button size="lg" asChild>
                   <Link href={downloadsHref}>
-                    <Download className="mr-2 h-4 w-4" />
+                    <Download className="me-2 h-4 w-4" />
                     {dict.hero.download}
                   </Link>
                 </Button>
                 <Button variant="outline" size="lg" asChild>
                   <Link href={commandsHref}>
                     {dict.cta.viewCommands}
-                    <ArrowRight className="ml-2 h-4 w-4" />
+                    <ArrowRight className="ms-2 h-4 w-4 rtl:-scale-x-100" />
                   </Link>
                 </Button>
               </m.div>
 
               {/* 站点统计 */}
               <m.div
-                className="mt-6 flex items-center gap-6 text-body-02 text-(--hig-color-label-secondary)"
+                className="mt-6 flex flex-wrap items-center gap-6 text-body-02 text-(--hig-color-label-secondary)"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: revealMs, ease: EASE_ENTRANCE, delay: 0.16 }}
               >
                 <span className="inline-flex items-center gap-2">
                   <Eye className="h-3.5 w-3.5" />
-                  <span>{locale === 'zh' ? '访问' : 'Visits'}</span>
+                  <span>{dict.hero.visits}</span>
                   <span className="font-semibold tabular-nums text-(--hig-color-label)">
-                    {sitePv !== null ? sitePv.toLocaleString() : '-'}
+                    {sitePv !== null ? sitePv.toLocaleString(intlLocale) : '-'}
                   </span>
                 </span>
                 <span className="inline-flex items-center gap-2">
                   <Users className="h-3.5 w-3.5" />
-                  <span>{locale === 'zh' ? '访客' : 'Visitors'}</span>
+                  <span>{dict.hero.visitors}</span>
                   <span className="font-semibold tabular-nums text-(--hig-color-label)">
-                    {siteUv !== null ? siteUv.toLocaleString() : '-'}
+                    {siteUv !== null ? siteUv.toLocaleString(intlLocale) : '-'}
                   </span>
                 </span>
               </m.div>
@@ -222,7 +224,9 @@ export function HeroSection() {
       </section>
 
       {/* 全屏播放器遮罩 */}
-      <AnimatePresence>{playing && <VideoOverlay onClose={closePlayer} />}</AnimatePresence>
+      <AnimatePresence>
+        {playing && <VideoOverlay onClose={closePlayer} closeLabel={dict.site.close} />}
+      </AnimatePresence>
     </>
   )
 }

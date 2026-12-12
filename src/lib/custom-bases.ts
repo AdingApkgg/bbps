@@ -1,7 +1,7 @@
 /** 自制基地的展示辅助 */
 
 import { LAYOUT_OPTIONS } from '@/lib/layouts'
-import type { Locale } from '@/lib/i18n'
+import { isChineseLocale, type Locale } from '@/lib/i18n'
 
 /**
  * 关卡类型 → 显示名。
@@ -41,5 +41,7 @@ export function baseLevelLabel(
   uncategorized: string
 ): string {
   if (!level) return uncategorized
-  return LEVEL_NAMES.get(normalizeBaseLevel(level))?.[locale] ?? level
+  const hit = LEVEL_NAMES.get(normalizeBaseLevel(level))
+  if (!hit) return level
+  return isChineseLocale(locale) ? hit.zh : hit.en
 }

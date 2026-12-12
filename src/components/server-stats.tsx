@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { Users, Trophy, Video, Server } from 'lucide-react'
 import { useLocale } from '@/contexts/locale-context'
-import { getDictionary } from '@/lib/i18n'
+import { getDictionary, getIntlLocale } from '@/lib/i18n'
 import { useServerStats } from '@/hooks/use-server-stats'
 import { Badge } from '@/components/ui/badge'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -38,10 +38,11 @@ export function ServerStats() {
   const { serverVersion, onlinePlayers, totalPlayers, totalReplays, players, loading, error } =
     useServerStats()
 
+  const intlLocale = getIntlLocale(locale)
   const metrics = [
     {
       icon: <Server className="h-3.5 w-3.5" />,
-      label: locale === 'zh' ? '服务器版本' : 'Server Version',
+      label: dict.stats.serverVersion,
       value: serverVersion || '-',
       raw: true
     },
@@ -67,7 +68,7 @@ export function ServerStats() {
       <FadeIn eager>
         <h1 className="text-display-lg">{dict.stats.onlinePlayers}</h1>
         <p className="mt-1 text-headline-sm text-(--hig-color-label-secondary)">
-          {locale === 'zh' ? '服务器实时状态' : 'Live server status'}
+          {dict.stats.liveStatus}
         </p>
       </FadeIn>
 
@@ -89,7 +90,7 @@ export function ServerStats() {
                 ) : 'raw' in m && m.raw ? (
                   String(m.value)
                 ) : (
-                  Number(m.value).toLocaleString()
+                  Number(m.value).toLocaleString(intlLocale)
                 )}
               </dd>
             </div>
@@ -113,7 +114,7 @@ export function ServerStats() {
                 <div key={i} className="flex items-center gap-3">
                   <Skeleton className="h-6 w-6 rounded-full" />
                   <Skeleton className="h-4 w-32" />
-                  <Skeleton className="ml-auto h-4 w-16" />
+                  <Skeleton className="ms-auto h-4 w-16" />
                 </div>
               ))}
             </div>
@@ -142,7 +143,7 @@ export function ServerStats() {
                     <button
                       type="button"
                       onClick={() => setTarget({ id: player.id, name: player.name })}
-                      className="flex w-full items-center gap-3 px-4 py-2 text-left transition-colors duration-fast-02 hover:bg-(--hig-color-fill-secondary) active:bg-(--hig-color-fill-pressed)"
+                      className="flex w-full items-center gap-3 px-4 py-2 text-start transition-colors duration-fast-02 hover:bg-(--hig-color-fill-secondary) active:bg-(--hig-color-fill-pressed)"
                     >
                       <span className="w-5 shrink-0 text-label text-(--hig-color-label-secondary) tabular-nums">
                         {index + 1}

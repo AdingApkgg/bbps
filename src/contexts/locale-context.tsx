@@ -1,5 +1,7 @@
 'use client'
 
+import { DirectionProvider } from '@radix-ui/react-direction'
+import { usePathname, useRouter } from 'next/navigation'
 import {
   createContext,
   useCallback,
@@ -8,10 +10,19 @@ import {
   useMemo,
   useSyncExternalStore
 } from 'react'
-import { usePathname, useRouter } from 'next/navigation'
-import type { Locale } from '@/lib/i18n'
+import {
+  DEFAULT_LOCALE,
+  getHtmlLang,
+  getLocaleDir,
+  getLocaleFromPathname,
+  isLocale,
+  type Locale,
+  localizeHref,
+  matchBrowserLanguages
+} from '@/lib/i18n'
 
 const STORAGE_KEY = 'locale-pref'
+const DISMISS_KEY = 'locale-suggest-dismissed'
 
 interface LocaleCtx {
   /** 当前实际生效的语言（由 URL 决定） */
@@ -23,48 +34,47 @@ interface LocaleCtx {
 }
 
 const LocaleContext = createContext<LocaleCtx>({
-  locale: 'zh',
+  locale: DEFAULT_LOCALE,
   pref: null,
   setPref: () => {}
 })
 
 /**
- * 根据浏览器语言推断 locale。
+ * 根据浏览器语言列表推断最合适的站内语言。
  *
- * 只用来**提示**（见 LocaleSuggestBar），不用来跳转 —— 猜错了用户还在原地，
- * 顶多多看一行字。自动跳转猜错则是把人带走，代价完全不同。
+ * 只用来**提示**（见 LocaleSuggestBar），不用来自动跳转 —— 猜错了用户还在原地，
+ * 顶多多看一行字。自动跳转猜错则是把人带走，还会挡住单一 locale 爬虫。
  *
- * 匹配的是中文，兜底是英文 —— 反过来写的话，日语、法语浏览器都会落到中文页，
- * 而他们读英文的可能性远大于中文。
- *
- * `startsWith('zh')` 把 zh-CN / zh-TW / zh-HK / zh-Hant 一并算作中文：
- * 站内只有简体一份，繁体用户看简体也好过被丢去英文页。
- *
- * 只看 navigator.language（首选语言），不翻 navigator.languages ——
- * 首选英文、次选中文的用户想要的是英文。
+ * 按 navigator.languages 顺序匹配 11 语；都不命中（如法语、日语浏览器）时回退 en，
+ * 避免非中文读者被留在简体中文页却没提示。拿不到 navigator（SSR）时返回 null。
  */
-export function detectBrowserLocale(): Locale {
-  // 拿不到 navigator 时不做判断：根路径预渲染的就是中文，返回 zh 等于不提示
-  if (typeof navigator === 'undefined') return 'zh'
-  const lang = navigator.language || ''
-  return lang.startsWith('zh') ? 'zh' : 'en'
+export function detectBrowserLocale(): Locale | null {
+  if (typeof navigator === 'undefined') return null
+  const list =
+    Array.isArray(navigator.languages) && navigator.languages.length > 0
+      ? navigator.languages
+      : navigator.language
+        ? [navigator.language]
+        : []
+  return matchBrowserLanguages(list) ?? 'en'
 }
 
-/** 把当前 pathname 转到目标 locale 对应的路径 */
+/** 把当前 pathname 转到目标 locale 对应的路径（同时防开放重定向） */
 export function toLocalePath(pathname: string, target: Locale): string {
-  // 去掉现有 /en 前缀
-  const bare =
-    pathname === '/en' ? '/' : pathname.startsWith('/en/') ? pathname.slice(3) || '/' : pathname
-
-  return target === 'en' ? (bare === '/' ? '/en' : `/en${bare}`) : bare
+  return localizeHref(pathname, target)
 }
 
 /* ── useSyncExternalStore 订阅 localStorage ── */
 
 let prefListeners: Array<() => void> = []
+let dismissListeners: Array<() => void> = []
 
 function emitPrefChange() {
   for (const fn of prefListeners) fn()
+}
+
+function emitDismissChange() {
+  for (const fn of dismissListeners) fn()
 }
 
 function subscribePref(callback: () => void) {
@@ -75,59 +85,113 @@ function subscribePref(callback: () => void) {
 }
 
 function getPrefSnapshot(): Locale | null {
-  const stored = localStorage.getItem(STORAGE_KEY)
-  // 旧版本存过 'system'，那时它表示「按浏览器语言猜」。自动跳转已经去掉，
-  // 这个值不再有对应行为，按「没选过」处理
-  if (stored === 'zh' || stored === 'en') return stored
-  return null
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY)
+    // 旧版本存过 'system'，自动跳转已移除，按「未选过」处理
+    return isLocale(stored) ? stored : null
+  } catch {
+    return null
+  }
 }
 
 function getPrefServerSnapshot(): Locale | null {
   return null
 }
 
-export function LocaleProvider({ children }: { children: React.ReactNode }) {
+function subscribeDismiss(callback: () => void) {
+  dismissListeners.push(callback)
+  return () => {
+    dismissListeners = dismissListeners.filter((fn) => fn !== callback)
+  }
+}
+
+function getDismissedSnapshot(): boolean {
+  try {
+    return localStorage.getItem(DISMISS_KEY) === '1'
+  } catch {
+    // 隐私模式读不到时按已关闭处理，不冒抛错风险
+    return true
+  }
+}
+
+/**
+ * 服务端一律当作「已关闭」，避免静态 HTML 烘焙进提示条或引发 hydration 不匹配。
+ */
+function getDismissedServerSnapshot(): boolean {
+  return true
+}
+
+/** 关闭语言建议条（语言切换菜单和关闭按钮共用） */
+export function dismissLocaleSuggest() {
+  try {
+    localStorage.setItem(DISMISS_KEY, '1')
+  } catch {
+    /* 写不下无所谓，最多下次再出现一遍 */
+  }
+  emitDismissChange()
+}
+
+/** 仅记住语言偏好并关闭建议条，不触发 router.push —— 供原生 <a href> 切换使用 */
+export function rememberLocale(p: Locale) {
+  try {
+    localStorage.setItem(STORAGE_KEY, p)
+  } catch {
+    /* ignore */
+  }
+  dismissLocaleSuggest()
+  emitPrefChange()
+}
+
+export function useLocaleSuggestDismissed(): boolean {
+  return useSyncExternalStore(subscribeDismiss, getDismissedSnapshot, getDismissedServerSnapshot)
+}
+
+export function LocaleProvider({
+  initialLocale = DEFAULT_LOCALE,
+  children
+}: {
+  initialLocale?: Locale
+  children: React.ReactNode
+}) {
   const pathname = usePathname()
   const router = useRouter()
 
-  // 当前 URL 决定的实际 locale
-  const locale: Locale = useMemo(() => (pathname?.startsWith('/en') ? 'en' : 'zh'), [pathname])
+  const locale: Locale = useMemo(
+    () => (pathname ? getLocaleFromPathname(pathname) : initialLocale),
+    [pathname, initialLocale]
+  )
 
-  // 从 localStorage 读取偏好，无 setState-in-effect
   const pref = useSyncExternalStore(subscribePref, getPrefSnapshot, getPrefServerSnapshot)
 
-  // 同步 <html lang="...">
+  // 同根 layout 下软导航（如 /en/ -> /ar/）时同步 <html lang> 与 <html dir>
   useEffect(() => {
-    document.documentElement.lang = locale === 'en' ? 'en' : 'zh-Hans'
+    document.documentElement.lang = getHtmlLang(locale)
+    document.documentElement.dir = getLocaleDir(locale)
   }, [locale])
 
   /*
-   * 首次挂载：只有用户**显式选过**语言时才跳转 —— 那是记住选择，不是猜测。
-   *
-   * 以前这里还会在 pref 为 system 时按 navigator.language 猜一个再跳，已去掉：
-   * 1. 静态导出没有服务端做 Accept-Language 协商，猜测只能等 JS 挂载后发生，
-   * 必然先把原页面闪出来一下；
-   * 2. 自动跳转会挡住只从单一 locale 抓取的爬虫，另一语言版本可能进不了索引；
-   * 3. 别人分享来的 /en 链接会被强行拽回中文页，这对收链接的人是纯粹的干扰。
-   * 语言分流交给各页的 <link rel="alternate" hreflang> 和导航里的切换器。
-   *
-   * 直接读 localStorage，避免 hydration 闭包捕获到服务端快照 'system'。
+   * 首次挂载：只有用户**显式选过**语言时才记住选择并跳转，绝不按浏览器语言自动重定向。
+   * 直接读 localStorage，避免 hydration 闭包捕获到服务端快照。
    */
   // biome-ignore lint/correctness/useExhaustiveDependencies: 刻意只在挂载时跑一次，依赖取自闭包的初始值
   useEffect(() => {
-    const stored = localStorage.getItem(STORAGE_KEY)
-    if (stored !== 'zh' && stored !== 'en') return
+    let stored: string | null = null
+    try {
+      stored = localStorage.getItem(STORAGE_KEY)
+    } catch {
+      return
+    }
+    if (!isLocale(stored)) return
     if (stored !== locale) {
-      router.replace(toLocalePath(pathname ?? '/', stored))
+      router.replace(localizeHref(pathname ?? '/', stored))
     }
   }, [])
 
   const setPref = useCallback(
     (p: Locale) => {
-      localStorage.setItem(STORAGE_KEY, p)
-      emitPrefChange()
+      rememberLocale(p)
       if (p !== locale) {
-        router.push(toLocalePath(pathname ?? '/', p))
+        router.push(localizeHref(pathname ?? '/', p))
       }
     },
     [locale, pathname, router]
@@ -135,7 +199,11 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
 
   const ctx = useMemo<LocaleCtx>(() => ({ locale, pref, setPref }), [locale, pref, setPref])
 
-  return <LocaleContext.Provider value={ctx}>{children}</LocaleContext.Provider>
+  return (
+    <LocaleContext.Provider value={ctx}>
+      <DirectionProvider dir={getLocaleDir(locale)}>{children}</DirectionProvider>
+    </LocaleContext.Provider>
+  )
 }
 
 export function useLocale(): Locale {

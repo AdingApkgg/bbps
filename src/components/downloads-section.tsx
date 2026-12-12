@@ -105,7 +105,7 @@ export function DownloadsSection() {
 
       {/* 客户端与私服：同一张列表，行尾是动作 */}
       <div className="mt-10">
-        <GroupTitle>{locale === 'zh' ? '客户端' : 'Clients'}</GroupTitle>
+        <GroupTitle>{d.clientsHeading}</GroupTitle>
         {/* 行就是 FadeIn 本身：motion.div 夹在 ul>li 之间会让 `[data-list-group] [data-list-item]`
             选不到行、分隔线失效（display:contents 又会让 opacity/位移动画失效），
             所以这里用 div 当列表容器，行类直接挂在 FadeIn 上。 */}
@@ -125,7 +125,7 @@ export function DownloadsSection() {
               <div>
                 <p className="text-body-02 font-semibold">{d.primary}</p>
                 <p className="text-label text-(--hig-color-label-secondary)">
-                  {locale === 'zh' ? '蚕豆私服推荐客户端' : 'Recommended client'}
+                  {d.recommendedClient}
                 </p>
               </div>
             </div>
@@ -175,9 +175,7 @@ export function DownloadsSection() {
               </span>
               <div>
                 <p className="text-body-02 font-semibold">{d.moreServers}</p>
-                <p className="text-label text-(--hig-color-label-secondary)">
-                  {locale === 'zh' ? '网盘与其它服务器' : 'Drive & other servers'}
-                </p>
+                <p className="text-label text-(--hig-color-label-secondary)">{d.driveAndOthers}</p>
               </div>
             </div>
             <Button variant="outline" className="w-full shrink-0 sm:w-auto" asChild>

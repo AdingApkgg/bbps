@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { MessageSquare, RefreshCw } from 'lucide-react'
 import { useLocale } from '@/contexts/locale-context'
-import { getDictionary } from '@/lib/i18n'
+import { getDictionary, getIntlLocale, type Locale } from '@/lib/i18n'
 import { useChat } from '@/hooks/use-chat'
 import { PlayerName } from '@/components/player-name'
 import { Badge } from '@/components/ui/badge'
@@ -13,10 +13,10 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { Switch } from '@/components/ui/switch'
 
 /** time 是 Unix 秒，转 Date 要 × 1000 */
-function formatTime(unixSeconds: number, locale: string): string {
+function formatTime(unixSeconds: number, locale: Locale): string {
   const d = new Date(unixSeconds * 1000)
   if (Number.isNaN(d.getTime())) return ''
-  return d.toLocaleString(locale === 'en' ? 'en-US' : 'zh-CN', {
+  return d.toLocaleString(getIntlLocale(locale), {
     month: 'numeric',
     day: 'numeric',
     hour: '2-digit',
@@ -140,7 +140,7 @@ export function ChatFeed() {
                     <span className="text-label text-(--hig-color-label-secondary)">
                       Lv.{entry.sender_level}
                     </span>
-                    <span className="ml-auto shrink-0 text-label text-(--hig-color-label-secondary) tabular-nums">
+                    <span className="ms-auto shrink-0 text-label text-(--hig-color-label-secondary) tabular-nums">
                       {formatTime(entry.time, locale)}
                     </span>
                   </div>

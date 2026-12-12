@@ -1,25 +1,37 @@
 import type { Metadata, Viewport } from 'next'
 import { Noto_Sans_SC } from 'next/font/google'
+import { Footer } from '@/components/footer'
+import { LocaleSuggestBar } from '@/components/locale-suggest-bar'
+import { MotionProvider } from '@/components/motion-provider'
+import { MusicPlayerBar, PlayerSpacer } from '@/components/music-player-bar'
+import { Navbar } from '@/components/navbar'
+import { SitePivot } from '@/components/site-pivot'
+import { SiteRail } from '@/components/site-rail'
+import { SiteTabBar } from '@/components/site-tabbar'
+import { AppToaster } from '@/components/ui/toast-store'
+import { LocaleProvider } from '@/contexts/locale-context'
+import { MusicPlayerProvider } from '@/contexts/music-player-context'
 import {
-  SITE_DESCRIPTION,
-  SITE_DESCRIPTION_EN,
-  SITE_LOGO,
-  SITE_LOCALE,
-  SITE_LOCALE_ALT,
-  SITE_METADATA_BASE,
-  SITE_NAME,
-  SITE_URL
-} from '@/lib/site'
+  getDictionary,
+  getHtmlLang,
+  getLocaleDir,
+  LOCALES,
+  LOCALE_META,
+  type Locale,
+  localizeHref
+} from '@/lib/i18n'
+import { buildLanguageAlternates } from '@/lib/seo'
+import { SITE_LOGO, SITE_METADATA_BASE, SITE_URL } from '@/lib/site'
 import { THEME_SCRIPT } from '@/lib/theme'
 import { SURFACE_DARK, SURFACE_LIGHT } from '@/lib/theme-colors'
 
 /*
- * 中英两套根 layout 的共用外壳。
+ * 11 语多根 layout 的共用外壳。
  *
- * 站点用 Next 的多根 layout（route group 各自带 <html>）：静态导出没有服务端协商，
- * lang 只能是构建期常量，一个根 layout 同时包住中英文就只能全站写死一个值。
- * 代价是 <html>/<body>、字体、globals.css、metadataBase 这些要由两个 layout 各写一次 ——
- * 所以统一收到这里，两边各调一次。
+ * 站点采用多根 layout：(zh)/layout.tsx 服务无前缀简体中文，
+ * (locale)/[locale]/layout.tsx 服务其余 10 语（含 RTL 阿拉伯语）。
+ * 静态导出没有服务端 Accept-Language 协商，各语种的 <html lang dir> 与根元数据
+ * 必须在构建期确定，因此把公共外壳统一收在这里。
  */
 
 /* 中文字形按 unicode-range 拆成子集按需加载，体积大且非首屏关键，不做 preload */
@@ -34,7 +46,7 @@ const notoSansSC = Noto_Sans_SC({
 export const OG_IMAGE_WIDTH = 1200
 export const OG_IMAGE_HEIGHT = 630
 
-/* 浏览器 UI 底色 = systemGroupedBackground 的亮/暗值，与 --hig-color-surface 一致（字面值见 lib/theme-colors.ts） */
+/* 浏览器 UI 底色 = systemGroupedBackground 的亮/暗值，与 --hig-color-surface 一致 */
 export const viewport: Viewport = {
   themeColor: [
     { media: '(prefers-color-scheme: light)', color: SURFACE_LIGHT },
@@ -42,38 +54,33 @@ export const viewport: Viewport = {
   ]
 }
 
-/** <html> + skip link + <body> 的外壳，中英各传各的 lang */
-export function SiteHtml({ lang, children }: { lang: string; children: React.ReactNode }) {
+/** <html> + skip link + <body> 的外壳，按 locale 注入 lang 与 dir（RTL 自动生效） */
+export function SiteHtml({ locale, children }: { locale: Locale; children: React.ReactNode }) {
+  const dict = getDictionary(locale)
+
   return (
     <html
-      // BCP 47：中文内容的实质差别是简繁而非国别，W3C i18n 建议用文字子标签。
-      // 注意这只管「内容是什么语言」；og:locale 和 toLocaleString 各有各的格式要求
-      lang={lang}
+      lang={getHtmlLang(locale)}
+      dir={getLocaleDir(locale)}
       suppressHydrationWarning
       className={notoSansSC.variable}
     >
-      {/* `next/head` 是 Pages Router 的东西，App Router 的根 layout 就该直接写 <head>：
-          防闪脚本必须在水合之前同步执行，`next/script` 的 beforeInteractive 在静态导出里
-          拿不到这个保证。 */}
-      {/* biome-ignore lint/style/noHeadElement: 见上 */}
+      {/* biome-ignore lint/style/noHeadElement: App Router 根 layout 同步防闪脚本只能直写 <head> */}
       <head>
-        {/* 防闪串必须在水合前同步执行，`next/script` 在静态导出拿不到这个保证，
-            只能内联。两个检查器都要注释，且都要求注释在紧邻的上一行，故用范围抑制。 */}
         {/* biome-ignore-start lint/security/noDangerouslySetInnerHtml: 常量脚本，无外部输入 */}
         <script
           // pi-lens-ignore: dangerously-set-inner-html -- 内容是 src/lib/theme.ts 的常量，无外部输入
           dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }}
         />
         {/* biome-ignore-end lint/security/noDangerouslySetInnerHtml: 常量脚本，无外部输入 */}
-        {/* 系统跟随的那两条带 media，手动选定后要拆掉 —— 见 src/lib/theme.ts */}
       </head>
       <body className="font-sans antialiased">
         <a
           href="#main"
           data-skip-link
-          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-(--hig-layer-skip) focus:rounded-sm focus:bg-(--hig-color-primary) focus:px-3 focus:py-2 focus:text-button focus:text-(--hig-color-on-primary)"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:start-2 focus:z-(--hig-layer-skip) focus:rounded-sm focus:bg-(--hig-color-primary) focus:px-3 focus:py-2 focus:text-button focus:text-(--hig-color-on-primary)"
         >
-          {lang === 'en' ? 'Skip to main content' : '跳至主内容'}
+          {dict.site.skipToContent}
         </a>
         {children}
       </body>
@@ -81,45 +88,84 @@ export function SiteHtml({ lang, children }: { lang: string; children: React.Rea
   )
 }
 
+/** 全站标准页面布局外壳（(zh) 与 (locale)/[locale] 共用） */
+export function SiteLayoutShell({
+  locale,
+  children
+}: {
+  locale: Locale
+  children: React.ReactNode
+}) {
+  return (
+    <SiteHtml locale={locale}>
+      <MotionProvider>
+        <LocaleProvider initialLocale={locale}>
+          <MusicPlayerProvider>
+            <div className="relative flex min-h-svh flex-col">
+              <Navbar />
+              <LocaleSuggestBar />
+              {/* 顶部枢轴：窄屏显示，宽屏由 CSS 隐藏 */}
+              <SitePivot />
+              <main id="main" tabIndex={-1} className="flex-1 outline-none">
+                {/* 左侧导航栏（RTL 下位于右侧）：宽屏显示，窄屏由 CSS 隐藏 */}
+                <div data-shell className="flex">
+                  <SiteRail />
+                  <div data-shell-main className="min-w-0 flex-1">
+                    {children}
+                  </div>
+                </div>
+              </main>
+              <Footer />
+              <PlayerSpacer />
+            </div>
+            <SiteTabBar />
+            <MusicPlayerBar />
+            <AppToaster />
+          </MusicPlayerProvider>
+        </LocaleProvider>
+      </MotionProvider>
+    </SiteHtml>
+  )
+}
+
 /**
- * 完整根元数据，按语言分叉。
- *
- * title 模板必须跟着语言走：英文页继承 `%s | 蚕豆私服` 会输出 `Music | 蚕豆私服`
- * 这种中英混排；og:locale / siteName / twitter 同理。hreflang 三行两版一致。
+ * 完整根元数据，按语言分叉：title 模板、canonical、11 语 hreflang、og:locale 全部联动。
  */
-export function shellMetadata(lang: 'zh-Hans' | 'en'): Metadata {
-  const isEn = lang === 'en'
-  const canonical = isEn ? `${SITE_URL}/en/` : `${SITE_URL}/`
-  const defaultTitle = isEn ? 'Boom Beach Private Server' : `${SITE_NAME} | 海岛奇兵私服`
-  const description = isEn ? SITE_DESCRIPTION_EN : SITE_DESCRIPTION
+export function shellMetadata(locale: Locale): Metadata {
+  const dict = getDictionary(locale)
+  const meta = LOCALE_META[locale]
+  const canonical = SITE_URL + localizeHref('/', locale)
+  const defaultTitle = dict.site.fullTitle
+  const description = dict.site.description
+  const alternateLocale = LOCALES.filter((code) => code !== locale).map(
+    (code) => LOCALE_META[code].ogLocale
+  )
 
   return {
     metadataBase: SITE_METADATA_BASE,
     title: {
       default: defaultTitle,
-      template: isEn ? '%s | Horsebean Private Server' : `%s | ${SITE_NAME}`
+      template: `%s | ${dict.site.name}`
     },
     description,
     alternates: {
       canonical,
-      languages: {
-        zh: `${SITE_URL}/`,
-        en: `${SITE_URL}/en/`,
-        'x-default': `${SITE_URL}/en/`
-      },
+      languages: buildLanguageAlternates('/'),
       types: {
         'application/rss+xml': `${SITE_URL}/feed.xml`
       }
     },
     openGraph: {
       type: 'website',
-      locale: isEn ? SITE_LOCALE_ALT : SITE_LOCALE,
-      alternateLocale: isEn ? SITE_LOCALE : SITE_LOCALE_ALT,
+      locale: meta.ogLocale,
+      alternateLocale,
       url: canonical,
-      siteName: isEn ? 'Horsebean Private Server' : SITE_NAME,
+      siteName: dict.site.name,
       title: defaultTitle,
       description,
-      images: [{ url: SITE_LOGO, width: OG_IMAGE_WIDTH, height: OG_IMAGE_HEIGHT, alt: SITE_NAME }]
+      images: [
+        { url: SITE_LOGO, width: OG_IMAGE_WIDTH, height: OG_IMAGE_HEIGHT, alt: dict.site.name }
+      ]
     },
     twitter: {
       card: 'summary_large_image',

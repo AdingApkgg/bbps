@@ -1,10 +1,9 @@
 'use client'
 
-import { useEffect, useState } from 'react'
-import { usePathname } from 'next/navigation'
 import { Menu } from 'lucide-react'
-import { useLocale } from '@/contexts/locale-context'
-import { getDictionary } from '@/lib/i18n'
+import { usePathname } from 'next/navigation'
+import { useEffect, useState } from 'react'
+import { SiteNavList } from '@/components/site-nav-list'
 import { Button } from '@/components/ui/button'
 import {
   Sheet,
@@ -13,11 +12,12 @@ import {
   SheetTitle,
   SheetTrigger
 } from '@/components/ui/sheet'
-import { SiteNavList } from '@/components/site-nav-list'
+import { useLocale } from '@/contexts/locale-context'
+import { getDictionary } from '@/lib/i18n'
 
 /* 窄屏导航抽屉：Radix Dialog 提供 scrim、Esc、焦点陷阱与 aria
  *
- * 只在 <50rem 显示触发按钮（header.sticky [data-menu]）；宽度与形态由 hig.css 决定。
+ * 只在 <50rem 显示触发按钮（header.sticky [data-menu]）；RTL 下从右侧滑出。
  */
 export function SiteDrawer() {
   const [open, setOpen] = useState(false)

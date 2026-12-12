@@ -1,17 +1,13 @@
 import type { Metadata } from 'next'
-import { LegalMdxPage } from '@/components/legal-mdx-page'
-import { pageMetadata } from '@/lib/seo'
+import { DonateView } from '@/components/donate-view'
+import { localizedPageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = pageMetadata({
-  path: 'donate/',
-  title: '捐赠',
-  description: '捐赠支持蚕豆私服'
-})
+export const metadata: Metadata = localizedPageMetadata('zh', 'donate')
 
 export default function DonatePage() {
   return (
     <div className="overflow-x-hidden">
-      <LegalMdxPage locale="zh" legalKey="donate" />
+      <DonateView locale="zh" />
     </div>
   )
 }

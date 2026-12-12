@@ -1,14 +1,10 @@
 import type { Metadata } from 'next'
 import { TeamsPage } from '@/components/teams-page'
-import { pageMetadata } from '@/lib/seo'
+import { localizedPageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = pageMetadata({
-  path: 'teams/',
-  title: '团队成员',
-  description: '认识蚕豆私服背后的团队——是他们让这一切成为可能。'
-})
+export const metadata: Metadata = localizedPageMetadata('zh', 'teams')
 
-export default function Teams() {
+export default function TeamsRoute() {
   return (
     <div className="overflow-x-hidden">
       <TeamsPage />
