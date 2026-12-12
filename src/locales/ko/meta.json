@@ -1,0 +1,58 @@
+{
+  "blog": {
+    "title": "블로그",
+    "description": "Horsebean 사설 서버의 최신 공지, 업데이트 내역과 공략"
+  },
+  "commands": {
+    "title": "게임 명령어",
+    "description": "Horsebean 사설 서버의 모든 게임 내 명령어 목록"
+  },
+  "comments": {
+    "title": "댓글",
+    "description": "Horsebean 사설 서버 플레이어 커뮤니티 게시판"
+  },
+  "community": {
+    "title": "커뮤니티",
+    "description": "Horsebean 사설 서버 커뮤니티에 참여해 다른 플레이어와 소통하세요"
+  },
+  "donate": {
+    "title": "후원",
+    "description": "Horsebean 사설 서버가 무료로 운영될 수 있도록 후원하세요"
+  },
+  "downloads": {
+    "title": "다운로드",
+    "description": "Android 및 iOS용 Horsebean 사설 서버 클라이언트 다운로드"
+  },
+  "gallery": {
+    "title": "갤러리",
+    "description": "플레이어가 만든 커스텀 기지 맵과 작품 갤러리"
+  },
+  "maps": {
+    "title": "커스텀 맵",
+    "description": "플레이어가 만든 커스텀 기지 라이브러리. 맵을 검색해 다운로드하거나 맵 에디터를 열어 보세요"
+  },
+  "music": {
+    "title": "음악",
+    "description": "온라인 음악 플레이어"
+  },
+  "privacyPolicy": {
+    "title": "개인정보 처리방침",
+    "description": "Horsebean 사설 서버 개인정보 처리방침. 데이터를 어떻게 다루는지 알아보세요"
+  },
+  "rank": {
+    "title": "랭킹",
+    "description": "Horsebean 사설 서버 리더보드. 승리 포인트(VP), 메가 크랩, 사상자"
+  },
+  "serverRules": {
+    "title": "서버 규칙",
+    "description": "Horsebean 사설 서버 규칙과 커뮤니티 가이드라인"
+  },
+  "stats": {
+    "title": "접속 중인 플레이어",
+    "description": "Horsebean 사설 서버의 실시간 접속자 수와 서버 상태 보기"
+  },
+  "teams": {
+    "title": "팀 소개",
+    "description": "Horsebean 사설 서버를 가능하게 만든 팀을 만나보세요."
+  }
+}

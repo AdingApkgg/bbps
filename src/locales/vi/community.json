@@ -1,0 +1,23 @@
+{
+  "title": "Cộng đồng",
+  "subtitle": "Tham gia cộng đồng của chúng tôi và kết nối với những người chơi khác",
+  "join": "Tham gia",
+  "groups": {
+    "qqMain": {
+      "name": "QQ",
+      "desc": "蚕豆服交流主群"
+    },
+    "qqAlt": {
+      "name": "QQ dự phòng",
+      "desc": "海岛审判"
+    },
+    "discord": {
+      "name": "Discord",
+      "desc": "Horse bean server"
+    },
+    "telegram": {
+      "name": "Telegram",
+      "desc": "塞尔穆布鲁克"
+    }
+  }
+}

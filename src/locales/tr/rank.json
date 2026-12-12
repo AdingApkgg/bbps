@@ -1,0 +1,20 @@
+{
+  "title": "Küresel sıralama",
+  "subtitle": "Zafer Puanı (VP) · Mega Yengeç · Kayıplar (konuşlandırılan birlikler)",
+  "tabVp": "VP",
+  "tabMegaCrab": "Mega Yengeç",
+  "tabCasualties": "Kayıplar",
+  "colRank": "Sıra",
+  "colLevel": "Seviye",
+  "colPlayer": "Oyuncu",
+  "colValue": "Değer",
+  "scoreLabelVp": "VP",
+  "scoreLabelCrab": "Yengeç puanı",
+  "scoreLabelCasualties": "Konuşlandırılan birlikler",
+  "noData": "Henüz veri yok",
+  "error": "Yüklenemedi",
+  "loading": "Yükleniyor…",
+  "tabCoe": "COE",
+  "scopeGlobal": "Küresel",
+  "scopeLocal": "Yerel"
+}

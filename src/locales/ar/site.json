@@ -1,0 +1,23 @@
+{
+  "name": "Horsebean",
+  "fullTitle": "خادم Horsebean الخاص | خادم Boom Beach الخاص",
+  "description": "خادم Boom Beach خاص غير رسمي — موارد غير محدودة وأسلوب لعب فريد، ومجاني إلى الأبد.",
+  "copyright": "© 2025 Horsebean. جميع الحقوق محفوظة",
+  "skipToContent": "الانتقال إلى المحتوى الرئيسي",
+  "language": "اللغة",
+  "languageSwitch": "تبديل اللغة",
+  "suggestPrompt": "هذه الصفحة متوفرة أيضاً بالعربية.",
+  "suggestAction": "الانتقال إلى العربية",
+  "suggestDismiss": "إغلاق اقتراح اللغة",
+  "errorTitle": "حدث خطأ ما",
+  "errorDescription": "تعذّر عرض هذه الصفحة. عادةً ما تُحل المشكلة بإعادة المحاولة.",
+  "errorRetry": "إعادة المحاولة",
+  "backHome": "العودة إلى الرئيسية",
+  "legalLastUpdated": "آخر تحديث: ",
+  "breadcrumbHome": "الرئيسية",
+  "legalFallbackNotice": "هذه الصفحة غير متوفرة بالعربية بعد — يتم عرض النسخة الإنجليزية.",
+  "close": "إغلاق",
+  "unitDay": "{n} يوم",
+  "unitHour": "{n} س",
+  "unitMinute": "{n} د"
+}

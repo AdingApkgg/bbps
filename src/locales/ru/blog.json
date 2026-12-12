@@ -1,0 +1,12 @@
+{
+  "title": "Блог",
+  "description": "Записи из блога Candou",
+  "loading": "Загрузка…",
+  "error": "Не удалось загрузить записи",
+  "openPost": "Читать далее",
+  "backToBlog": "Назад в блог",
+  "sortBy": "Сортировка",
+  "sortByDate": "По дате публикации",
+  "sortByModified": "По дате обновления",
+  "updatedAt": "Обновлено"
+}

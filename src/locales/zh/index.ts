@@ -1,4 +1,5 @@
 import site from './site.json'
+import meta from './meta.json'
 import nav from './nav.json'
 import hero from './hero.json'
 import intro from './intro.json'
@@ -11,6 +12,7 @@ import maps from './maps.json'
 import creative from './creative.json'
 import comments from './comments.json'
 import downloads from './downloads.json'
+import donate from './donate.json'
 import blog from './blog.json'
 import rank from './rank.json'
 import footer from './footer.json'
@@ -21,6 +23,7 @@ import music from './music.json'
 
 const zh = {
   site,
+  meta,
   nav,
   hero,
   intro,
@@ -33,6 +36,7 @@ const zh = {
   creative,
   comments,
   downloads,
+  donate,
   blog,
   rank,
   footer,

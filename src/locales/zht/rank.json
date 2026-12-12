@@ -1,0 +1,20 @@
+{
+  "title": "全球排行榜",
+  "subtitle": "獎章榜（VP）· 巨型螃蟹榜 · 傷亡榜（已部署部隊數）",
+  "tabVp": "獎章榜",
+  "tabMegaCrab": "巨型螃蟹榜",
+  "tabCasualties": "傷亡榜",
+  "colRank": "排名",
+  "colLevel": "等級",
+  "colPlayer": "玩家名稱",
+  "colValue": "數值",
+  "scoreLabelVp": "獎章數 (VP)",
+  "scoreLabelCrab": "螃蟹分數",
+  "scoreLabelCasualties": "已部署部隊數",
+  "noData": "暫無資料",
+  "error": "載入失敗",
+  "loading": "載入中…",
+  "tabCoe": "COE",
+  "scopeGlobal": "全球",
+  "scopeLocal": "本地"
+}

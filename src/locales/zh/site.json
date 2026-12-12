@@ -1,4 +1,23 @@
 {
   "name": "蚕豆私服",
-  "copyright": "© 2025 Horsebean 保留所有权利"
+  "fullTitle": "蚕豆私服 | 海岛奇兵私服",
+  "description": "非官方的海岛奇兵私服，体验无限资源和独特玩法",
+  "copyright": "© 2025 Horsebean 保留所有权利",
+  "skipToContent": "跳至主内容",
+  "language": "语言",
+  "languageSwitch": "切换语言",
+  "suggestPrompt": "本站提供简体中文版本。",
+  "suggestAction": "切换到简体中文",
+  "suggestDismiss": "关闭语言切换提示",
+  "errorTitle": "页面出错了",
+  "errorDescription": "这个页面渲染失败了，重试一次通常就好了。",
+  "errorRetry": "重试",
+  "backHome": "回到首页",
+  "legalLastUpdated": "最后更新：",
+  "breadcrumbHome": "首页",
+  "legalFallbackNotice": "",
+  "close": "关闭",
+  "unitDay": "{n} 天",
+  "unitHour": "{n} 小时",
+  "unitMinute": "{n} 分"
 }

@@ -1,0 +1,12 @@
+{
+  "title": "Blog",
+  "description": "Candou Blog yazıları",
+  "loading": "Yükleniyor…",
+  "error": "Yazılar yüklenemedi",
+  "openPost": "Devamını oku",
+  "backToBlog": "Bloga dön",
+  "sortBy": "Sırala",
+  "sortByDate": "Yayınlanma tarihi",
+  "sortByModified": "Son güncelleme",
+  "updatedAt": "Güncellenme"
+}

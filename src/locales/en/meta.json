@@ -1,0 +1,58 @@
+{
+  "blog": {
+    "title": "Blog",
+    "description": "Latest announcements, changelogs, and guides from Horsebean Private Server"
+  },
+  "commands": {
+    "title": "Game Commands",
+    "description": "Complete list of in-game commands for Horsebean Private Server"
+  },
+  "comments": {
+    "title": "Comments",
+    "description": "Player community discussion board for Horsebean Private Server"
+  },
+  "community": {
+    "title": "Community",
+    "description": "Join the Horsebean Private Server community and connect with other players"
+  },
+  "donate": {
+    "title": "Donate",
+    "description": "Support Horsebean Private Server to keep it running free"
+  },
+  "downloads": {
+    "title": "Downloads",
+    "description": "Download the Horsebean Private Server client for Android and iOS"
+  },
+  "gallery": {
+    "title": "Gallery",
+    "description": "Creative player-built base maps and artwork gallery"
+  },
+  "maps": {
+    "title": "Custom Maps",
+    "description": "Player-built custom base library — search and download maps, or open the map editor"
+  },
+  "music": {
+    "title": "Music",
+    "description": "Online music player"
+  },
+  "privacyPolicy": {
+    "title": "Privacy Policy",
+    "description": "Horsebean Private Server Privacy Policy — how we handle your data"
+  },
+  "rank": {
+    "title": "Rankings",
+    "description": "Horsebean Private Server leaderboards — VP, Mega Crab, and Casualties"
+  },
+  "serverRules": {
+    "title": "Server Rules",
+    "description": "Horsebean Private Server rules and community guidelines"
+  },
+  "stats": {
+    "title": "Online Players",
+    "description": "View live online player counts and server status for Horsebean Private Server"
+  },
+  "teams": {
+    "title": "Our Team",
+    "description": "Meet the team behind Horsebean Private Server who make it all possible."
+  }
+}

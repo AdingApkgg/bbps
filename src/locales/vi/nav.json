@@ -1,0 +1,22 @@
+{
+  "commands": "Lệnh",
+  "stats": "Thống kê",
+  "comments": "Bình luận",
+  "downloads": "Tải xuống",
+  "rank": "Xếp hạng",
+  "drive": "Drive",
+  "maps": "Bản đồ",
+  "blog": "Blog",
+  "privacyPolicy": "Chính sách quyền riêng tư",
+  "serverRules": "Nội quy máy chủ",
+  "donate": "Ủng hộ",
+  "team": "Đội ngũ",
+  "community": "Cộng đồng",
+  "gallery": "Thư viện ảnh",
+  "music": "Nhạc",
+  "toggleMenu": "Mở/đóng menu",
+  "theme": "Chủ đề",
+  "themeAuto": "Theo hệ thống",
+  "themeLight": "Sáng",
+  "themeDark": "Tối"
+}

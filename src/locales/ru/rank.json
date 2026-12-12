@@ -1,0 +1,20 @@
+{
+  "title": "Глобальный рейтинг",
+  "subtitle": "Медали (VP) · Мега-краб · Потери (отправлено войск)",
+  "tabVp": "Медали",
+  "tabMegaCrab": "Мега-краб",
+  "tabCasualties": "Потери",
+  "colRank": "Место",
+  "colLevel": "Уровень",
+  "colPlayer": "Игрок",
+  "colValue": "Значение",
+  "scoreLabelVp": "Медали (VP)",
+  "scoreLabelCrab": "Очки краба",
+  "scoreLabelCasualties": "Отправлено войск",
+  "noData": "Пока нет данных",
+  "error": "Не удалось загрузить",
+  "loading": "Загрузка…",
+  "tabCoe": "COE",
+  "scopeGlobal": "Глобально",
+  "scopeLocal": "Локально"
+}

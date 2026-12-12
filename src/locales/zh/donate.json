@@ -1,0 +1,20 @@
+{
+  "title": "捐赠支持",
+  "subtitle": "感谢每一位让蚕豆私服持续免费运转的玩家。所有捐助均用于服务器与带宽维护。",
+  "qrHeading": "微信 / 支付宝扫码",
+  "qrDescription": "扫描下方二维码即可直接赞助，支持微信支付与支付宝。",
+  "wechat": "微信支付",
+  "alipay": "支付宝",
+  "qrAltWechat": "微信赞赏码",
+  "qrAltAlipay": "支付宝收款码",
+  "channelsHeading": "在线平台赞助",
+  "channelsDescription": "可通过爱发电或以下国际平台按月或单次赞助，链接均直达官方主页。",
+  "cryptoHeading": "加密货币",
+  "cryptoNetwork": "TRC20 (USDT / TRX)",
+  "cryptoDescription": "仅支持 TRON（TRC20）网络转账，发送前请仔细核对网络类型。",
+  "copyAddress": "复制地址",
+  "copiedAddress": "已复制",
+  "copyFailed": "复制失败，请手动选中复制",
+  "viewOnTronscan": "在 Tronscan 查看",
+  "disclaimer": "捐赠完全自愿，不构成购买任何商品或服务，也不会提供游戏内特权或付费优势。"
+}

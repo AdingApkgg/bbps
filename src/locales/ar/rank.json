@@ -1,0 +1,20 @@
+{
+  "title": "التصنيفات العالمية",
+  "subtitle": "نقاط النصر (VP) · السلطعون العملاق · الخسائر (القوات المُنتشرة)",
+  "tabVp": "VP",
+  "tabMegaCrab": "السلطعون العملاق",
+  "tabCasualties": "الخسائر",
+  "colRank": "الترتيب",
+  "colLevel": "المستوى",
+  "colPlayer": "اللاعب",
+  "colValue": "القيمة",
+  "scoreLabelVp": "VP",
+  "scoreLabelCrab": "نقاط السلطعون",
+  "scoreLabelCasualties": "القوات المُنتشرة",
+  "noData": "لا توجد بيانات بعد",
+  "error": "تعذّر التحميل",
+  "loading": "جارٍ التحميل…",
+  "tabCoe": "COE",
+  "scopeGlobal": "عالمي",
+  "scopeLocal": "محلي"
+}

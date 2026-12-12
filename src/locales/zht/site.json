@@ -1,0 +1,23 @@
+{
+  "name": "蠶豆私服",
+  "fullTitle": "蠶豆私服 | 海島奇兵私服",
+  "description": "非官方的海島奇兵私服，體驗無限資源和獨特玩法",
+  "copyright": "© 2025 Horsebean 保留所有權利",
+  "skipToContent": "跳至主要內容",
+  "language": "語言",
+  "languageSwitch": "切換語言",
+  "suggestPrompt": "本站提供繁體中文版本。",
+  "suggestAction": "切換到繁體中文",
+  "suggestDismiss": "關閉語言切換提示",
+  "errorTitle": "頁面出錯了",
+  "errorDescription": "這個頁面渲染失敗了，重試一次通常就好了。",
+  "errorRetry": "重試",
+  "backHome": "回到首頁",
+  "legalLastUpdated": "最後更新：",
+  "breadcrumbHome": "首頁",
+  "legalFallbackNotice": "",
+  "close": "關閉",
+  "unitDay": "{n} 天",
+  "unitHour": "{n} 小時",
+  "unitMinute": "{n} 分"
+}

@@ -54,5 +54,8 @@
         "安装完成后打开游戏即可"
       ]
     }
-  }
+  },
+  "clientsHeading": "客户端",
+  "recommendedClient": "蚕豆私服推荐客户端",
+  "driveAndOthers": "网盘与其它服务器"
 }

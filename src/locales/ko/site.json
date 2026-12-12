@@ -1,0 +1,23 @@
+{
+  "name": "Horsebean",
+  "fullTitle": "Horsebean 사설 서버 | Boom Beach 사설 서버",
+  "description": "비공식 Boom Beach 사설 서버. 무한 자원과 독특한 플레이, 영원히 무료.",
+  "copyright": "© 2025 Horsebean. 모든 권리 보유.",
+  "skipToContent": "본문으로 건너뛰기",
+  "language": "언어",
+  "languageSwitch": "언어 변경",
+  "suggestPrompt": "이 페이지는 한국어로도 이용할 수 있어요.",
+  "suggestAction": "한국어로 전환",
+  "suggestDismiss": "언어 추천 닫기",
+  "errorTitle": "문제가 발생했어요",
+  "errorDescription": "이 페이지를 표시하지 못했어요. 다시 시도하면 대부분 해결돼요.",
+  "errorRetry": "다시 시도",
+  "backHome": "홈으로 돌아가기",
+  "legalLastUpdated": "마지막 업데이트: ",
+  "breadcrumbHome": "홈",
+  "legalFallbackNotice": "이 페이지는 아직 한국어로 제공되지 않아 영어 버전을 표시합니다.",
+  "close": "닫기",
+  "unitDay": "{n}일",
+  "unitHour": "{n}시간",
+  "unitMinute": "{n}분"
+}

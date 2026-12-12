@@ -1,0 +1,24 @@
+{
+  "title": "Conoce BBPS, el mejor servidor privado de Boom Beach",
+  "subtitle": "En marcha desde 2022, BBPS ofrece diamantes y recursos ilimitados con todas las funciones del juego, totalmente gratis.",
+  "tabs": [
+    {
+      "label": "¿Qué es BBPS?",
+      "heading": "¿Qué es BBPS?",
+      "content": "BBPS es un servidor privado no oficial de Boom Beach que te da diamantes y recursos ilimitados para explorar cada rincón del juego con total libertad.\nNuestro servidor se mantiene sincronizado con la última versión oficial. Entrena tropas, prueba diseños de base y desafía distintos modos de juego junto a otros jugadores.",
+      "cta": "Descargar ahora"
+    },
+    {
+      "label": "¿Por qué elegirnos?",
+      "heading": "¿Por qué elegir BBPS?",
+      "content": "BBPS es uno de los servidores privados de Boom Beach más completos, con una gran variedad de comandos y funciones exclusivas.\nCon una comunidad activa, servidores estables y actualizaciones constantes, somos la mejor opción para los jugadores de Boom Beach. Nuestros servidores mantienen un 99,9 % de disponibilidad las 24 horas.",
+      "cta": "Ver comandos"
+    },
+    {
+      "label": "¿Cómo empezar?",
+      "heading": "¿Cómo empezar a jugar?",
+      "content": "Solo tres pasos: descarga nuestro cliente, instálalo en tu dispositivo y empieza a jugar. Compatible con Android e iOS, sin necesidad de root ni jailbreak.\nTotalmente gratis. No lo dudes: únete a nuestra comunidad y disfruta de recursos ilimitados con otros jugadores.",
+      "cta": "Empezar a jugar"
+    }
+  ]
+}

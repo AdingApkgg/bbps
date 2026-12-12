@@ -1,0 +1,20 @@
+{
+  "title": "التبرع",
+  "subtitle": "شكراً لكل لاعب يُبقي Horsebean مجانياً. تذهب كل التبرعات إلى الخوادم وعرض النطاق.",
+  "qrHeading": "WeChat Pay / Alipay",
+  "qrDescription": "امسح رمز QR أدناه لدعمنا مباشرةً عبر WeChat Pay أو Alipay.",
+  "wechat": "WeChat Pay",
+  "alipay": "Alipay",
+  "qrAltWechat": "رمز QR الخاص بـ WeChat Pay",
+  "qrAltAlipay": "رمز QR الخاص بـ Alipay",
+  "channelsHeading": "المنصات عبر الإنترنت",
+  "channelsDescription": "ادعمنا شهرياً أو لمرة واحدة عبر أي من المنصات أدناه. كل رابط يفتح الصفحة الرسمية.",
+  "cryptoHeading": "العملات الرقمية",
+  "cryptoNetwork": "TRC20 (USDT / TRX)",
+  "cryptoDescription": "شبكة TRON (TRC20) فقط. يرجى التحقق من الشبكة جيداً قبل الإرسال.",
+  "copyAddress": "نسخ العنوان",
+  "copiedAddress": "تم النسخ",
+  "copyFailed": "تعذّر النسخ — يرجى تحديد العنوان ونسخه يدوياً",
+  "viewOnTronscan": "عرضه على Tronscan",
+  "disclaimer": "التبرعات طوعية تماماً، ولا تُعد شراءً لسلع أو خدمات، ولا تمنح أي مزايا أو امتيازات داخل اللعبة."
+}

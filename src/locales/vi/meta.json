@@ -1,0 +1,58 @@
+{
+  "blog": {
+    "title": "Blog",
+    "description": "Thông báo, nhật ký thay đổi và hướng dẫn mới nhất từ Máy chủ riêng Horsebean"
+  },
+  "commands": {
+    "title": "Lệnh trong game",
+    "description": "Danh sách đầy đủ lệnh trong game của Máy chủ riêng Horsebean"
+  },
+  "comments": {
+    "title": "Bình luận",
+    "description": "Diễn đàn thảo luận của cộng đồng người chơi Máy chủ riêng Horsebean"
+  },
+  "community": {
+    "title": "Cộng đồng",
+    "description": "Tham gia cộng đồng Máy chủ riêng Horsebean và kết nối với những người chơi khác"
+  },
+  "donate": {
+    "title": "Ủng hộ",
+    "description": "Ủng hộ Máy chủ riêng Horsebean để máy chủ luôn vận hành miễn phí"
+  },
+  "downloads": {
+    "title": "Tải xuống",
+    "description": "Tải client Máy chủ riêng Horsebean cho Android và iOS"
+  },
+  "gallery": {
+    "title": "Thư viện ảnh",
+    "description": "Thư viện ảnh bản đồ căn cứ và tác phẩm sáng tạo do người chơi tự dựng"
+  },
+  "maps": {
+    "title": "Bản đồ tự chế",
+    "description": "Kho căn cứ tự chế do người chơi xây dựng — tìm kiếm và tải bản đồ, hoặc mở trình chỉnh sửa bản đồ"
+  },
+  "music": {
+    "title": "Nhạc",
+    "description": "Trình phát nhạc trực tuyến"
+  },
+  "privacyPolicy": {
+    "title": "Chính sách quyền riêng tư",
+    "description": "Chính sách quyền riêng tư của Máy chủ riêng Horsebean — cách chúng tôi xử lý dữ liệu của bạn"
+  },
+  "rank": {
+    "title": "Bảng xếp hạng",
+    "description": "Bảng xếp hạng Máy chủ riêng Horsebean — VP, Cua Khổng Lồ và Tổn thất"
+  },
+  "serverRules": {
+    "title": "Quy định máy chủ",
+    "description": "Quy định và nội quy cộng đồng của Máy chủ riêng Horsebean"
+  },
+  "stats": {
+    "title": "Người chơi online",
+    "description": "Xem số người chơi online theo thời gian thực và trạng thái máy chủ của Máy chủ riêng Horsebean"
+  },
+  "teams": {
+    "title": "Đội ngũ của chúng tôi",
+    "description": "Gặp gỡ đội ngũ đứng sau Máy chủ riêng Horsebean — những người đã làm nên tất cả."
+  }
+}

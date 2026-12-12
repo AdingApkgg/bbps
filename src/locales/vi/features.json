@@ -1,0 +1,26 @@
+{
+  "title": "Như game thật, nhưng không giới hạn",
+  "subtitle": "BBPS mang đến trải nghiệm Boom Beach trọn vẹn — tài nguyên vô hạn, lệnh mạnh mẽ và cộng đồng sôi động, luôn đồng bộ với phiên bản mới nhất.",
+  "items": [
+    {
+      "heading": "Tài nguyên & kim cương vô hạn",
+      "description": "Tạm biệt chờ đợi lâu lắc và nạp tiền trong game. Thỏa thích với kim cương, vàng, gỗ, đá và quặng sắt vô hạn để xây dựng và nâng cấp theo ý muốn.",
+      "bullets": ["Kim cương và mọi tài nguyên vô hạn", "Nâng cấp tức thì mọi công trình", "Mở khóa toàn bộ quân và quân nguyên mẫu"]
+    },
+    {
+      "heading": "Lệnh game mạnh mẽ",
+      "description": "Thực hiện những thao tác phức tạp bằng lệnh chat đơn giản. Quản lý căn cứ và quân đội với những tiện ích mà game gốc không có.",
+      "bullets": ["Nhận tài nguyên và quân ngay lập tức", "Tấn công căn cứ chỉ định hoặc ngẫu nhiên", "Reset và quản lý tài khoản chỉ một cú nhấp"]
+    },
+    {
+      "heading": "Cộng đồng sôi động",
+      "description": "Tham gia cộng đồng người chơi để bàn chiến thuật, chia sẻ bố cục căn cứ và tranh tài trên bảng xếp hạng cùng các sự kiện theo mùa.",
+      "bullets": ["Chat trực tiếp qua QQ và mục bình luận", "Bảng xếp hạng người chơi và thử thách theo mùa", "Blog và hướng dẫn cập nhật thường xuyên"]
+    },
+    {
+      "heading": "Trình chỉnh sửa bản đồ trên web",
+      "description": "Thiết kế bố cục căn cứ hoàn hảo với trình chỉnh sửa web của riêng chúng tôi. Không cần tải gì — chạy ngay trong trình duyệt.",
+      "bullets": ["Kéo thả công trình trực quan", "Nhập và xuất dữ liệu bố cục", "Hỗ trợ mọi công trình và công trình phòng thủ"]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "title": "Como o jogo original, sem limites",
+  "subtitle": "O BBPS oferece a experiência completa de Boom Beach — recursos ilimitados, comandos poderosos e uma comunidade ativa, sempre sincronizado com a versão mais recente.",
+  "items": [
+    {
+      "heading": "Recursos e diamantes ilimitados",
+      "description": "Diga adeus às longas esperas e às compras no app. Aproveite diamantes, ouro, madeira, pedra e ferro ilimitados para construir e melhorar à vontade.",
+      "bullets": ["Diamantes e todos os recursos ilimitados", "Melhorias instantâneas para todas as construções", "Todas as tropas e protótipos desbloqueados"]
+    },
+    {
+      "heading": "Comandos de jogo poderosos",
+      "description": "Execute operações complexas com comandos simples no chat. Gerencie sua base e suas tropas com recursos de conveniência que não existem no jogo original.",
+      "bullets": ["Consiga recursos e tropas rapidamente", "Ataque bases específicas ou aleatórias", "Redefinição e gerenciamento de conta com um clique"]
+    },
+    {
+      "heading": "Comunidade ativa",
+      "description": "Entre na nossa comunidade de jogadores para discutir estratégias, compartilhar layouts de base e competir nos rankings e nos eventos sazonais.",
+      "bullets": ["Bate-papo em tempo real pelo QQ e nos comentários", "Rankings de jogadores e desafios sazonais", "Atualizações regulares no blog e guias"]
+    },
+    {
+      "heading": "Editor de mapas na web",
+      "description": "Desenvolva o layout de base perfeito com o nosso editor web exclusivo. Sem necessidade de downloads — funciona direto no seu navegador.",
+      "bullets": ["Posicionamento de construções por arrastar e soltar", "Importação e exportação de dados de layout", "Suporte a todas as construções e defesas"]
+    }
+  ]
+}

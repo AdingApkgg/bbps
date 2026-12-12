@@ -1,0 +1,61 @@
+{
+  "title": "다운로드",
+  "subtitle": "아래 방법 중 하나로 클라이언트를 받으세요",
+  "primary": "지금 다운로드",
+  "moreServers": "다른 서버 및 설치 패키지",
+  "privateServersTitle": "사설 서버",
+  "privateServersSubtitle": "다른 서버의 APK 바로 다운로드",
+  "downloadApk": "APK 다운로드",
+  "servers": {
+    "asuna": {
+      "name": "Asuna 서버",
+      "desc": "闪光30HB.apk"
+    },
+    "xiongMao": {
+      "name": "리틀 판다 서버",
+      "desc": "31HB熊猫服_31.146.apk"
+    },
+    "xiangRiKui": {
+      "name": "해바라기 서버",
+      "desc": "向日葵v31_31.146.apk"
+    },
+    "yunYan": {
+      "name": "Yunyan 서버",
+      "desc": "云烟30HB.apk"
+    }
+  },
+  "guideTitle": "설치 가이드",
+  "guideSubtitle": "플랫폼을 선택하면 설치 방법을 볼 수 있어요",
+  "guide": {
+    "windows": {
+      "label": "Windows",
+      "steps": [
+        "Android 에뮬레이터를 다운로드해 설치하세요 (BlueStacks, NoxPlayer 또는 PC용 Google Play Games 권장)",
+        "에뮬레이터를 실행하고 초기화가 끝날 때까지 기다리세요",
+        "다운로드한 .apk 파일을 에뮬레이터 창으로 끌어다 놓거나, \"Install APK\"를 클릭해 파일을 선택하세요",
+        "설치가 끝나면 에뮬레이터 홈 화면에서 게임 아이콘을 눌러 실행하세요"
+      ]
+    },
+    "apple": {
+      "label": "iOS / macOS",
+      "steps": [
+        "iOS와 macOS에서는 .apk 파일을 바로 실행할 수 없어요. 클라우드 폰 서비스가 필요해요",
+        "클라우드 폰 플랫폼에 가입하세요 (예: Genymotion Cloud, Amazon AWS Device Farm, Redfinger)",
+        "클라우드 폰에서 .apk 파일을 업로드하거나 다운로드한 뒤 설치하세요",
+        "설치가 끝나면 어느 기기에서나 클라우드 폰으로 게임을 플레이할 수 있어요"
+      ]
+    },
+    "android": {
+      "label": "Android",
+      "steps": [
+        "아래 다운로드 버튼을 눌러 .apk 파일을 휴대폰에 저장하세요",
+        "파일 관리자를 열어 다운로드한 .apk 파일을 찾은 다음 눌러서 설치하세요",
+        "\"알 수 없는 출처\" 안내가 나오면 설정에서 알 수 없는 앱 설치를 허용하세요",
+        "설치가 끝나면 게임을 열고 즐기세요"
+      ]
+    }
+  },
+  "clientsHeading": "클라이언트",
+  "recommendedClient": "추천 클라이언트",
+  "driveAndOthers": "드라이브 및 다른 서버"
+}

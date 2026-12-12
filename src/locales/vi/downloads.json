@@ -1,0 +1,61 @@
+{
+  "title": "Tải xuống",
+  "subtitle": "Chọn một cách bên dưới để lấy client",
+  "primary": "Tải ngay",
+  "moreServers": "Máy chủ khác & gói cài đặt",
+  "privateServersTitle": "Máy chủ riêng khác",
+  "privateServersSubtitle": "Tải APK trực tiếp của các máy chủ khác",
+  "downloadApk": "Tải APK",
+  "servers": {
+    "asuna": {
+      "name": "Máy chủ Asuna",
+      "desc": "闪光30HB.apk"
+    },
+    "xiongMao": {
+      "name": "Máy chủ Little Panda",
+      "desc": "31HB熊猫服_31.146.apk"
+    },
+    "xiangRiKui": {
+      "name": "Máy chủ Sunflower",
+      "desc": "向日葵v31_31.146.apk"
+    },
+    "yunYan": {
+      "name": "Máy chủ Yunyan",
+      "desc": "云烟30HB.apk"
+    }
+  },
+  "guideTitle": "Hướng dẫn cài đặt",
+  "guideSubtitle": "Chọn nền tảng thiết bị của bạn để xem hướng dẫn",
+  "guide": {
+    "windows": {
+      "label": "Windows",
+      "steps": [
+        "Tải và cài đặt trình giả lập Android (khuyên dùng BlueStacks, NoxPlayer hoặc Google Play Games trên PC)",
+        "Khởi động trình giả lập và đợi quá trình khởi tạo hoàn tất",
+        "Kéo tệp .apk đã tải vào cửa sổ trình giả lập, hoặc bấm \"Install APK\" để chọn tệp",
+        "Sau khi cài xong, bấm vào biểu tượng game trên màn hình chính của trình giả lập để khởi chạy"
+      ]
+    },
+    "apple": {
+      "label": "iOS / macOS",
+      "steps": [
+        "iOS và macOS không chạy được tệp .apk trực tiếp — cần dùng dịch vụ điện thoại đám mây",
+        "Đăng ký tài khoản trên một nền tảng điện thoại đám mây (ví dụ Genymotion Cloud, Amazon AWS Device Farm hoặc Redfinger)",
+        "Tải lên hoặc tải xuống tệp .apk trong điện thoại đám mây và cài đặt",
+        "Sau khi cài xong, bạn có thể chơi game qua điện thoại đám mây từ bất kỳ thiết bị nào"
+      ]
+    },
+    "android": {
+      "label": "Android",
+      "steps": [
+        "Nhấn vào nút tải bên dưới để lưu tệp .apk vào điện thoại",
+        "Mở trình quản lý tệp, tìm tệp .apk đã tải rồi nhấn để cài đặt",
+        "Nếu được hỏi về \"nguồn không xác định\", vào Cài đặt và cho phép cài ứng dụng không rõ nguồn gốc",
+        "Sau khi cài xong, mở game và tận hưởng"
+      ]
+    }
+  },
+  "clientsHeading": "Client",
+  "recommendedClient": "Client khuyên dùng",
+  "driveAndOthers": "Drive & các máy chủ khác"
+}

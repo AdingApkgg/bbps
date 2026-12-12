@@ -1,0 +1,23 @@
+{
+  "name": "Horsebean",
+  "fullTitle": "Частный сервер Horsebean | Частный сервер Boom Beach",
+  "description": "Неофициальный частный сервер Boom Beach — бесконечные ресурсы, уникальный геймплей, бесплатно навсегда.",
+  "copyright": "© 2025 Horsebean. Все права защищены",
+  "skipToContent": "Перейти к содержимому",
+  "language": "Язык",
+  "languageSwitch": "Сменить язык",
+  "suggestPrompt": "Эта страница также доступна на русском языке.",
+  "suggestAction": "Перейти на русский",
+  "suggestDismiss": "Закрыть подсказку о языке",
+  "errorTitle": "Что-то пошло не так",
+  "errorDescription": "Не удалось отобразить страницу. Обычно помогает повторная попытка.",
+  "errorRetry": "Повторить",
+  "backHome": "На главную",
+  "legalLastUpdated": "Последнее обновление: ",
+  "breadcrumbHome": "Главная",
+  "legalFallbackNotice": "Эта страница пока недоступна на русском языке — показана английская версия.",
+  "close": "Закрыть",
+  "unitDay": "{n} д",
+  "unitHour": "{n} ч",
+  "unitMinute": "{n} мин"
+}

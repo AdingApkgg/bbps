@@ -1,0 +1,58 @@
+{
+  "blog": {
+    "title": "Blog",
+    "description": "Horsebean Özel Sunucusu'ndan en son duyurular, değişiklik günlükleri ve rehberler"
+  },
+  "commands": {
+    "title": "Oyun komutları",
+    "description": "Horsebean Özel Sunucusu için eksiksiz oyun içi komut listesi"
+  },
+  "comments": {
+    "title": "Yorumlar",
+    "description": "Horsebean Özel Sunucusu oyuncu topluluğunun tartışma panosu"
+  },
+  "community": {
+    "title": "Topluluk",
+    "description": "Horsebean Özel Sunucusu topluluğuna katılın ve diğer oyuncularla tanışın"
+  },
+  "donate": {
+    "title": "Bağış",
+    "description": "Ücretsiz kalması için Horsebean Özel Sunucusu'nu destekleyin"
+  },
+  "downloads": {
+    "title": "İndirmeler",
+    "description": "Android ve iOS için Horsebean Özel Sunucusu istemcisini indirin"
+  },
+  "gallery": {
+    "title": "Galeri",
+    "description": "Oyuncuların tasarladığı yaratıcı üs haritaları ve sanat galerisi"
+  },
+  "maps": {
+    "title": "Özel haritalar",
+    "description": "Oyuncuların yaptığı özel üs kütüphanesi — harita arayıp indirin ya da harita düzenleyiciyi açın"
+  },
+  "music": {
+    "title": "Müzik",
+    "description": "Çevrimiçi müzik çalar"
+  },
+  "privacyPolicy": {
+    "title": "Gizlilik politikası",
+    "description": "Horsebean Özel Sunucusu gizlilik politikası — verilerinizi nasıl işliyoruz"
+  },
+  "rank": {
+    "title": "Sıralamalar",
+    "description": "Horsebean Özel Sunucusu liderlik tabloları — VP, Mega Yengeç ve Kayıplar"
+  },
+  "serverRules": {
+    "title": "Sunucu kuralları",
+    "description": "Horsebean Özel Sunucusu kuralları ve topluluk yönergeleri"
+  },
+  "stats": {
+    "title": "Çevrimiçi oyuncular",
+    "description": "Horsebean Özel Sunucusu'nun canlı çevrimiçi oyuncu sayısını ve sunucu durumunu görün"
+  },
+  "teams": {
+    "title": "Ekibimiz",
+    "description": "Horsebean Özel Sunucusu'nun arkasındaki, her şeyi mümkün kılan ekiple tanışın."
+  }
+}

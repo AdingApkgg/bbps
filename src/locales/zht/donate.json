@@ -1,0 +1,20 @@
+{
+  "title": "贊助支持",
+  "subtitle": "感謝每一位讓蠶豆私服持續免費運轉的玩家。所有贊助均用於伺服器與頻寬維護。",
+  "qrHeading": "微信 / 支付寶掃碼",
+  "qrDescription": "掃描下方二維碼即可直接贊助，支援微信支付與支付寶。",
+  "wechat": "微信支付",
+  "alipay": "支付寶",
+  "qrAltWechat": "微信讚賞碼",
+  "qrAltAlipay": "支付寶收款碼",
+  "channelsHeading": "線上平台贊助",
+  "channelsDescription": "可透過愛發電或以下國際平台按月或單次贊助，連結均直達官方首頁。",
+  "cryptoHeading": "加密貨幣",
+  "cryptoNetwork": "TRC20 (USDT / TRX)",
+  "cryptoDescription": "僅支援 TRON（TRC20）網路轉帳，發送前請仔細核對網路類型。",
+  "copyAddress": "複製地址",
+  "copiedAddress": "已複製",
+  "copyFailed": "複製失敗，請手動選取複製",
+  "viewOnTronscan": "在 Tronscan 查看",
+  "disclaimer": "贊助完全自願，不構成購買任何商品或服務，也不會提供遊戲內特權或付費優勢。"
+}

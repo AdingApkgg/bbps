@@ -1,0 +1,22 @@
+{
+  "commands": "Comandos",
+  "stats": "Estatísticas",
+  "comments": "Comentários",
+  "downloads": "Downloads",
+  "rank": "Rankings",
+  "drive": "Drive",
+  "maps": "Mapas",
+  "blog": "Blog",
+  "privacyPolicy": "Política de Privacidade",
+  "serverRules": "Regras do servidor",
+  "donate": "Doar",
+  "team": "Equipe",
+  "community": "Comunidade",
+  "gallery": "Galeria",
+  "music": "Música",
+  "toggleMenu": "Alternar menu",
+  "theme": "Tema",
+  "themeAuto": "Sistema",
+  "themeLight": "Claro",
+  "themeDark": "Escuro"
+}

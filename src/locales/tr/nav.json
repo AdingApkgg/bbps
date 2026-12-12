@@ -1,0 +1,22 @@
+{
+  "commands": "Komutlar",
+  "stats": "İstatistikler",
+  "comments": "Yorumlar",
+  "downloads": "İndirmeler",
+  "rank": "Sıralama",
+  "drive": "Bulut disk",
+  "maps": "Haritalar",
+  "blog": "Blog",
+  "privacyPolicy": "Gizlilik Politikası",
+  "serverRules": "Sunucu Kuralları",
+  "donate": "Bağış",
+  "team": "Ekip",
+  "community": "Topluluk",
+  "gallery": "Galeri",
+  "music": "Müzik",
+  "toggleMenu": "Menüyü aç/kapat",
+  "theme": "Tema",
+  "themeAuto": "Sistem",
+  "themeLight": "Açık",
+  "themeDark": "Koyu"
+}

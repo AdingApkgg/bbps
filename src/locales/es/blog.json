@@ -1,0 +1,12 @@
+{
+  "title": "Blog",
+  "description": "Artículos del blog de Candou",
+  "loading": "Cargando…",
+  "error": "Error al cargar los artículos",
+  "openPost": "Leer más",
+  "backToBlog": "Volver al blog",
+  "sortBy": "Ordenar por",
+  "sortByDate": "Publicación",
+  "sortByModified": "Última actualización",
+  "updatedAt": "Actualizado"
+}

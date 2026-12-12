@@ -1,0 +1,20 @@
+{
+  "title": "Поддержать",
+  "subtitle": "Спасибо каждому игроку, благодаря которому Horsebean остаётся бесплатным. Все пожертвования идут на серверы и трафик.",
+  "qrHeading": "WeChat Pay / Alipay",
+  "qrDescription": "Отсканируйте QR-код ниже, чтобы поддержать нас напрямую через WeChat Pay или Alipay.",
+  "wechat": "WeChat Pay",
+  "alipay": "Alipay",
+  "qrAltWechat": "QR-код WeChat Pay",
+  "qrAltAlipay": "QR-код Alipay",
+  "channelsHeading": "Онлайн-платформы",
+  "channelsDescription": "Поддерживайте нас ежемесячно или разово через любую из платформ ниже. Каждая ссылка ведёт на официальную страницу.",
+  "cryptoHeading": "Криптовалюта",
+  "cryptoNetwork": "TRC20 (USDT / TRX)",
+  "cryptoDescription": "Только сеть TRON (TRC20). Перед отправкой обязательно проверьте сеть.",
+  "copyAddress": "Скопировать адрес",
+  "copiedAddress": "Скопировано",
+  "copyFailed": "Не удалось скопировать — выделите адрес и скопируйте вручную",
+  "viewOnTronscan": "Открыть в Tronscan",
+  "disclaimer": "Пожертвования полностью добровольны, не являются покупкой товаров или услуг и не дают никаких бонусов или преимуществ в игре."
+}

@@ -1,0 +1,20 @@
+{
+  "title": "글로벌 랭킹",
+  "subtitle": "승리 포인트 (VP) · 메가 크랩 · 사상자 (투입 병력)",
+  "tabVp": "승리 포인트",
+  "tabMegaCrab": "메가 크랩",
+  "tabCasualties": "사상자",
+  "colRank": "순위",
+  "colLevel": "레벨",
+  "colPlayer": "플레이어",
+  "colValue": "값",
+  "scoreLabelVp": "VP",
+  "scoreLabelCrab": "크랩 점수",
+  "scoreLabelCasualties": "투입 병력",
+  "noData": "아직 데이터가 없어요",
+  "error": "불러오지 못했어요",
+  "loading": "불러오는 중…",
+  "tabCoe": "COE",
+  "scopeGlobal": "글로벌",
+  "scopeLocal": "로컬"
+}

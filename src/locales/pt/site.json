@@ -1,0 +1,23 @@
+{
+  "name": "Horsebean",
+  "fullTitle": "Servidor Privado Horsebean | Servidor Privado de Boom Beach",
+  "description": "Servidor privado de Boom Beach não oficial — recursos ilimitados, um jeito único de jogar, grátis para sempre.",
+  "copyright": "© 2025 Horsebean. Todos os direitos reservados",
+  "skipToContent": "Pular para o conteúdo principal",
+  "language": "Idioma",
+  "languageSwitch": "Trocar idioma",
+  "suggestPrompt": "Esta página também está disponível em português.",
+  "suggestAction": "Mudar para português",
+  "suggestDismiss": "Dispensar sugestão de idioma",
+  "errorTitle": "Algo deu errado",
+  "errorDescription": "Esta página não pôde ser exibida. Tentar novamente costuma resolver.",
+  "errorRetry": "Tentar novamente",
+  "backHome": "Voltar ao início",
+  "legalLastUpdated": "Última atualização: ",
+  "breadcrumbHome": "Início",
+  "legalFallbackNotice": "Esta página ainda não está disponível em português — exibindo a versão em inglês.",
+  "close": "Fechar",
+  "unitDay": "{n}d",
+  "unitHour": "{n}h",
+  "unitMinute": "{n}min"
+}

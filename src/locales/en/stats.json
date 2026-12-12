@@ -63,5 +63,7 @@
   "baseComposition": "Building composition",
   "baseError": "Failed to load base data",
   "baseRateLimited": "Too many requests (this endpoint allows 60/min). Try again shortly.",
-  "baseViewHint": "Tap a player to view their base"
+  "baseViewHint": "Tap a player to view their base",
+  "serverVersion": "Server Version",
+  "liveStatus": "Live server status"
 }

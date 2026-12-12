@@ -1,0 +1,22 @@
+{
+  "commands": "指令",
+  "stats": "狀態",
+  "comments": "評論",
+  "downloads": "下載",
+  "rank": "排行",
+  "drive": "雲端硬碟",
+  "maps": "地圖",
+  "blog": "博客",
+  "privacyPolicy": "隱私政策",
+  "serverRules": "伺服器規則",
+  "donate": "贊助",
+  "team": "團隊",
+  "community": "社群",
+  "gallery": "圖集",
+  "music": "音樂",
+  "toggleMenu": "切換選單",
+  "theme": "主題",
+  "themeAuto": "跟隨系統",
+  "themeLight": "淺色",
+  "themeDark": "深色"
+}

@@ -1,0 +1,22 @@
+{
+  "commands": "الأوامر",
+  "stats": "الإحصاءات",
+  "comments": "التعليقات",
+  "downloads": "التنزيلات",
+  "rank": "التصنيفات",
+  "drive": "القرص السحابي",
+  "maps": "الخرائط",
+  "blog": "المدونة",
+  "privacyPolicy": "سياسة الخصوصية",
+  "serverRules": "قواعد الخادم",
+  "donate": "التبرع",
+  "team": "الفريق",
+  "community": "المجتمع",
+  "gallery": "المعرض",
+  "music": "الموسيقى",
+  "toggleMenu": "فتح القائمة أو إغلاقها",
+  "theme": "المظهر",
+  "themeAuto": "حسب النظام",
+  "themeLight": "فاتح",
+  "themeDark": "داكن"
+}

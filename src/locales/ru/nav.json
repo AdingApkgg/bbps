@@ -1,0 +1,22 @@
+{
+  "commands": "Команды",
+  "stats": "Статистика",
+  "comments": "Комментарии",
+  "downloads": "Скачать",
+  "rank": "Рейтинг",
+  "drive": "Облако",
+  "maps": "Карты",
+  "blog": "Блог",
+  "privacyPolicy": "Политика конфиденциальности",
+  "serverRules": "Правила сервера",
+  "donate": "Поддержать",
+  "team": "Команда",
+  "community": "Сообщество",
+  "gallery": "Галерея",
+  "music": "Музыка",
+  "toggleMenu": "Меню",
+  "theme": "Тема",
+  "themeAuto": "Системная",
+  "themeLight": "Светлая",
+  "themeDark": "Тёмная"
+}

@@ -1,0 +1,58 @@
+{
+  "blog": {
+    "title": "Blog",
+    "description": "Últimos anúncios, notas de atualização e guias do Servidor Privado Horsebean"
+  },
+  "commands": {
+    "title": "Comandos do jogo",
+    "description": "Lista completa de comandos do jogo no Servidor Privado Horsebean"
+  },
+  "comments": {
+    "title": "Comentários",
+    "description": "Fórum de discussão da comunidade de jogadores do Servidor Privado Horsebean"
+  },
+  "community": {
+    "title": "Comunidade",
+    "description": "Entre na comunidade do Servidor Privado Horsebean e conecte-se com outros jogadores"
+  },
+  "donate": {
+    "title": "Doações",
+    "description": "Apoie o Servidor Privado Horsebean para mantê-lo gratuito"
+  },
+  "downloads": {
+    "title": "Downloads",
+    "description": "Baixe o cliente do Servidor Privado Horsebean para Android e iOS"
+  },
+  "gallery": {
+    "title": "Galeria",
+    "description": "Galeria de mapas de base e obras criadas por jogadores"
+  },
+  "maps": {
+    "title": "Mapas personalizados",
+    "description": "Biblioteca de bases personalizadas criadas por jogadores — busque e baixe mapas, ou abra o editor de mapas"
+  },
+  "music": {
+    "title": "Música",
+    "description": "Player de música online"
+  },
+  "privacyPolicy": {
+    "title": "Política de Privacidade",
+    "description": "Política de Privacidade do Servidor Privado Horsebean — como lidamos com os seus dados"
+  },
+  "rank": {
+    "title": "Rankings",
+    "description": "Rankings do Servidor Privado Horsebean — VP, Mega Caranguejo e Baixas"
+  },
+  "serverRules": {
+    "title": "Regras do servidor",
+    "description": "Regras do Servidor Privado Horsebean e diretrizes da comunidade"
+  },
+  "stats": {
+    "title": "Jogadores online",
+    "description": "Veja ao vivo a contagem de jogadores online e o status do Servidor Privado Horsebean"
+  },
+  "teams": {
+    "title": "Nossa equipe",
+    "description": "Conheça a equipe por trás do Servidor Privado Horsebean que torna tudo isso possível."
+  }
+}

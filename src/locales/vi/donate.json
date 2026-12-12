@@ -1,0 +1,20 @@
+{
+  "title": "Ủng hộ",
+  "subtitle": "Cảm ơn từng người chơi đã giữ cho Horsebean hoạt động miễn phí. Mọi khoản ủng hộ đều dành cho máy chủ và băng thông.",
+  "qrHeading": "WeChat Pay / Alipay",
+  "qrDescription": "Quét mã QR bên dưới để ủng hộ chúng tôi trực tiếp qua WeChat Pay hoặc Alipay.",
+  "wechat": "WeChat Pay",
+  "alipay": "Alipay",
+  "qrAltWechat": "Mã QR WeChat Pay",
+  "qrAltAlipay": "Mã QR Alipay",
+  "channelsHeading": "Nền tảng trực tuyến",
+  "channelsDescription": "Ủng hộ chúng tôi hằng tháng hoặc một lần qua bất kỳ nền tảng nào bên dưới. Mọi liên kết đều dẫn đến trang chính thức.",
+  "cryptoHeading": "Tiền mã hóa",
+  "cryptoNetwork": "TRC20 (USDT / TRX)",
+  "cryptoDescription": "Chỉ hỗ trợ mạng TRON (TRC20). Vui lòng kiểm tra kỹ mạng trước khi gửi.",
+  "copyAddress": "Sao chép địa chỉ",
+  "copiedAddress": "Đã sao chép",
+  "copyFailed": "Không sao chép được — vui lòng chọn và sao chép thủ công",
+  "viewOnTronscan": "Xem trên Tronscan",
+  "disclaimer": "Ủng hộ hoàn toàn tự nguyện, không cấu thành việc mua hàng hóa hay dịch vụ và không mang lại đặc quyền hay lợi thế nào trong game."
+}

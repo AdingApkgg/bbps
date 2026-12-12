@@ -1,0 +1,12 @@
+{
+  "title": "المدونة",
+  "description": "منشورات من مدونة Candou",
+  "loading": "جارٍ التحميل…",
+  "error": "تعذّر تحميل المنشورات",
+  "openPost": "اقرأ المزيد",
+  "backToBlog": "العودة إلى المدونة",
+  "sortBy": "الترتيب حسب",
+  "sortByDate": "تاريخ النشر",
+  "sortByModified": "تاريخ آخر تحديث",
+  "updatedAt": "آخر تحديث"
+}

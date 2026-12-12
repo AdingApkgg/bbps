@@ -1,0 +1,23 @@
+{
+  "title": "커뮤니티",
+  "subtitle": "커뮤니티에 참여해 다른 플레이어와 소통해 보세요",
+  "join": "참여하기",
+  "groups": {
+    "qqMain": {
+      "name": "QQ",
+      "desc": "蚕豆服交流主群"
+    },
+    "qqAlt": {
+      "name": "QQ 보조",
+      "desc": "海岛审判"
+    },
+    "discord": {
+      "name": "Discord",
+      "desc": "Horse bean server"
+    },
+    "telegram": {
+      "name": "Telegram",
+      "desc": "塞尔穆布鲁克"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "blog": {
+    "title": "المدونة",
+    "description": "أحدث الإعلانات وسجلات التحديث والأدلة من خادم Horsebean الخاص"
+  },
+  "commands": {
+    "title": "أوامر اللعبة",
+    "description": "قائمة كاملة بأوامر اللعبة في خادم Horsebean الخاص"
+  },
+  "comments": {
+    "title": "التعليقات",
+    "description": "لوحة نقاش لمجتمع لاعبي خادم Horsebean الخاص"
+  },
+  "community": {
+    "title": "المجتمع",
+    "description": "انضم إلى مجتمع خادم Horsebean الخاص وتواصل مع لاعبين آخرين"
+  },
+  "donate": {
+    "title": "التبرع",
+    "description": "ادعم خادم Horsebean الخاص ليبقى مجانياً"
+  },
+  "downloads": {
+    "title": "التنزيلات",
+    "description": "نزّل عميل خادم Horsebean الخاص لأجهزة Android و iOS"
+  },
+  "gallery": {
+    "title": "المعرض",
+    "description": "معرض إبداعي لخرائط القواعد والأعمال الفنية من صنع اللاعبين"
+  },
+  "maps": {
+    "title": "خرائط مخصصة",
+    "description": "مكتبة القواعد المخصصة التي بناها اللاعبون — ابحث عن الخرائط ونزّلها، أو افتح محرر الخرائط"
+  },
+  "music": {
+    "title": "الموسيقى",
+    "description": "مشغّل موسيقى عبر الإنترنت"
+  },
+  "privacyPolicy": {
+    "title": "سياسة الخصوصية",
+    "description": "سياسة خصوصية خادم Horsebean الخاص — كيف نتعامل مع بياناتك"
+  },
+  "rank": {
+    "title": "التصنيفات",
+    "description": "لوحات صدارة خادم Horsebean الخاص — نقاط النصر (VP) والسلطعون العملاق والخسائر"
+  },
+  "serverRules": {
+    "title": "قواعد الخادم",
+    "description": "قواعد خادم Horsebean الخاص وإرشادات المجتمع"
+  },
+  "stats": {
+    "title": "اللاعبون المتصلون",
+    "description": "اعرض أعداد اللاعبين المتصلين وحالة الخادم لحظياً في خادم Horsebean الخاص"
+  },
+  "teams": {
+    "title": "فريقنا",
+    "description": "تعرّف على الفريق الذي يقف خلف خادم Horsebean الخاص ويجعل كل ذلك ممكناً."
+  }
+}

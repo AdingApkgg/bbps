@@ -1,0 +1,20 @@
+{
+  "title": "Donasi",
+  "subtitle": "Terima kasih kepada setiap pemain yang membantu Horsebean tetap berjalan gratis. Semua donasi digunakan untuk server dan bandwidth.",
+  "qrHeading": "WeChat Pay / Alipay",
+  "qrDescription": "Pindai kode QR di bawah untuk mendukung kami langsung lewat WeChat Pay atau Alipay.",
+  "wechat": "WeChat Pay",
+  "alipay": "Alipay",
+  "qrAltWechat": "Kode QR WeChat Pay",
+  "qrAltAlipay": "Kode QR Alipay",
+  "channelsHeading": "Platform Online",
+  "channelsDescription": "Dukung kami secara bulanan atau sekali bayar lewat platform di bawah ini. Setiap tautan membuka halaman resmi.",
+  "cryptoHeading": "Mata Uang Kripto",
+  "cryptoNetwork": "TRC20 (USDT / TRX)",
+  "cryptoDescription": "Hanya jaringan TRON (TRC20). Pastikan kembali jaringan sebelum mengirim.",
+  "copyAddress": "Salin alamat",
+  "copiedAddress": "Disalin",
+  "copyFailed": "Gagal menyalin — silakan pilih dan salin secara manual",
+  "viewOnTronscan": "Lihat di Tronscan",
+  "disclaimer": "Donasi bersifat sepenuhnya sukarela, bukan merupakan pembelian barang atau jasa, dan tidak memberikan keuntungan atau keistimewaan apa pun di dalam game."
+}

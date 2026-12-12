@@ -1,0 +1,42 @@
+{
+  "title": "Seperti Game Aslinya, Tanpa Batas",
+  "subtitle": "BBPS menghadirkan pengalaman Boom Beach yang utuh — sumber daya tak terbatas, command canggih, dan komunitas aktif, selalu sinkron dengan versi terbaru.",
+  "items": [
+    {
+      "heading": "Sumber Daya & Berlian Tak Terbatas",
+      "description": "Ucapkan selamat tinggal pada waktu tunggu lama dan pembelian dalam aplikasi. Nikmati berlian, emas, kayu, batu, dan besi tak terbatas untuk membangun dan meningkatkan sesuka hati.",
+      "bullets": [
+        "Berlian dan semua sumber daya tak terbatas",
+        "Peningkatan instan untuk semua bangunan",
+        "Buka semua pasukan dan prototipe"
+      ]
+    },
+    {
+      "heading": "Command Game yang Canggih",
+      "description": "Jalankan operasi kompleks lewat command obrolan sederhana. Kelola basis dan pasukan Anda dengan fitur praktis yang tidak ada di game aslinya.",
+      "bullets": [
+        "Dapatkan sumber daya dan pasukan dengan cepat",
+        "Serang basis tertentu atau acak",
+        "Reset sekali klik dan pengelolaan akun"
+      ]
+    },
+    {
+      "heading": "Komunitas Aktif",
+      "description": "Bergabunglah dengan komunitas pemain kami untuk berdiskusi strategi, berbagi tata letak basis, serta bersaing di papan peringkat dan event musiman.",
+      "bullets": [
+        "Obrolan real-time lewat QQ dan komentar",
+        "Papan peringkat pemain dan tantangan musiman",
+        "Pembaruan blog dan panduan rutin"
+      ]
+    },
+    {
+      "heading": "Editor Peta Berbasis Web",
+      "description": "Rancang tata letak basis sempurna dengan editor web kustom kami. Tanpa perlu unduh — langsung berjalan di browser Anda.",
+      "bullets": [
+        "Penempatan bangunan visual dengan seret dan lepas",
+        "Impor dan ekspor data tata letak",
+        "Mendukung semua bangunan dan pertahanan"
+      ]
+    }
+  ]
+}

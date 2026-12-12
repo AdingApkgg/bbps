@@ -1,0 +1,58 @@
+{
+  "blog": {
+    "title": "Blog",
+    "description": "Últimos anuncios, registros de cambios y guías del Servidor Privado Horsebean"
+  },
+  "commands": {
+    "title": "Comandos del juego",
+    "description": "Lista completa de comandos dentro del juego para el Servidor Privado Horsebean"
+  },
+  "comments": {
+    "title": "Comentarios",
+    "description": "Tablón de discusión de la comunidad de jugadores del Servidor Privado Horsebean"
+  },
+  "community": {
+    "title": "Comunidad",
+    "description": "Únete a la comunidad del Servidor Privado Horsebean y conecta con otros jugadores"
+  },
+  "donate": {
+    "title": "Donar",
+    "description": "Apoya al Servidor Privado Horsebean para mantenerlo gratis"
+  },
+  "downloads": {
+    "title": "Descargas",
+    "description": "Descarga el cliente del Servidor Privado Horsebean para Android e iOS"
+  },
+  "gallery": {
+    "title": "Galería",
+    "description": "Galería de bases creativas y diseños hechos por jugadores"
+  },
+  "maps": {
+    "title": "Mapas personalizados",
+    "description": "Biblioteca de bases personalizadas — busca y descarga mapas o abre el editor"
+  },
+  "music": {
+    "title": "Música",
+    "description": "Reproductor de música en línea"
+  },
+  "privacyPolicy": {
+    "title": "Política de privacidad",
+    "description": "Política de privacidad del Servidor Privado Horsebean — cómo tratamos tus datos"
+  },
+  "rank": {
+    "title": "Clasificaciones",
+    "description": "Tablas de clasificación del Servidor Privado Horsebean — VP, Mega Cangrejo y Bajas"
+  },
+  "serverRules": {
+    "title": "Reglas del servidor",
+    "description": "Reglas y normas de la comunidad del Servidor Privado Horsebean"
+  },
+  "stats": {
+    "title": "Jugadores en línea",
+    "description": "Consulta el número de jugadores en línea y el estado del Servidor Privado Horsebean en tiempo real"
+  },
+  "teams": {
+    "title": "Nuestro equipo",
+    "description": "Conoce al equipo detrás del Servidor Privado Horsebean que lo hace posible."
+  }
+}

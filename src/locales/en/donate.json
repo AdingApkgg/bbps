@@ -1,0 +1,20 @@
+{
+  "title": "Donate",
+  "subtitle": "Thank you to every player who keeps Horsebean running free. All donations go toward servers and bandwidth.",
+  "qrHeading": "WeChat Pay / Alipay",
+  "qrDescription": "Scan the QR code below to support us directly with WeChat Pay or Alipay.",
+  "wechat": "WeChat Pay",
+  "alipay": "Alipay",
+  "qrAltWechat": "WeChat Pay QR code",
+  "qrAltAlipay": "Alipay QR code",
+  "channelsHeading": "Online Platforms",
+  "channelsDescription": "Support us monthly or one-time via any of the platforms below. Every link opens the official page.",
+  "cryptoHeading": "Cryptocurrency",
+  "cryptoNetwork": "TRC20 (USDT / TRX)",
+  "cryptoDescription": "TRON (TRC20) network only. Please double-check the network before sending.",
+  "copyAddress": "Copy address",
+  "copiedAddress": "Copied",
+  "copyFailed": "Could not copy — please select and copy manually",
+  "viewOnTronscan": "View on Tronscan",
+  "disclaimer": "Donations are completely voluntary, do not constitute a purchase of goods or services, and grant no in-game perks or advantages."
+}

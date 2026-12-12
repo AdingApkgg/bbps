@@ -1,0 +1,12 @@
+{
+  "title": "블로그",
+  "description": "Candou 블로그 글 모음",
+  "loading": "불러오는 중…",
+  "error": "게시글을 불러오지 못했어요",
+  "openPost": "자세히 보기",
+  "backToBlog": "블로그로 돌아가기",
+  "sortBy": "정렬 기준",
+  "sortByDate": "발행일순",
+  "sortByModified": "수정일순",
+  "updatedAt": "업데이트:"
+}

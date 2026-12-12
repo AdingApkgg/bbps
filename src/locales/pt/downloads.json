@@ -1,0 +1,61 @@
+{
+  "title": "Download",
+  "subtitle": "Baixe o cliente pelas opções abaixo",
+  "primary": "Baixar agora",
+  "moreServers": "Mais servidores e pacotes de instalação",
+  "privateServersTitle": "Servidores privados",
+  "privateServersSubtitle": "Downloads diretos de APK de outros servidores",
+  "downloadApk": "Baixar APK",
+  "servers": {
+    "asuna": {
+      "name": "Servidor Asuna",
+      "desc": "闪光30HB.apk"
+    },
+    "xiongMao": {
+      "name": "Servidor Little Panda",
+      "desc": "31HB熊猫服_31.146.apk"
+    },
+    "xiangRiKui": {
+      "name": "Servidor Sunflower",
+      "desc": "向日葵v31_31.146.apk"
+    },
+    "yunYan": {
+      "name": "Servidor Yunyan",
+      "desc": "云烟30HB.apk"
+    }
+  },
+  "guideTitle": "Guia de instalação",
+  "guideSubtitle": "Selecione sua plataforma para ver as instruções de instalação",
+  "guide": {
+    "windows": {
+      "label": "Windows",
+      "steps": [
+        "Baixe e instale um emulador Android (recomendamos BlueStacks, NoxPlayer ou Google Play Games no PC)",
+        "Abra o emulador e aguarde a inicialização",
+        "Arraste o arquivo .apk baixado para a janela do emulador ou clique em \"Instalar APK\" para selecionar o arquivo",
+        "Depois de instalado, toque no ícone do jogo na tela inicial do emulador para abrir"
+      ]
+    },
+    "apple": {
+      "label": "iOS / macOS",
+      "steps": [
+        "iOS e macOS não executam arquivos .apk diretamente — é necessário um serviço de celular na nuvem",
+        "Cadastre-se em uma plataforma de celular na nuvem (por exemplo, Genymotion Cloud, Amazon AWS Device Farm ou Redfinger)",
+        "Faça upload ou download do arquivo .apk no celular na nuvem e instale-o",
+        "Depois de instalado, você pode jogar pelo celular na nuvem a partir de qualquer dispositivo"
+      ]
+    },
+    "android": {
+      "label": "Android",
+      "steps": [
+        "Toque no botão de download abaixo para salvar o arquivo .apk no seu celular",
+        "Abra o gerenciador de arquivos, localize o .apk baixado e toque para instalar",
+        "Se aparecer um aviso sobre \"fontes desconhecidas\", vá em Configurações e permita a instalação de apps desconhecidos",
+        "Depois de instalado, abra o jogo e divirta-se"
+      ]
+    }
+  },
+  "clientsHeading": "Clientes",
+  "recommendedClient": "Cliente recomendado",
+  "driveAndOthers": "Drive e outros servidores"
+}

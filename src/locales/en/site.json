@@ -1,4 +1,23 @@
 {
   "name": "Horsebean",
-  "copyright": "© 2025 Horsebean. All rights reserved"
+  "fullTitle": "Horsebean Private Server | Boom Beach Private Server",
+  "description": "Unofficial Boom Beach private server — unlimited resources, unique gameplay, forever free.",
+  "copyright": "© 2025 Horsebean. All rights reserved",
+  "skipToContent": "Skip to main content",
+  "language": "Language",
+  "languageSwitch": "Switch language",
+  "suggestPrompt": "This page is also available in English.",
+  "suggestAction": "Switch to English",
+  "suggestDismiss": "Dismiss language suggestion",
+  "errorTitle": "Something went wrong",
+  "errorDescription": "This page failed to render. Retrying usually helps.",
+  "errorRetry": "Retry",
+  "backHome": "Back to home",
+  "legalLastUpdated": "Last updated: ",
+  "breadcrumbHome": "Home",
+  "legalFallbackNotice": "",
+  "close": "Close",
+  "unitDay": "{n}d",
+  "unitHour": "{n}h",
+  "unitMinute": "{n}m"
 }

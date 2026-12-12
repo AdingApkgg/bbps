@@ -1,0 +1,20 @@
+{
+  "title": "Bảng xếp hạng toàn cầu",
+  "subtitle": "Điểm Chiến Thắng (VP) · Cua Khổng Lồ · Tổn thất (quân đã triển khai)",
+  "tabVp": "VP",
+  "tabMegaCrab": "Cua Khổng Lồ",
+  "tabCasualties": "Tổn thất",
+  "colRank": "Hạng",
+  "colLevel": "Cấp",
+  "colPlayer": "Người chơi",
+  "colValue": "Giá trị",
+  "scoreLabelVp": "VP",
+  "scoreLabelCrab": "Điểm Cua",
+  "scoreLabelCasualties": "Quân đã triển khai",
+  "noData": "Chưa có dữ liệu",
+  "error": "Tải thất bại",
+  "loading": "Đang tải…",
+  "tabCoe": "COE",
+  "scopeGlobal": "Toàn cầu",
+  "scopeLocal": "Khu vực"
+}

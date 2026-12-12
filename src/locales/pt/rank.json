@@ -1,0 +1,20 @@
+{
+  "title": "Rankings globais",
+  "subtitle": "Pontos de Vitória (VP) · Mega Caranguejo · Baixas (tropas implantadas)",
+  "tabVp": "VP",
+  "tabMegaCrab": "Mega Caranguejo",
+  "tabCasualties": "Baixas",
+  "colRank": "Posição",
+  "colLevel": "Nível",
+  "colPlayer": "Jogador",
+  "colValue": "Valor",
+  "scoreLabelVp": "Pontos de Vitória (VP)",
+  "scoreLabelCrab": "Pontuação do Caranguejo",
+  "scoreLabelCasualties": "Tropas implantadas",
+  "noData": "Ainda sem dados",
+  "error": "Não foi possível carregar",
+  "loading": "Carregando…",
+  "tabCoe": "COE",
+  "scopeGlobal": "Global",
+  "scopeLocal": "Local"
+}

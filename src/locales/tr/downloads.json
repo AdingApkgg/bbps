@@ -1,0 +1,61 @@
+{
+  "title": "İndir",
+  "subtitle": "İstemciyi aşağıdaki seçeneklerden edinin",
+  "primary": "Hemen indir",
+  "moreServers": "Diğer sunucular ve kurulum paketleri",
+  "privateServersTitle": "Özel sunucular",
+  "privateServersSubtitle": "Diğer sunucular için doğrudan APK indirmeleri",
+  "downloadApk": "APK indir",
+  "servers": {
+    "asuna": {
+      "name": "Asuna Sunucusu",
+      "desc": "闪光30HB.apk"
+    },
+    "xiongMao": {
+      "name": "Küçük Panda Sunucusu",
+      "desc": "31HB熊猫服_31.146.apk"
+    },
+    "xiangRiKui": {
+      "name": "Ayçiçeği Sunucusu",
+      "desc": "向日葵v31_31.146.apk"
+    },
+    "yunYan": {
+      "name": "Yunyan Sunucusu",
+      "desc": "云烟30HB.apk"
+    }
+  },
+  "guideTitle": "Kurulum rehberi",
+  "guideSubtitle": "Kurulum talimatları için platformunuzu seçin",
+  "guide": {
+    "windows": {
+      "label": "Windows",
+      "steps": [
+        "Bir Android emülatörü indirip kurun (BlueStacks, NoxPlayer veya PC için Google Play Games önerilir)",
+        "Emülatörü başlatın ve hazır olmasını bekleyin",
+        "İndirdiğiniz .apk dosyasını emülatör penceresine sürükleyin ya da dosyayı seçmek için \"APK Yükle\" düğmesine tıklayın",
+        "Kurulum bitince oyunu açmak için emülatör ana ekranındaki oyun simgesine tıklayın"
+      ]
+    },
+    "apple": {
+      "label": "iOS / macOS",
+      "steps": [
+        "iOS ve macOS .apk dosyalarını doğrudan çalıştıramaz — bir bulut telefon hizmeti gerekir",
+        "Bir bulut telefon platformuna kayıt olun (örn. Genymotion Cloud, Amazon AWS Device Farm veya Redfinger)",
+        ".apk dosyasını bulut telefona yükleyin ya da orada indirip kurun",
+        "Kurulum bitince oyunu herhangi bir cihazdan bulut telefon üzerinden oynayabilirsiniz"
+      ]
+    },
+    "android": {
+      "label": "Android",
+      "steps": [
+        ".apk dosyasını telefonunuza kaydetmek için aşağıdaki indirme düğmesine dokunun",
+        "Dosya yöneticinizi açın, indirdiğiniz .apk dosyasını bulun ve kurmak için dokunun",
+        "\"Bilinmeyen kaynaklar\" uyarısı çıkarsa Ayarlar'a gidip bilinmeyen uygulamaların kurulmasına izin verin",
+        "Kurulum bitince oyunu açın ve keyfini çıkarın"
+      ]
+    }
+  },
+  "clientsHeading": "İstemciler",
+  "recommendedClient": "Önerilen istemci",
+  "driveAndOthers": "Bulut disk ve diğer sunucular"
+}

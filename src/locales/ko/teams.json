@@ -1,0 +1,36 @@
+{
+  "title": "팀 소개",
+  "subtitle": "Horsebean 사설 서버를 만들어 가는 사람들을 만나보세요. 이 모든 것이 가능한 건 그들 덕분이에요.",
+  "members": {
+    "asuna": {
+      "name": "Asuna",
+      "role": "웹 풀스택 개발자",
+      "description": "모든 웹 개발과 유지 보수를 맡고 있어요. 저희 웹 서비스는 전부 그 덕분이에요."
+    },
+    "horsebean": {
+      "name": "Horsebean",
+      "role": "서버 개발자",
+      "description": "현재 서버 업데이트를 맡은 개발자로, 2022년에 GitHub의 Ultrapowa에서 Boom-Beach-Server를 이어받았어요."
+    },
+    "shei-bi": {
+      "name": "Shei_Bi",
+      "role": "리버스 엔지니어",
+      "description": "최대 규모의 Brawl Stars 사설 서버 프로젝트를 이끄는 리버스 엔지니어로, 저희 팀에 기술적 방향을 제시해 주고 있어요."
+    },
+    "sunflower": {
+      "name": "Sunflower",
+      "role": "서버 운영",
+      "description": "서버 디버깅, 테스트, 최적화에 꾸준히 몰두하며 최고의 게임 경험을 전하기 위해 노력하고 있어요."
+    },
+    "panda": {
+      "name": "Little Panda",
+      "role": "서버 운영",
+      "description": "흥미와 열정을 동력 삼아 Horsebean의 지도 아래에서 서버를 끊임없이 배우고 최적화하고 있어요."
+    },
+    "goose": {
+      "name": "Goose",
+      "role": "운영 및 유지 보수",
+      "description": "영상 홍보, 운영, 커뮤니티 관리, 모딩, 풀스택 유지 보수, 기능 개발을 맡고 있어요. 열정을 다해 뭔가를 만드는 걸 좋아해요."
+    }
+  }
+}

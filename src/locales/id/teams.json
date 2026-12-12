@@ -1,0 +1,36 @@
+{
+  "title": "Tim Kami",
+  "subtitle": "Kenali orang-orang di balik Server Privat Horsebean — merekalah yang mewujudkan semuanya.",
+  "members": {
+    "asuna": {
+      "name": "Asuna",
+      "role": "Pengembang Web Full Stack",
+      "description": "Bertanggung jawab atas seluruh pengembangan dan pemeliharaan Web — layanan Web kami ada berkat dirinya."
+    },
+    "horsebean": {
+      "name": "Horsebean",
+      "role": "Pengembang Server",
+      "description": "Pengembang pembaruan server saat ini, meneruskan Boom-Beach-Server dari Ultrapowa di GitHub sejak 2022."
+    },
+    "shei-bi": {
+      "name": "Shei_Bi",
+      "role": "Reverse Engineer",
+      "description": "Reverse engineer utama di balik proyek server privat Brawl Stars terbesar, yang memberikan bimbingan teknis bagi tim kami."
+    },
+    "sunflower": {
+      "name": "Sunflower",
+      "role": "Operasional Server",
+      "description": "Berdedikasi penuh pada debugging, pengujian, dan optimasi server demi menghadirkan pengalaman bermain terbaik."
+    },
+    "panda": {
+      "name": "Little Panda",
+      "role": "Operasional Server",
+      "description": "Didorong oleh minat dan semangat, terus belajar dan mengoptimalkan server di bawah bimbingan Horsebean."
+    },
+    "goose": {
+      "name": "Goose",
+      "role": "Operasional & Pemeliharaan",
+      "description": "Menangani promosi video, operasional, pengelolaan komunitas, modding, pemeliharaan full-stack, dan pengembangan fitur — senang berkarya dengan penuh semangat."
+    }
+  }
+}

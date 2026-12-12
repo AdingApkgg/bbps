@@ -1,0 +1,23 @@
+{
+  "name": "Horsebean",
+  "fullTitle": "Server Privat Horsebean | Server Privat Boom Beach",
+  "description": "Server privat Boom Beach tidak resmi — sumber daya tak terbatas, gameplay unik, gratis selamanya.",
+  "copyright": "© 2025 Horsebean. Hak cipta dilindungi",
+  "skipToContent": "Langsung ke konten utama",
+  "language": "Bahasa",
+  "languageSwitch": "Ganti bahasa",
+  "suggestPrompt": "Halaman ini juga tersedia dalam bahasa Indonesia.",
+  "suggestAction": "Ganti ke Bahasa Indonesia",
+  "suggestDismiss": "Tutup saran bahasa",
+  "errorTitle": "Terjadi kesalahan",
+  "errorDescription": "Halaman ini gagal dimuat. Mencoba ulang biasanya membantu.",
+  "errorRetry": "Coba lagi",
+  "backHome": "Kembali ke beranda",
+  "legalLastUpdated": "Terakhir diperbarui: ",
+  "breadcrumbHome": "Beranda",
+  "legalFallbackNotice": "Halaman ini belum tersedia dalam bahasa Indonesia — menampilkan versi bahasa Inggris.",
+  "close": "Tutup",
+  "unitDay": "{n} hr",
+  "unitHour": "{n} j",
+  "unitMinute": "{n} mnt"
+}

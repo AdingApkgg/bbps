@@ -1,0 +1,22 @@
+{
+  "commands": "Command",
+  "stats": "Statistik",
+  "comments": "Komentar",
+  "downloads": "Unduhan",
+  "rank": "Peringkat",
+  "drive": "Drive",
+  "maps": "Peta",
+  "blog": "Blog",
+  "privacyPolicy": "Kebijakan Privasi",
+  "serverRules": "Aturan Server",
+  "donate": "Donasi",
+  "team": "Tim",
+  "community": "Komunitas",
+  "gallery": "Galeri",
+  "music": "Musik",
+  "toggleMenu": "Buka/Tutup Menu",
+  "theme": "Tema",
+  "themeAuto": "Sistem",
+  "themeLight": "Terang",
+  "themeDark": "Gelap"
+}

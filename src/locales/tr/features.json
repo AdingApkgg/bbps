@@ -1,0 +1,42 @@
+{
+  "title": "Gerçek oyun gibi, sınırsız",
+  "subtitle": "BBPS eksiksiz bir Boom Beach deneyimi sunar — sınırsız kaynak, güçlü komutlar ve aktif bir topluluk; her zaman en son sürümle senkronize.",
+  "items": [
+    {
+      "heading": "Sınırsız kaynak ve elmas",
+      "description": "Uzun bekleyişlere ve uygulama içi satın alımlara elveda deyin. Özgürce inşa etmek ve yükseltmek için sınırsız elmas, altın, odun, taş ve demirden yararlanın.",
+      "bullets": [
+        "Sınırsız elmas ve tüm kaynaklar",
+        "Tüm binalarda anında yükseltme",
+        "Tüm birlik ve prototiplerin kilidini açın"
+      ]
+    },
+    {
+      "heading": "Güçlü oyun komutları",
+      "description": "Karmaşık işlemleri basit sohbet komutlarıyla gerçekleştirin. Üssünüzü ve birliklerinizi, orijinal oyunda bulunmayan pratik özelliklerle yönetin.",
+      "bullets": [
+        "Kaynak ve birlikleri anında alın",
+        "Belirli veya rastgele üslere saldırın",
+        "Tek tıkla sıfırlama ve hesap yönetimi"
+      ]
+    },
+    {
+      "heading": "Aktif topluluk",
+      "description": "Stratejileri tartışmak, üs düzenleri paylaşmak ve sıralamalar ile sezonluk etkinliklerde yarışmak için oyuncu topluluğumuza katılın.",
+      "bullets": [
+        "QQ ve yorumlar üzerinden canlı sohbet",
+        "Oyuncu sıralamaları ve sezonluk meydan okumalar",
+        "Düzenli blog yazıları ve rehberler"
+      ]
+    },
+    {
+      "heading": "Web tabanlı harita düzenleyici",
+      "description": "Özel web düzenleyicimizle hayalinizdeki üs düzenini tasarlayın. İndirme gerekmez — doğrudan tarayıcınızda çalışır.",
+      "bullets": [
+        "Sürükle-bırak ile görsel bina yerleştirme",
+        "Düzen verilerini içe ve dışa aktarma",
+        "Tüm binaları ve savunmaları destekler"
+      ]
+    }
+  ]
+}

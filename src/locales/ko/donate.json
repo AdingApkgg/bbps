@@ -1,0 +1,20 @@
+{
+  "title": "후원",
+  "subtitle": "Horsebean을 무료로 운영할 수 있게 해 주는 모든 플레이어님께 감사드려요. 모든 후원금은 서버와 대역폭 비용에 쓰여요.",
+  "qrHeading": "WeChat Pay / Alipay",
+  "qrDescription": "아래 QR 코드를 스캔해 WeChat Pay나 Alipay로 바로 후원할 수 있어요.",
+  "wechat": "WeChat Pay",
+  "alipay": "Alipay",
+  "qrAltWechat": "WeChat Pay QR 코드",
+  "qrAltAlipay": "Alipay QR 코드",
+  "channelsHeading": "온라인 플랫폼",
+  "channelsDescription": "아래 플랫폼 중 어디서든 정기 또는 일회성으로 후원할 수 있어요. 모든 링크는 공식 페이지로 연결돼요.",
+  "cryptoHeading": "암호화폐",
+  "cryptoNetwork": "TRC20 (USDT / TRX)",
+  "cryptoDescription": "TRON (TRC20) 네트워크만 지원해요. 보내기 전에 네트워크를 꼭 다시 확인하세요.",
+  "copyAddress": "주소 복사",
+  "copiedAddress": "복사됨",
+  "copyFailed": "복사할 수 없어요. 직접 선택해서 복사해 주세요",
+  "viewOnTronscan": "Tronscan에서 보기",
+  "disclaimer": "후원은 전적으로 자발적인 행위로, 상품이나 서비스의 구매에 해당하지 않으며 게임 내 혜택이나 이점도 제공하지 않습니다."
+}

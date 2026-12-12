@@ -1,0 +1,22 @@
+{
+  "commands": "명령어",
+  "stats": "통계",
+  "comments": "댓글",
+  "downloads": "다운로드",
+  "rank": "랭킹",
+  "drive": "드라이브",
+  "maps": "맵",
+  "blog": "블로그",
+  "privacyPolicy": "개인정보 처리방침",
+  "serverRules": "서버 규칙",
+  "donate": "후원",
+  "team": "팀",
+  "community": "커뮤니티",
+  "gallery": "갤러리",
+  "music": "음악",
+  "toggleMenu": "메뉴 열기/닫기",
+  "theme": "테마",
+  "themeAuto": "시스템",
+  "themeLight": "라이트",
+  "themeDark": "다크"
+}

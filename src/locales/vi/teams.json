@@ -1,0 +1,36 @@
+{
+  "title": "Đội ngũ của chúng tôi",
+  "subtitle": "Gặp gỡ những người đứng sau Máy chủ riêng Horsebean — họ chính là những người làm nên tất cả.",
+  "members": {
+    "asuna": {
+      "name": "Asuna",
+      "role": "Lập trình viên Web Full-stack",
+      "description": "Phụ trách toàn bộ phát triển và bảo trì Web — các dịch vụ Web của chúng tôi đều nhờ công sức của cô ấy."
+    },
+    "horsebean": {
+      "name": "Horsebean",
+      "role": "Lập trình viên máy chủ",
+      "description": "Người phát triển các bản cập nhật máy chủ hiện tại, tiếp nhận Boom-Beach-Server từ Ultrapowa trên GitHub vào năm 2022."
+    },
+    "shei-bi": {
+      "name": "Shei_Bi",
+      "role": "Kỹ sư reverse engineering",
+      "description": "Kỹ sư reverse engineering chủ chốt đứng sau dự án máy chủ riêng Brawl Stars lớn nhất, người định hướng kỹ thuật cho đội ngũ chúng tôi."
+    },
+    "sunflower": {
+      "name": "Sunflower",
+      "role": "Vận hành máy chủ",
+      "description": "Kiên trì với công việc gỡ lỗi, thử nghiệm và tối ưu máy chủ, nỗ lực mang đến trải nghiệm chơi game tốt nhất."
+    },
+    "panda": {
+      "name": "Little Panda",
+      "role": "Vận hành máy chủ",
+      "description": "Được thúc đẩy bởi cả sở thích lẫn đam mê, không ngừng học hỏi và tối ưu máy chủ dưới sự dẫn dắt của Horsebean."
+    },
+    "goose": {
+      "name": "Goose",
+      "role": "Vận hành & bảo trì",
+      "description": "Lo việc quảng bá video, vận hành, quản lý cộng đồng, mod, bảo trì full-stack và phát triển tính năng — thích tạo ra mọi thứ bằng cả niềm đam mê."
+    }
+  }
+}

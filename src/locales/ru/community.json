@@ -1,0 +1,23 @@
+{
+  "title": "Сообщество",
+  "subtitle": "Присоединяйтесь к нашему сообществу и общайтесь с другими игроками",
+  "join": "Вступить",
+  "groups": {
+    "qqMain": {
+      "name": "QQ",
+      "desc": "蚕豆服交流主群"
+    },
+    "qqAlt": {
+      "name": "QQ (запасная)",
+      "desc": "海岛审判"
+    },
+    "discord": {
+      "name": "Discord",
+      "desc": "Horse bean server"
+    },
+    "telegram": {
+      "name": "Telegram",
+      "desc": "塞尔穆布鲁克"
+    }
+  }
+}

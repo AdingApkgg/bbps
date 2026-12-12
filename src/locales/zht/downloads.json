@@ -1,0 +1,61 @@
+{
+  "title": "下載遊戲",
+  "subtitle": "選擇下方方式取得用戶端",
+  "primary": "立即下載",
+  "moreServers": "更多伺服器與安裝檔",
+  "privateServersTitle": "更多私服",
+  "privateServersSubtitle": "其它私服用戶端直接下載",
+  "downloadApk": "下載 APK",
+  "servers": {
+    "asuna": {
+      "name": "閃光服",
+      "desc": "闪光30HB.apk"
+    },
+    "xiongMao": {
+      "name": "小熊貓服",
+      "desc": "31HB熊猫服_31.146.apk"
+    },
+    "xiangRiKui": {
+      "name": "向日葵服",
+      "desc": "向日葵v31_31.146.apk"
+    },
+    "yunYan": {
+      "name": "雲煙服",
+      "desc": "云烟30HB.apk"
+    }
+  },
+  "guideTitle": "安裝教學",
+  "guideSubtitle": "選擇你的裝置平台查看對應教學",
+  "guide": {
+    "windows": {
+      "label": "Windows",
+      "steps": [
+        "下載並安裝安卓模擬器（推薦 MuMu 模擬器、雷電模擬器或 BlueStacks）",
+        "啟動模擬器，等待初始化完成",
+        "將下載好的 .apk 檔案直接拖入模擬器視窗，或點選「安裝 APK」按鈕選擇檔案",
+        "安裝完成後，在模擬器桌面點選遊戲圖示即可啟動"
+      ]
+    },
+    "apple": {
+      "label": "iOS / macOS",
+      "steps": [
+        "iOS 和 macOS 無法直接執行 .apk，需要使用雲端手機服務",
+        "註冊一個雲端手機平台帳號（如紅手指、多多雲手機、雷電雲手機等）",
+        "在雲端手機中上傳或下載 .apk 安裝檔並完成安裝",
+        "安裝完成後即可在雲端手機中執行遊戲，支援手機和電腦存取"
+      ]
+    },
+    "android": {
+      "label": "Android",
+      "steps": [
+        "點選下方下載按鈕，將 .apk 檔案儲存到手機",
+        "開啟檔案管理員，找到下載的 .apk 檔案並點選安裝",
+        "如提示「未知來源」，請前往系統設定允許安裝未知應用程式",
+        "安裝完成後開啟遊戲即可"
+      ]
+    }
+  },
+  "clientsHeading": "用戶端",
+  "recommendedClient": "蠶豆私服推薦用戶端",
+  "driveAndOthers": "雲端硬碟與其它伺服器"
+}

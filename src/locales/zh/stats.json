@@ -63,5 +63,7 @@
   "baseComposition": "建筑构成",
   "baseError": "基地数据加载失败",
   "baseRateLimited": "请求过于频繁（该接口每分钟限 60 次），请稍后再试",
-  "baseViewHint": "点击玩家查看基地"
+  "baseViewHint": "点击玩家查看基地",
+  "serverVersion": "服务器版本",
+  "liveStatus": "服务器实时状态"
 }

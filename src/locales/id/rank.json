@@ -1,0 +1,20 @@
+{
+  "title": "Peringkat Global",
+  "subtitle": "Poin Kemenangan (VP) · Mega Crab · Korban Pasukan (pasukan dikerahkan)",
+  "tabVp": "VP",
+  "tabMegaCrab": "Mega Crab",
+  "tabCasualties": "Korban Pasukan",
+  "colRank": "Peringkat",
+  "colLevel": "Level",
+  "colPlayer": "Pemain",
+  "colValue": "Nilai",
+  "scoreLabelVp": "VP",
+  "scoreLabelCrab": "Skor Crab",
+  "scoreLabelCasualties": "Pasukan Dikerahkan",
+  "noData": "Belum ada data",
+  "error": "Gagal memuat",
+  "loading": "Memuat…",
+  "tabCoe": "COE",
+  "scopeGlobal": "Global",
+  "scopeLocal": "Lokal"
+}

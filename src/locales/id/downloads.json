@@ -1,0 +1,61 @@
+{
+  "title": "Unduh",
+  "subtitle": "Dapatkan klien dari opsi di bawah ini",
+  "primary": "Unduh Sekarang",
+  "moreServers": "Server & paket instalasi lainnya",
+  "privateServersTitle": "Server Privat",
+  "privateServersSubtitle": "Unduhan langsung APK untuk server lain",
+  "downloadApk": "Unduh APK",
+  "servers": {
+    "asuna": {
+      "name": "Server Asuna",
+      "desc": "闪光30HB.apk"
+    },
+    "xiongMao": {
+      "name": "Server Little Panda",
+      "desc": "31HB熊猫服_31.146.apk"
+    },
+    "xiangRiKui": {
+      "name": "Server Sunflower",
+      "desc": "向日葵v31_31.146.apk"
+    },
+    "yunYan": {
+      "name": "Server Yunyan",
+      "desc": "云烟30HB.apk"
+    }
+  },
+  "guideTitle": "Panduan Instalasi",
+  "guideSubtitle": "Pilih platform Anda untuk petunjuk pemasangan",
+  "guide": {
+    "windows": {
+      "label": "Windows",
+      "steps": [
+        "Unduh dan pasang emulator Android (disarankan BlueStacks, NoxPlayer, atau Google Play Games di PC)",
+        "Buka emulator dan tunggu hingga inisialisasi selesai",
+        "Seret file .apk yang sudah diunduh ke jendela emulator, atau klik \"Pasang APK\" untuk memilih file",
+        "Setelah terpasang, ketuk ikon game di layar utama emulator untuk mulai bermain"
+      ]
+    },
+    "apple": {
+      "label": "iOS / macOS",
+      "steps": [
+        "iOS dan macOS tidak bisa menjalankan file .apk secara langsung — diperlukan layanan cloud phone",
+        "Daftar ke platform cloud phone (mis. Genymotion Cloud, Amazon AWS Device Farm, atau Redfinger)",
+        "Unggah atau unduh file .apk di cloud phone lalu pasang",
+        "Setelah terpasang, kamu bisa memainkan game lewat cloud phone dari perangkat mana saja"
+      ]
+    },
+    "android": {
+      "label": "Android",
+      "steps": [
+        "Ketuk tombol unduh di bawah untuk menyimpan file .apk ke ponsel Anda",
+        "Buka pengelola file dan cari file .apk yang diunduh, lalu ketuk untuk memasang",
+        "Jika muncul peringatan \"sumber tidak dikenal\", buka Pengaturan dan izinkan pemasangan aplikasi tidak dikenal",
+        "Setelah terpasang, buka game dan selamat bermain"
+      ]
+    }
+  },
+  "clientsHeading": "Klien",
+  "recommendedClient": "Klien disarankan",
+  "driveAndOthers": "Drive & server lainnya"
+}

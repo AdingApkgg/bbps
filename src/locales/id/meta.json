@@ -1,0 +1,58 @@
+{
+  "blog": {
+    "title": "Blog",
+    "description": "Pengumuman terbaru, catatan pembaruan, dan panduan dari Server Privat Horsebean"
+  },
+  "commands": {
+    "title": "Command Game",
+    "description": "Daftar lengkap command dalam game untuk Server Privat Horsebean"
+  },
+  "comments": {
+    "title": "Komentar",
+    "description": "Papan diskusi komunitas pemain untuk Server Privat Horsebean"
+  },
+  "community": {
+    "title": "Komunitas",
+    "description": "Gabung ke komunitas Server Privat Horsebean dan terhubung dengan pemain lain"
+  },
+  "donate": {
+    "title": "Donasi",
+    "description": "Dukung Server Privat Horsebean agar tetap berjalan gratis"
+  },
+  "downloads": {
+    "title": "Unduhan",
+    "description": "Unduh klien Server Privat Horsebean untuk Android dan iOS"
+  },
+  "gallery": {
+    "title": "Galeri",
+    "description": "Galeri karya dan peta basis kreatif buatan pemain"
+  },
+  "maps": {
+    "title": "Peta Kustom",
+    "description": "Perpustakaan basis kustom buatan pemain — cari dan unduh peta, atau buka editor peta"
+  },
+  "music": {
+    "title": "Musik",
+    "description": "Pemutar musik online"
+  },
+  "privacyPolicy": {
+    "title": "Kebijakan Privasi",
+    "description": "Kebijakan Privasi Server Privat Horsebean — cara kami menangani data Anda"
+  },
+  "rank": {
+    "title": "Peringkat",
+    "description": "Papan peringkat Server Privat Horsebean — VP, Mega Crab, dan Korban Pasukan"
+  },
+  "serverRules": {
+    "title": "Aturan Server",
+    "description": "Aturan dan pedoman komunitas Server Privat Horsebean"
+  },
+  "stats": {
+    "title": "Pemain Online",
+    "description": "Lihat jumlah pemain online secara langsung dan status Server Privat Horsebean"
+  },
+  "teams": {
+    "title": "Tim Kami",
+    "description": "Kenali tim di balik Server Privat Horsebean yang mewujudkan semuanya."
+  }
+}

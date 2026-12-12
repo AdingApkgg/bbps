@@ -1,0 +1,12 @@
+{
+  "title": "Blog",
+  "description": "Postingan dari Blog Candou",
+  "loading": "Memuat…",
+  "error": "Gagal memuat postingan",
+  "openPost": "Baca selengkapnya",
+  "backToBlog": "Kembali ke blog",
+  "sortBy": "Urutkan",
+  "sortByDate": "Terbit",
+  "sortByModified": "Terakhir diperbarui",
+  "updatedAt": "Diperbarui"
+}

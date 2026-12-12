@@ -1,0 +1,23 @@
+{
+  "name": "Horsebean",
+  "fullTitle": "Máy chủ riêng Horsebean | Máy chủ riêng Boom Beach",
+  "description": "Máy chủ riêng Boom Beach phi chính thức — tài nguyên vô hạn, lối chơi độc đáo, miễn phí mãi mãi.",
+  "copyright": "© 2025 Horsebean. Bảo lưu mọi quyền",
+  "skipToContent": "Chuyển đến nội dung chính",
+  "language": "Ngôn ngữ",
+  "languageSwitch": "Đổi ngôn ngữ",
+  "suggestPrompt": "Trang này cũng có bản tiếng Việt.",
+  "suggestAction": "Chuyển sang tiếng Việt",
+  "suggestDismiss": "Đóng gợi ý ngôn ngữ",
+  "errorTitle": "Đã xảy ra lỗi",
+  "errorDescription": "Trang này hiển thị không thành công. Thử lại thường sẽ khắc phục được.",
+  "errorRetry": "Thử lại",
+  "backHome": "Về trang chủ",
+  "legalLastUpdated": "Cập nhật lần cuối: ",
+  "breadcrumbHome": "Trang chủ",
+  "legalFallbackNotice": "Trang này hiện chưa có bản tiếng Việt — đang hiển thị bản tiếng Anh.",
+  "close": "Đóng",
+  "unitDay": "{n} ngày",
+  "unitHour": "{n} giờ",
+  "unitMinute": "{n} phút"
+}

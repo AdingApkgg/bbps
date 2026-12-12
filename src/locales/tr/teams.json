@@ -1,0 +1,36 @@
+{
+  "title": "Ekibimiz",
+  "subtitle": "Horsebean Özel Sunucusu'nun arkasındaki kişilerle tanışın — her şeyi onlar mümkün kılıyor.",
+  "members": {
+    "asuna": {
+      "name": "Asuna",
+      "role": "Tam yığın web geliştiricisi",
+      "description": "Tüm web geliştirme ve bakım işlerinden sorumlu — web hizmetlerimiz hep onun sayesinde."
+    },
+    "horsebean": {
+      "name": "Horsebean",
+      "role": "Sunucu geliştiricisi",
+      "description": "Sunucunun güncel geliştiricisi; 2022'de GitHub'daki Ultrapowa'nın Boom-Beach-Server projesini devraldı."
+    },
+    "shei-bi": {
+      "name": "Shei_Bi",
+      "role": "Tersine mühendis",
+      "description": "En büyük Brawl Stars özel sunucu projesinin başındaki tersine mühendis; ekibimize teknik rehberlik ediyor."
+    },
+    "sunflower": {
+      "name": "Sunflower",
+      "role": "Sunucu operasyonları",
+      "description": "Sabırla sunucu hata ayıklama, test ve optimizasyonuna adanmış; en iyi oyun deneyimini sunmaya çalışıyor."
+    },
+    "panda": {
+      "name": "Little Panda",
+      "role": "Sunucu operasyonları",
+      "description": "Hem ilgi hem tutkuyla hareket ediyor; Horsebean'in rehberliğinde sunucuyu sürekli öğreniyor ve optimize ediyor."
+    },
+    "goose": {
+      "name": "Goose",
+      "role": "Operasyon ve bakım",
+      "description": "Video tanıtımı, operasyonlar, topluluk yönetimi, modlama, tam yığın bakım ve özellik geliştirmeyle ilgileniyor — tutkuyla üretmeyi seviyor."
+    }
+  }
+}

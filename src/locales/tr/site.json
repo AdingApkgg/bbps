@@ -1,0 +1,23 @@
+{
+  "name": "Horsebean",
+  "fullTitle": "Horsebean Özel Sunucusu | Boom Beach Özel Sunucusu",
+  "description": "Resmi olmayan bir Boom Beach özel sunucusu — sınırsız kaynak, benzersiz oynanış, sonsuza dek ücretsiz.",
+  "copyright": "© 2025 Horsebean. Tüm hakları saklıdır",
+  "skipToContent": "Ana içeriğe atla",
+  "language": "Dil",
+  "languageSwitch": "Dili değiştir",
+  "suggestPrompt": "Bu sayfanın Türkçe sürümü de mevcut.",
+  "suggestAction": "Türkçeye geç",
+  "suggestDismiss": "Dil önerisini kapat",
+  "errorTitle": "Bir şeyler ters gitti",
+  "errorDescription": "Bu sayfa görüntülenemedi. Yeniden denemek genellikle sorunu çözer.",
+  "errorRetry": "Yeniden dene",
+  "backHome": "Ana sayfaya dön",
+  "legalLastUpdated": "Son güncelleme: ",
+  "breadcrumbHome": "Ana sayfa",
+  "legalFallbackNotice": "Bu sayfa henüz Türkçe mevcut değil — İngilizce sürüm gösteriliyor.",
+  "close": "Kapat",
+  "unitDay": "{n}g",
+  "unitHour": "{n}sa",
+  "unitMinute": "{n}dk"
+}

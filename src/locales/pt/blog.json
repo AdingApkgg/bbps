@@ -1,0 +1,12 @@
+{
+  "title": "Blog",
+  "description": "Posts do Blog do Candou",
+  "loading": "Carregando…",
+  "error": "Não foi possível carregar os posts",
+  "openPost": "Ler mais",
+  "backToBlog": "Voltar ao blog",
+  "sortBy": "Ordenar por",
+  "sortByDate": "Data de publicação",
+  "sortByModified": "Última atualização",
+  "updatedAt": "Atualizado em"
+}

@@ -1,0 +1,12 @@
+{
+  "title": "Blog",
+  "description": "Các bài viết từ Candou Blog",
+  "loading": "Đang tải…",
+  "error": "Không tải được danh sách bài viết",
+  "openPost": "Đọc tiếp",
+  "backToBlog": "Quay lại blog",
+  "sortBy": "Sắp xếp theo",
+  "sortByDate": "Ngày đăng",
+  "sortByModified": "Cập nhật lần cuối",
+  "updatedAt": "Cập nhật"
+}

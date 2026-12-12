@@ -1,0 +1,36 @@
+{
+  "title": "Nossa equipe",
+  "subtitle": "Conheça as pessoas por trás do Servidor Privado Horsebean — elas tornam tudo isso possível.",
+  "members": {
+    "asuna": {
+      "name": "Asuna",
+      "role": "Desenvolvedora web full stack",
+      "description": "Responsável por todo o desenvolvimento e pela manutenção web — nossos serviços web existem graças a ela."
+    },
+    "horsebean": {
+      "name": "Horsebean",
+      "role": "Desenvolvedor do servidor",
+      "description": "O desenvolvedor responsável pelas atualizações atuais do servidor; assumiu o Boom-Beach-Server do Ultrapowa no GitHub em 2022."
+    },
+    "shei-bi": {
+      "name": "Shei_Bi",
+      "role": "Engenheiro reverso",
+      "description": "O principal engenheiro reverso por trás do maior projeto de servidor privado de Brawl Stars, que dá orientação técnica à nossa equipe."
+    },
+    "sunflower": {
+      "name": "Sunflower",
+      "role": "Operações do servidor",
+      "description": "Dedicado com paciência à depuração, aos testes e à otimização do servidor, sempre em busca da melhor experiência de jogo."
+    },
+    "panda": {
+      "name": "Little Panda",
+      "role": "Operações do servidor",
+      "description": "Movido por interesse e paixão, aprendendo e otimizando continuamente o servidor sob a orientação do Horsebean."
+    },
+    "goose": {
+      "name": "Goose",
+      "role": "Operações e manutenção",
+      "description": "Cuida da divulgação em vídeo, operações, gestão da comunidade, mods, manutenção full stack e desenvolvimento de funcionalidades — adora criar coisas com paixão."
+    }
+  }
+}

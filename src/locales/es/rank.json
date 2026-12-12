@@ -1,0 +1,20 @@
+{
+  "title": "Clasificación global",
+  "subtitle": "Puntos de Victoria (VP) · Mega Cangrejo · Bajas (tropas desplegadas)",
+  "tabVp": "VP",
+  "tabMegaCrab": "Mega Cangrejo",
+  "tabCasualties": "Bajas",
+  "colRank": "Puesto",
+  "colLevel": "Nivel",
+  "colPlayer": "Jugador",
+  "colValue": "Valor",
+  "scoreLabelVp": "VP",
+  "scoreLabelCrab": "Puntos de Cangrejo",
+  "scoreLabelCasualties": "Tropas desplegadas",
+  "noData": "Aún no hay datos",
+  "error": "Error al cargar",
+  "loading": "Cargando…",
+  "tabCoe": "COE",
+  "scopeGlobal": "Global",
+  "scopeLocal": "Local"
+}

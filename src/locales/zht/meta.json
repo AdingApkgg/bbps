@@ -1,0 +1,58 @@
+{
+  "blog": {
+    "title": "博客",
+    "description": "蠶豆私服最新公告、更新日誌與攻略分享"
+  },
+  "commands": {
+    "title": "遊戲指令",
+    "description": "蠶豆私服遊戲內指令大全，快速查閱各類命令用法"
+  },
+  "comments": {
+    "title": "評論",
+    "description": "蠶豆私服玩家社群評論區"
+  },
+  "community": {
+    "title": "社群",
+    "description": "加入蠶豆私服社群，與其他玩家交流"
+  },
+  "donate": {
+    "title": "贊助",
+    "description": "贊助支持蠶豆私服持續免費運轉"
+  },
+  "downloads": {
+    "title": "下載",
+    "description": "下載蠶豆私服用戶端，支援 Android 和 iOS"
+  },
+  "gallery": {
+    "title": "圖集",
+    "description": "蠶豆私服玩家創意基地地圖與作品圖集"
+  },
+  "maps": {
+    "title": "自製地圖",
+    "description": "蠶豆私服玩家自製基地庫 — 搜尋、下載自製地圖，或開啟地圖編輯器"
+  },
+  "music": {
+    "title": "音樂",
+    "description": "線上音樂播放器"
+  },
+  "privacyPolicy": {
+    "title": "隱私政策",
+    "description": "蠶豆私服隱私政策 — 了解我們如何處理您的資料"
+  },
+  "rank": {
+    "title": "排行榜",
+    "description": "蠶豆私服玩家排行榜 — VP、螃蟹、傷亡排名"
+  },
+  "serverRules": {
+    "title": "伺服器規則",
+    "description": "蠶豆私服伺服器規則與社群公約"
+  },
+  "stats": {
+    "title": "線上玩家",
+    "description": "查看蠶豆私服即時線上人數和伺服器狀態"
+  },
+  "teams": {
+    "title": "團隊成員",
+    "description": "認識蠶豆私服背後的團隊——是他們讓這一切成為可能。"
+  }
+}

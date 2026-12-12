@@ -1,0 +1,36 @@
+{
+  "title": "團隊成員",
+  "subtitle": "認識蠶豆私服背後的團隊——是他們讓這一切成為可能。",
+  "members": {
+    "asuna": {
+      "name": "Asuna",
+      "role": "Web 全端開發",
+      "description": "負責所有 Web 開發與維護，我們的 Web 服務都歸功於她。"
+    },
+    "horsebean": {
+      "name": "Horsebean",
+      "role": "伺服器端開發",
+      "description": "伺服器目前更新製作者，於 2022 年繼承 GitHub 上 Ultrapowa 的 Boom-Beach-Server。"
+    },
+    "shei-bi": {
+      "name": "Shei_Bi",
+      "role": "逆向開發",
+      "description": "荒野亂鬥最大私服項目技術主導者，備受追捧的逆向工程師，為本團隊提供技術指導方針。"
+    },
+    "sunflower": {
+      "name": "向日葵",
+      "role": "伺服器維運",
+      "description": "耐心鑽研於伺服器後期的除錯、試錯、最佳化，盡自己努力給予玩家們最大的遊戲體驗。"
+    },
+    "panda": {
+      "name": "小熊貓不怕困難",
+      "role": "伺服器維運",
+      "description": "興趣與愛好並存，在蠶豆的帶領下不斷學習和最佳化伺服器。"
+    },
+    "goose": {
+      "name": "愛吃菜葉的白鵝",
+      "role": "營運與維運",
+      "description": "負責影片宣傳、營運、社群維護、魔改製作、前後端維護、功能新增，喜歡用熱愛創造萬物。"
+    }
+  }
+}

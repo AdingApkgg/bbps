@@ -1,0 +1,20 @@
+{
+  "title": "Bağış",
+  "subtitle": "Horsebean'i ücretsiz tutan her oyuncuya teşekkürler. Tüm bağışlar sunucu ve bant genişliği giderlerine gider.",
+  "qrHeading": "WeChat Pay / Alipay",
+  "qrDescription": "Bizi doğrudan desteklemek için aşağıdaki QR kodu WeChat Pay veya Alipay ile okutun.",
+  "wechat": "WeChat Pay",
+  "alipay": "Alipay",
+  "qrAltWechat": "WeChat Pay QR kodu",
+  "qrAltAlipay": "Alipay QR kodu",
+  "channelsHeading": "Çevrimiçi platformlar",
+  "channelsDescription": "Aşağıdaki platformlardan herhangi biriyle aylık veya tek seferlik destek olabilirsiniz. Her bağlantı resmi sayfayı açar.",
+  "cryptoHeading": "Kripto para",
+  "cryptoNetwork": "TRC20 (USDT / TRX)",
+  "cryptoDescription": "Yalnızca TRON (TRC20) ağı. Göndermeden önce ağ seçimini mutlaka kontrol edin.",
+  "copyAddress": "Adresi kopyala",
+  "copiedAddress": "Kopyalandı",
+  "copyFailed": "Kopyalanamadı — lütfen elle seçip kopyalayın",
+  "viewOnTronscan": "Tronscan'de görüntüle",
+  "disclaimer": "Bağışlar tamamen gönüllüdür; mal veya hizmet satın alınması anlamına gelmez ve oyun içi ayrıcalık ya da avantaj sağlamaz."
+}

@@ -1,0 +1,23 @@
+{
+  "title": "Comunidade",
+  "subtitle": "Entre na nossa comunidade e conecte-se com outros jogadores",
+  "join": "Entrar",
+  "groups": {
+    "qqMain": {
+      "name": "QQ",
+      "desc": "蚕豆服交流主群"
+    },
+    "qqAlt": {
+      "name": "QQ alternativo",
+      "desc": "海岛审判"
+    },
+    "discord": {
+      "name": "Discord",
+      "desc": "Horse bean server"
+    },
+    "telegram": {
+      "name": "Telegram",
+      "desc": "塞尔穆布鲁克"
+    }
+  }
+}

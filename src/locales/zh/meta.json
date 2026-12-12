@@ -1,0 +1,58 @@
+{
+  "blog": {
+    "title": "博客",
+    "description": "蚕豆私服最新公告、更新日志与攻略分享"
+  },
+  "commands": {
+    "title": "游戏指令",
+    "description": "蚕豆私服游戏内指令大全，快速查阅各类命令用法"
+  },
+  "comments": {
+    "title": "评论",
+    "description": "蚕豆私服玩家社区评论区"
+  },
+  "community": {
+    "title": "社区",
+    "description": "加入蚕豆私服社区，与其他玩家交流"
+  },
+  "donate": {
+    "title": "捐赠",
+    "description": "捐赠支持蚕豆私服持续免费运转"
+  },
+  "downloads": {
+    "title": "下载",
+    "description": "下载蚕豆私服客户端，支持 Android 和 iOS"
+  },
+  "gallery": {
+    "title": "图集",
+    "description": "蚕豆私服玩家创意基地地图与作品图集"
+  },
+  "maps": {
+    "title": "自制地图",
+    "description": "蚕豆私服玩家自制基地库 — 搜索、下载自制地图，或打开地图编辑器"
+  },
+  "music": {
+    "title": "音乐",
+    "description": "在线音乐播放器"
+  },
+  "privacyPolicy": {
+    "title": "隐私政策",
+    "description": "蚕豆私服隐私政策 — 了解我们如何处理您的数据"
+  },
+  "rank": {
+    "title": "排行榜",
+    "description": "蚕豆私服玩家排行榜 — VP、螃蟹、伤亡排名"
+  },
+  "serverRules": {
+    "title": "服务器规则",
+    "description": "蚕豆私服服务器规则与社区公约"
+  },
+  "stats": {
+    "title": "在线玩家",
+    "description": "查看蚕豆私服实时在线人数和服务器状态"
+  },
+  "teams": {
+    "title": "团队成员",
+    "description": "认识蚕豆私服背后的团队——是他们让这一切成为可能。"
+  }
+}

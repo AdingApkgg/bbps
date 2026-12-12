@@ -54,5 +54,8 @@
         "Once installed, open the game and enjoy"
       ]
     }
-  }
+  },
+  "clientsHeading": "Clients",
+  "recommendedClient": "Recommended client",
+  "driveAndOthers": "Drive & other servers"
 }
