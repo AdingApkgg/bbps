@@ -100,7 +100,8 @@ CLOUDFLARE_ACCOUNT_ID=a205738aa4bd8dbc04ae55bb4ca80d9b \
 
 `bun run check` = `biome check` + `tsc --noEmit` + `check:theme`（暗色两条通路要一致）
 + `check:spacing` + `check:deprecations` + `check:cmp` + `check:locales`（11 语键结构与 ICU 语法）
-+ `check:client-graph`（客户端组件不能间接引到服务端模块），再加上 `scripts/shots.mjs` 四道闸门归零。CI（`.github/workflows/ci.yml`）在 PR 上跑同一套，
++ `check:client-graph`（客户端组件不能间接引到服务端模块），再加上 `scripts/shots.mjs` 四道闸门归零。
+动了多语言相关代码，还要起静态服跑一遍 `scripts/check-i18n-pages.mjs`（见「多语言」）。CI（`.github/workflows/ci.yml`）在 PR 上跑同一套，
 只验证不部署 —— 部署走 Cloudflare Pages 自己的 Git 集成。
 
 ### 构建全红且满屏 403
@@ -132,6 +133,7 @@ BFM 被重新开启时的兜底。
 - `src/locales/` — 按语言分目录（`zh/`、`en/`），每种语言再按域拆 JSON，由同目录 `index.ts` 聚合
 - `src/lib/` — utils、i18n、commands-data
 - `scripts/check-client-graph.mjs` — 客户端依赖图门禁（`check:client-graph`）：`'use client'` 文件的依赖链里不能出现 Node 内建模块、undici、`next/headers` 这类服务端专属模块
+- `scripts/check-i18n-pages.mjs` — 11 语运行时验收：真开浏览器逐页查 `lang` / `dir` / 键路径 / 水合报错 / 错误界面
 - `src/lib/http.ts` — 出海请求（IPv4 优先、keep-alive 复用、指数退避）。只在服务端用；客户端要用的类型和纯函数拆到别的文件（如 `src/lib/blog-posts.ts`）
 - `src/lib/theme.ts` — 主题读写与防闪内联脚本
 - `scripts/responsive-images.mjs` — 预生成 WebP 宽度档（`prebuild` 自动跑）
